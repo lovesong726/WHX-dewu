@@ -287,3 +287,88 @@
 - 失败示例（消息为空时 HTTP 400）：`{ "code": 1, "msg": "请输入消息内容", "data": null }`
 - 失败示例（模型超时）：`{ "code": 1, "msg": "模型响应超时，请稍后重试", "data": null }`
 - 修改时间：2026-12-02 16:55
+
+---
+
+# 后台管理接口
+
+> 除 `/api/admin/login` 外，所有 `/api/admin/*` 接口须携带请求头 `Authorization: Bearer {token}`。
+> 未携带或 token 过期时返回 HTTP 401：`{ "code": 401, "msg": "未登录或登录已过期", "data": null }`。
+> token 使用 HMAC-SHA256 签名，有效期 2 小时，密钥存于 `backend/.env` 的 `ADMIN_SECRET`。
+
+## POST /api/admin/login
+
+- 请求参数：`username`（管理员账号）、`password`（密码），账号密码存于 `backend/.env`
+- 请求示例：`{ "username": "admin", "password": "whx123456" }`
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "whx_token": "eyJ3aHhfbmFtZSI6ImFkbWluIi...",
+    "whx_admin": "admin"
+  }
+}
+```
+
+- 修改时间：2026-12-02 17:10
+
+## GET /api/admin/profile
+
+- 说明：校验登录态并返回当前管理员
+- 响应示例：`{ "code": 0, "msg": "获取成功", "data": { "whx_name": "admin", "whx_role": "admin" } }`
+- 修改时间：2026-12-02 17:10
+
+## GET /api/admin/dashboard
+
+- 说明：仪表盘统计与图表数据（由 JSON 真实数据聚合）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "whx_stats": { "whx_posts": 8, "whx_products": 8, "whx_users": 8, "whx_likes": 1340 },
+    "whx_charts": {
+      "whx_postsByCategory": [{ "whx_name": "穿搭", "whx_value": 3 }],
+      "whx_priceRanges": [{ "whx_name": "0-299", "whx_value": 2 }],
+      "whx_likesTop": [{ "whx_name": "球鞋开箱｜这双黑…", "whx_value": 212 }]
+    }
+  }
+}
+```
+
+- 修改时间：2026-12-02 17:10
+
+## 三实体 CRUD 接口
+
+| 实体 | 列表 | 新增 | 修改 | 删除 |
+| --- | --- | --- | --- | --- |
+| 笔记 posts | GET `/api/admin/posts` | POST `/api/admin/posts` | PUT `/api/admin/posts/:id` | DELETE `/api/admin/posts/:id` |
+| 商品 products | GET `/api/admin/products` | POST `/api/admin/products` | PUT `/api/admin/products/:id` | DELETE `/api/admin/products/:id` |
+| 用户 users | GET `/api/admin/users` | POST `/api/admin/users` | PUT `/api/admin/users/:id` | DELETE `/api/admin/users/:id` |
+
+- 列表查询参数：`keyword`（模糊搜索，可空）、`page`（页码，默认 1）、`pageSize`（每页条数，默认 6，最大 50）
+- 列表响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "查询成功",
+  "data": {
+    "whx_list": [{ "whx_id": "p1", "whx_title": "初雪降临｜氛围感穿搭", "whx_author": "不爱吃香菜Queen", "whx_category": "穿搭", "whx_likes": 128 }],
+    "whx_total": 8,
+    "whx_page": 1,
+    "whx_pageSize": 6,
+    "whx_totalPages": 2
+  }
+}
+```
+
+- 新增/修改请求示例（笔记）：`{ "whx_title": "后台测试笔记", "whx_author": "管理员", "whx_category": "生活", "whx_likes": 12, "whx_body": "正文内容" }`
+- 商品必填：`whx_name`、`whx_price`（>0）；用户必填：`whx_name`、`whx_phone`（11 位手机号）
+- 删除成功响应：`{ "code": 0, "msg": "删除成功", "data": { "whx_id": "p1" } }`
+- 修改时间：2026-12-02 17:10

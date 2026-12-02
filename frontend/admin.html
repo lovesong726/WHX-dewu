@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>得物后台管理 · 吴慧贤</title>
+  <link rel="stylesheet" href="./css/whx_admin.css">
+</head>
+<body>
+  <section class="whx_login" id="whx_adminLogin">
+    <div class="whx_loginCard">
+      <p class="whx_loginBrand">DEWU · ADMIN</p>
+      <h1>得物后台管理</h1>
+      <p class="whx_loginSub">笔记 / 商品 / 用户 · 数据仪表盘</p>
+      <label class="whx_field">
+        <span>管理员账号</span>
+        <input type="text" id="whx_adminUser" value="admin" autocomplete="username">
+      </label>
+      <label class="whx_field">
+        <span>登录密码</span>
+        <input type="password" id="whx_adminPass" placeholder="请输入密码" autocomplete="current-password">
+      </label>
+      <p class="whx_loginError" id="whx_adminError"></p>
+      <button class="whx_primaryBtn" id="whx_adminLoginBtn">登 录</button>
+      <p class="whx_loginHint">课程演示账号：admin / whx123456</p>
+      <a class="whx_loginBack" href="index.html">← 返回项目首页</a>
+    </div>
+  </section>
+
+  <div class="whx_adminApp" id="whx_adminApp" hidden>
+    <aside class="whx_side">
+      <div class="whx_sideBrand">
+        <span class="whx_sideLogo">得</span>
+        <div>
+          <p>得物后台</p>
+          <small>Admin Console</small>
+        </div>
+      </div>
+      <nav class="whx_sideNav" id="whx_sideNav">
+        <button class="whx_sideNav__item whx_sideNav__item--active" data-whx-view="dashboard">仪表盘</button>
+        <button class="whx_sideNav__item" data-whx-view="posts">笔记管理</button>
+        <button class="whx_sideNav__item" data-whx-view="products">商品管理</button>
+        <button class="whx_sideNav__item" data-whx-view="users">用户管理</button>
+      </nav>
+      <div class="whx_sideFoot">
+        <a href="index.html">返回前台首页</a>
+        <button id="whx_adminLogout">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="whx_main">
+      <header class="whx_mainHead">
+        <div>
+          <h1 id="whx_viewTitle">仪表盘</h1>
+          <p id="whx_viewDesc">数据来自 /api/admin/dashboard 实时接口</p>
+        </div>
+        <span class="whx_adminUser" id="whx_adminName">admin</span>
+      </header>
+
+      <section class="whx_view" id="whx_viewDashboard">
+        <div class="whx_statGrid">
+          <article class="whx_statCard">
+            <p>笔记总数</p>
+            <strong id="whx_statPosts">0</strong>
+            <span>篇</span>
+          </article>
+          <article class="whx_statCard">
+            <p>商品总数</p>
+            <strong id="whx_statProducts">0</strong>
+            <span>件</span>
+          </article>
+          <article class="whx_statCard">
+            <p>注册用户</p>
+            <strong id="whx_statUsers">0</strong>
+            <span>人</span>
+          </article>
+          <article class="whx_statCard">
+            <p>累计点赞</p>
+            <strong id="whx_statLikes">0</strong>
+            <span>次</span>
+          </article>
+        </div>
+
+        <div class="whx_chartGrid">
+          <article class="whx_chartCard">
+            <h2>笔记分类分布</h2>
+            <canvas id="whx_chartCategory"></canvas>
+          </article>
+          <article class="whx_chartCard">
+            <h2>笔记点赞 Top 5</h2>
+            <canvas id="whx_chartLikes"></canvas>
+          </article>
+        </div>
+      </section>
+
+      <section class="whx_view" id="whx_viewEntity" hidden>
+        <div class="whx_toolbar">
+          <div class="whx_searchBox">
+            <input type="text" id="whx_adminSearch" placeholder="输入关键词搜索">
+            <button id="whx_adminSearchBtn">搜索</button>
+          </div>
+          <button class="whx_primaryBtn whx_primaryBtn--sm" id="whx_adminAdd">+ 新增</button>
+        </div>
+
+        <div class="whx_tableWrap">
+          <table class="whx_table">
+            <thead id="whx_tableHead"></thead>
+            <tbody id="whx_tableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="whx_pager">
+          <span id="whx_pageInfo">共 0 条</span>
+          <div>
+            <button id="whx_pagePrev">上一页</button>
+            <button id="whx_pageNext">下一页</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="whx_modalMask" id="whx_adminModal" hidden>
+    <div class="whx_modal">
+      <h3 id="whx_modalTitle">新增</h3>
+      <form class="whx_modalForm" id="whx_modalForm"></form>
+      <div class="whx_modalFoot">
+        <button class="whx_ghostBtn" id="whx_modalCancel">取消</button>
+        <button class="whx_primaryBtn whx_primaryBtn--sm" id="whx_modalSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="whx_toast" id="whx_adminToast"></div>
+
+  <script src="./js/whx_admin.js"></script>
+</body>
+</html>

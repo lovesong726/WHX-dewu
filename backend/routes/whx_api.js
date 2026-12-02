@@ -11,6 +11,8 @@ const {
 const { whx_getRankings } = require('../controllers/whx_rankController');
 const { whx_login } = require('../controllers/whx_authController');
 const { whx_chat } = require('../controllers/whx_chatController');
+const whx_admin = require('../controllers/whx_adminController');
+const { whx_adminAuth } = require('../utils/whx_adminAuth');
 
 const whx_router = express.Router();
 
@@ -31,5 +33,29 @@ whx_router.post('/login', whx_login);
 
 // 硅基流动大模型对话（AI 导购）
 whx_router.post('/chat', whx_chat);
+
+// ===== 后台管理 =====
+// 登录接口开放，其余管理接口必须携带有效 token
+whx_router.post('/admin/login', whx_admin.whx_adminLogin);
+
+whx_router.use('/admin', whx_adminAuth);
+
+whx_router.get('/admin/profile', whx_admin.whx_adminProfile);
+whx_router.get('/admin/dashboard', whx_admin.whx_adminDashboard);
+
+whx_router.get('/admin/posts', whx_admin.whx_adminPosts);
+whx_router.post('/admin/posts', whx_admin.whx_adminCreatePost);
+whx_router.put('/admin/posts/:id', whx_admin.whx_adminUpdatePost);
+whx_router.delete('/admin/posts/:id', whx_admin.whx_adminDeletePost);
+
+whx_router.get('/admin/products', whx_admin.whx_adminProducts);
+whx_router.post('/admin/products', whx_admin.whx_adminCreateProduct);
+whx_router.put('/admin/products/:id', whx_admin.whx_adminUpdateProduct);
+whx_router.delete('/admin/products/:id', whx_admin.whx_adminDeleteProduct);
+
+whx_router.get('/admin/users', whx_admin.whx_adminUsers);
+whx_router.post('/admin/users', whx_admin.whx_adminCreateUser);
+whx_router.put('/admin/users/:id', whx_admin.whx_adminUpdateUser);
+whx_router.delete('/admin/users/:id', whx_admin.whx_adminDeleteUser);
 
 module.exports = whx_router;

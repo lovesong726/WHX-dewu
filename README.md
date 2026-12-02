@@ -19,6 +19,7 @@
 - 我的页面订单、钱包、个人主页入口
 - 个人中心 Canvas 粒子头部、动态/视频/收藏 Tab 切换
 - 消息中心接入硅基流动大模型（Qwen2.5-7B），提供 AI 导购对话
+- 后台管理：笔记 / 商品 / 用户三实体 CRUD、搜索分页、登录鉴权、实时数据图表
 
 ## 技术架构
 
@@ -48,6 +49,7 @@
 │  ├─ mine.html              # 我的
 │  ├─ profile.html           # 个人中心
 │  ├─ chat.html              # 消息中心 · AI 导购
+│  ├─ admin.html             # 后台管理（登录 / 仪表盘 / CRUD）
 │  ├─ css/                   # 样式（whx_ 前缀）
 │  ├─ js/                    # 脚本（whx_ 前缀）
 │  ├─ fonts/                 # 图标字体目录
@@ -77,6 +79,11 @@
 | GET | `/api/rankings` | 热榜与推荐词 |
 | POST | `/api/login` | 手机号登录 |
 | POST | `/api/chat` | 硅基流动 AI 导购对话 |
+| POST | `/api/admin/login` | 管理员登录（返回 token） |
+| GET | `/api/admin/dashboard` | 仪表盘统计与图表数据 |
+| GET/POST/PUT/DELETE | `/api/admin/posts`、`/api/admin/products`、`/api/admin/users` | 三实体 CRUD，支持 `keyword`、`page`、`pageSize` |
+
+> 后台管理默认演示账号：`admin` / `whx123456`，未登录访问管理接口返回 401。
 
 ## 本地运行步骤
 
