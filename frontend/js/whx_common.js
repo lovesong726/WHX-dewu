@@ -84,7 +84,8 @@ function whx_openPageNav() {
     { whx_href: 'detail.html?id=p1', whx_text: '种草详情页' },
     { whx_href: 'login.html', whx_text: '登录页' },
     { whx_href: 'mine.html', whx_text: '我的' },
-    { whx_href: 'profile.html', whx_text: '个人中心' }
+    { whx_href: 'profile.html', whx_text: '个人中心' },
+    { whx_href: 'chat.html', whx_text: '消息中心 · AI 导购' }
   ];
 
   const whx_mask = document.createElement('div');

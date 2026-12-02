@@ -10,6 +10,7 @@ const {
 } = require('../controllers/whx_contentController');
 const { whx_getRankings } = require('../controllers/whx_rankController');
 const { whx_login } = require('../controllers/whx_authController');
+const { whx_chat } = require('../controllers/whx_chatController');
 
 const whx_router = express.Router();
 
@@ -27,5 +28,8 @@ whx_router.get('/rankings', whx_getRankings);
 
 // 登录
 whx_router.post('/login', whx_login);
+
+// 硅基流动大模型对话（AI 导购）
+whx_router.post('/chat', whx_chat);
 
 module.exports = whx_router;

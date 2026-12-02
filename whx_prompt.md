@@ -91,3 +91,11 @@
 4、创建 readme.md，在根目录下，包括学号、姓名。
 ```
 
+---
+
+## 2026-12-02 16:55 | DeepSeek-V4.1-Flash
+
+```text
+在explore.html的消息中心加LLM的设计，使用硅基流动，LLM 调用：实际调用大模型能力支持至少 1 项项目功能（路径 C 可前端直连调用），API密钥是sk-byxeddpbkqhdbqtwfhhxymsenuqyrfbxrbuuunfhfsurznek
+```
+

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>得物 · 消息中心</title>
+  <link rel="stylesheet" href="./css/whx_common.css">
+  <link rel="stylesheet" href="./css/whx_chat.css">
+</head>
+<body data-whx-tab="">
+  <div class="whx_app whx_chatPage">
+    <header class="whx_chatHeader">
+      <button class="whx_iconBtn" id="whx_chatBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <div class="whx_chatHeader__title">
+        <h1>消息中心</h1>
+        <p><span class="whx_chatOnline"></span>得物 AI 导购 · SiliconFlow</p>
+      </div>
+      <button class="whx_chatClear" id="whx_chatClear">清空</button>
+    </header>
+
+    <main class="whx_chatList" id="whx_chatList" aria-live="polite"></main>
+
+    <footer class="whx_chatFoot">
+      <div class="whx_chatSuggest" id="whx_chatSuggest">
+        <button data-whx-prompt="推荐一款500元以内的通勤包">500元以内通勤包</button>
+        <button data-whx-prompt="送男朋友生日礼物有什么推荐？">男友生日礼物</button>
+        <button data-whx-prompt="YSL黑金包值得买吗？">YSL黑金包值得买吗</button>
+        <button data-whx-prompt="秋冬通勤穿搭推荐">秋冬通勤穿搭</button>
+      </div>
+      <div class="whx_chatInputRow">
+        <input class="whx_chatInput" id="whx_chatInput" type="text" maxlength="500" placeholder="问问小得，比如：送男友生日礼物" autocomplete="off">
+        <button class="whx_chatSend" id="whx_chatSend">发送</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./js/whx_data.js"></script>
+  <script src="./js/whx_api.js"></script>
+  <script src="./js/whx_common.js"></script>
+  <script src="./js/whx_chat.js"></script>
+</body>
+</html>

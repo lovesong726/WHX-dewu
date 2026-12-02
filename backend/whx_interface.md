@@ -249,3 +249,41 @@
 
 - 失败示例（手机号格式错误时 HTTP 400）：`{ "code": 1, "msg": "请输入正确的 11 位手机号", "data": null }`
 - 修改时间：2026-12-02 16:10
+
+---
+
+## POST /api/chat
+
+- 接口路径：`/api/chat`
+- HTTP 方法：`POST`
+- 请求参数（JSON Body）：
+  - `message`：必填，用户本轮消息，最长 500 字
+  - `history`：可选，最近对话数组，元素为 `{ role: "user" | "assistant", content: "..." }`，服务端最多取 6 条
+- 请求示例：
+
+```json
+{
+  "message": "推荐一款500元以内的通勤包",
+  "history": [
+    { "role": "user", "content": "你好" },
+    { "role": "assistant", "content": "你好，我是得物 AI 导购小得～" }
+  ]
+}
+```
+
+- 响应格式（由服务端代理调用硅基流动 `https://api.siliconflow.cn/v1/chat/completions`，密钥存于 `backend/.env`）：
+
+```json
+{
+  "code": 0,
+  "msg": "回复成功",
+  "data": {
+    "whx_reply": "推荐你看看得物上的 FURLA 方型手拿包，价格在 450 元左右，简约设计很适合日常通勤。记得得物支持先鉴别后发货哦。",
+    "whx_model": "Qwen/Qwen2.5-7B-Instruct"
+  }
+}
+```
+
+- 失败示例（消息为空时 HTTP 400）：`{ "code": 1, "msg": "请输入消息内容", "data": null }`
+- 失败示例（模型超时）：`{ "code": 1, "msg": "模型响应超时，请稍后重试", "data": null }`
+- 修改时间：2026-12-02 16:55

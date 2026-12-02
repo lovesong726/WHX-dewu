@@ -18,6 +18,7 @@
 - 登录页手机号表单校验、协议勾选、登录态存储
 - 我的页面订单、钱包、个人主页入口
 - 个人中心 Canvas 粒子头部、动态/视频/收藏 Tab 切换
+- 消息中心接入硅基流动大模型（Qwen2.5-7B），提供 AI 导购对话
 
 ## 技术架构
 
@@ -27,6 +28,7 @@
 - 接口响应统一格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`
 - 静态资源：Express 托管 `frontend/` 目录，服务端口固定 `8213`
 - 数据库：预留 MySQL 配置（`backend/.env`），当前主数据由 JSON 驱动
+- 大模型：硅基流动（SiliconFlow）OpenAI 兼容接口，密钥存于 `backend/.env`，由后端代理调用
 
 目录结构：
 
@@ -45,6 +47,7 @@
 │  ├─ login.html             # 登录页
 │  ├─ mine.html              # 我的
 │  ├─ profile.html           # 个人中心
+│  ├─ chat.html              # 消息中心 · AI 导购
 │  ├─ css/                   # 样式（whx_ 前缀）
 │  ├─ js/                    # 脚本（whx_ 前缀）
 │  ├─ fonts/                 # 图标字体目录
@@ -73,6 +76,7 @@
 | GET | `/api/search?keyword=包` | 搜索（商品 + 笔记） |
 | GET | `/api/rankings` | 热榜与推荐词 |
 | POST | `/api/login` | 手机号登录 |
+| POST | `/api/chat` | 硅基流动 AI 导购对话 |
 
 ## 本地运行步骤
 

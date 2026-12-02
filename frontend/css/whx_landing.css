@@ -171,7 +171,7 @@ body {
 
 .whx_pageGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 13px;
   margin-top: 34px;
 }
@@ -202,6 +202,7 @@ body {
 .whx_pageCard:nth-child(6) { animation-delay: 0.37s; }
 .whx_pageCard:nth-child(7) { animation-delay: 0.42s; }
 .whx_pageCard:nth-child(8) { animation-delay: 0.47s; }
+.whx_pageCard:nth-child(9) { animation-delay: 0.52s; }
 
 .whx_pageCard::before {
   content: '';

@@ -16,6 +16,10 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!whx_item) {
       return;
     }
+    if (whx_item.getAttribute('data-whx-explore') === '消息中心') {
+      window.location.href = 'chat.html';
+      return;
+    }
     whx_toast('「' + whx_item.getAttribute('data-whx-explore') + '」功能即将上线');
   });
 });

@@ -41,9 +41,39 @@
 }
 
 .whx_exploreItem__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 15.5px;
   font-weight: 600;
   color: #111;
+}
+
+.whx_exploreItem__ai {
+  padding: 1px 6px;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 500;
+  color: #00a99d;
+  background: #e6faf7;
+  border: 1px solid #c7f0ea;
+  border-radius: 4px;
+}
+
+.whx_exploreItem__thumb--ai {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(140deg, #d9fff9, #7fe7da);
+  border-radius: 8px;
+}
+
+.whx_exploreItem__thumb--ai i {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  color: #087c71;
+  letter-spacing: 1px;
 }
 
 .whx_exploreItem__desc {
