@@ -35,12 +35,8 @@ document.addEventListener('DOMContentLoaded', function () {
     whx_toast('「' + whx_target.getAttribute('data-whx-mine-tip') + '」功能即将上线');
   });
 
-  const whx_settingBtn = document.querySelectorAll('.whx_mineTopBtn')[1];
+  const whx_settingBtn = document.getElementById('whx_mineSetting');
   whx_settingBtn.addEventListener('click', function () {
-    if (!whx_user) {
-      window.location.href = 'login.html';
-      return;
-    }
-    whx_toast('设置功能即将上线');
+    window.location.href = 'login.html';
   });
 });
