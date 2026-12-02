@@ -1,0 +1,110 @@
+/* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
+
+.whx_explore {
+  background: #f5f6f8;
+}
+
+.whx_exploreTitle {
+  padding: 16px 16px 12px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.whx_exploreList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 4px 10px 16px;
+}
+
+.whx_exploreItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 14px;
+  text-align: left;
+  background: #fff;
+  border-radius: 12px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.whx_exploreItem:active {
+  transform: scale(0.985);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.whx_exploreItem__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.whx_exploreItem__title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #111;
+}
+
+.whx_exploreItem__desc {
+  margin-top: 5px;
+  overflow: hidden;
+  font-size: 11.5px;
+  color: #999;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.whx_exploreItem__thumb {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: visible;
+}
+
+.whx_exploreItem__thumb img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.whx_exploreItem__thumb--card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #d9d4ff, #b9b0ff);
+  border-radius: 8px;
+}
+
+.whx_exploreItem__thumb--card i {
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  color: #4b3fbf;
+  letter-spacing: 1px;
+}
+
+.whx_exploreItem__badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  padding: 1px 4px;
+  font-size: 9px;
+  font-style: normal;
+  color: #fff;
+  background: #111;
+  border-radius: 3px;
+  transform: rotate(6deg);
+}
+
+.whx_exploreItem__badge--teal {
+  background: #00c2a8;
+}
+
+.whx_exploreItem__chevron {
+  flex: none;
+  font-size: 18px;
+  color: #c8c8c8;
+}

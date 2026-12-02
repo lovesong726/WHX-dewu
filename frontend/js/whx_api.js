@@ -1,0 +1,24 @@
+/* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
+
+async function whx_apiRequest(whx_path, whx_options) {
+  const whx_response = await fetch('/api' + whx_path, whx_options);
+  const whx_result = await whx_response.json();
+  console.log('[API] ' + whx_path, whx_result);
+
+  if (whx_result.code !== 0) {
+    throw new Error(whx_result.msg || '接口请求失败');
+  }
+  return whx_result.data;
+}
+
+function whx_apiGet(whx_path) {
+  return whx_apiRequest(whx_path, { method: 'GET' });
+}
+
+function whx_apiPost(whx_path, whx_body) {
+  return whx_apiRequest(whx_path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(whx_body || {})
+  });
+}

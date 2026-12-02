@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>得物 · 我的</title>
+  <link rel="stylesheet" href="./css/whx_common.css">
+  <link rel="stylesheet" href="./css/whx_mine.css">
+</head>
+<body data-whx-tab="mine">
+  <div class="whx_app whx_app--tabbar whx_minePage">
+    <header class="whx_mineHeader">
+      <div class="whx_mineHeader__bg">
+        <img class="whx_img" src="" alt="个人主页背景" id="whx_mineBg">
+      </div>
+      <div class="whx_mineHeader__mask"></div>
+
+      <div class="whx_mineHeader__top">
+        <button class="whx_mineTopBtn" data-whx-mine-tip="耳机模式" aria-label="耳机模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 14v-2a8 8 0 0116 0v2"/>
+            <rect x="3" y="13" width="4" height="7" rx="2"/>
+            <rect x="17" y="13" width="4" height="7" rx="2"/>
+          </svg>
+        </button>
+        <button class="whx_mineTopBtn" data-whx-mine-tip="更多设置" aria-label="更多设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="whx_mineProfile">
+        <a class="whx_mineAvatarLink" href="profile.html">
+          <img class="whx_mineAvatar whx_img" src="" alt="用户头像" id="whx_mineAvatar">
+        </a>
+        <div class="whx_mineProfile__main">
+          <p class="whx_mineName">
+            <span id="whx_mineName">不爱吃香菜Queen</span>
+            <span class="whx_mineGender">♀</span>
+            <span class="whx_mineLevel">Lv1</span>
+            <span class="whx_mineCredit">信誉★★</span>
+          </p>
+          <p class="whx_mineTags">
+            <span>未设置签名</span>
+            <span class="whx_mineTags__real">+待实名</span>
+          </p>
+          <p class="whx_mineStats">
+            <span>获赞与收藏 <b>0</b></span>
+            <span>关注 <b>0</b></span>
+            <span>粉丝 <b>0</b></span>
+          </p>
+        </div>
+        <a class="whx_mineHomeBtn" href="profile.html">主页 <span>›</span></a>
+      </div>
+    </header>
+
+    <div class="whx_mineSheet">
+      <section class="whx_mineBlock whx_mineBlock--entries">
+        <button class="whx_mineEntry" data-whx-mine-tip="创作中心">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 15l1.2-3.4L15 5.8l2.4 2.4-5.8 5.8L8 15z"/></svg>
+          <span>创作中心</span>
+        </button>
+        <button class="whx_mineEntry" data-whx-mine-tip="数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 16v-4M12 16V8M16 16v-2.5"/></svg>
+          <span>数据</span>
+        </button>
+        <button class="whx_mineEntry" data-whx-mine-tip="收益">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 8.5L12 12l3.5-3.5M12 12v5M9.5 13.5h5M9.5 16h5"/></svg>
+          <span>收益</span>
+        </button>
+        <button class="whx_mineEntry" data-whx-mine-tip="活动">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 20V4.5h9l-1.2 2.6L14 9.7H7"/><path d="M5 20h12"/></svg>
+          <span>活动</span>
+        </button>
+        <button class="whx_mineEntry" data-whx-mine-tip="免单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 9V6.5h16V9a2 2 0 000 6v2.5H4V15a2 2 0 000-6z"/><path d="M12 7.5v9" stroke-dasharray="2 2"/></svg>
+          <span>免单</span>
+        </button>
+      </section>
+
+      <section class="whx_mineBlock">
+        <div class="whx_mineBlock__head">
+          <h2 class="whx_mineBlock__title">订单</h2>
+          <button class="whx_mineBlock__more" data-whx-mine-tip="全部订单">全部 <span>›</span></button>
+        </div>
+        <div class="whx_orderRow">
+          <button class="whx_orderItem" data-whx-mine-tip="待付款">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16.5 15h1.5"/></svg>
+            <span>待付款</span>
+          </button>
+          <button class="whx_orderItem" data-whx-mine-tip="待发货">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>
+            <span>待发货</span>
+          </button>
+          <button class="whx_orderItem" data-whx-mine-tip="待收货">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+            <span>待收货</span>
+          </button>
+          <button class="whx_orderItem" data-whx-mine-tip="评价">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 3v-3H4z"/><path d="M8 9h8M8 12h5"/></svg>
+            <span>评价</span>
+          </button>
+          <button class="whx_orderItem" data-whx-mine-tip="退款/售后">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M9.5 10.5L12 8l2.5 2.5M9.5 13.5L12 16l2.5-2.5"/></svg>
+            <span>退款/售后</span>
+          </button>
+        </div>
+        <button class="whx_tipsBanner" data-whx-mine-tip="专属小贴士">
+          <span class="whx_tipsBanner__icon">196</span>
+          <span class="whx_tipsBanner__text"><b>专属小贴士</b>嘿，街头潮流玩家！请收下这份专为你定制的「潮流板鞋穿搭手册」…</span>
+          <span class="whx_tipsBanner__action">使用说明 ›</span>
+        </button>
+      </section>
+
+      <section class="whx_mineGrid">
+        <button class="whx_mineGrid__item" data-whx-mine-tip="想要">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.7-7 9-7 9z"/></svg>
+          <span class="whx_mineGrid__label">想要</span>
+          <span class="whx_mineGrid__value">10 ›</span>
+        </button>
+        <button class="whx_mineGrid__item" data-whx-mine-tip="我有">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg>
+          <span class="whx_mineGrid__label">我有</span>
+          <span class="whx_mineGrid__value">12 ›</span>
+        </button>
+        <button class="whx_mineGrid__item" data-whx-mine-tip="足迹">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9 4.5c1.3 0 2 1.1 2 2.6 0 1.2-.5 2.3-1.3 3.3-.7.9-1.2 2-1.2 3.1 0 1.8 1 3 2.5 3s2.3-1 2.9-2.6c.4-1 1-1.7 1.9-1.7 1.2 0 2 1.1 2 2.7 0 2.4-2 4.6-5 4.6-3.1 0-5.3-2.2-5.3-5.3 0-1.7.6-3.4 1.6-4.7.9-1.2 1.4-2.3 1.4-3.2 0-.9-.4-1.4-1-1.4"/></svg>
+          <span class="whx_mineGrid__label">足迹</span>
+          <span class="whx_mineGrid__value">4 ›</span>
+        </button>
+        <button class="whx_mineGrid__item" data-whx-mine-tip="关注">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 9a6 6 0 0112 0c0 5 2 6 2 6H4s2-1 2-6z"/><path d="M10 19a2 2 0 004 0"/></svg>
+          <span class="whx_mineGrid__label">关注</span>
+          <span class="whx_mineGrid__value">0 ›</span>
+        </button>
+      </section>
+
+      <section class="whx_mineBlock">
+        <div class="whx_mineBlock__head">
+          <h2 class="whx_mineBlock__title">钱包</h2>
+          <button class="whx_mineBlock__more" data-whx-mine-tip="全部钱包服务">全部 <span>›</span></button>
+        </div>
+        <div class="whx_walletRow">
+          <button class="whx_walletItem" data-whx-mine-tip="优惠券">
+            <b>28<small>°</small></b>
+            <span>优惠券</span>
+          </button>
+          <button class="whx_walletItem" data-whx-mine-tip="借钱">
+            <b><small>¥</small>1<small>*万</small></b>
+            <span>借钱</span>
+          </button>
+          <button class="whx_walletItem" data-whx-mine-tip="分期">
+            <b><small>¥</small>5<small>万</small></b>
+            <span>分期</span>
+          </button>
+          <button class="whx_walletItem" data-whx-mine-tip="美妆卡">
+            <b><small>¥</small>160<small>补贴</small></b>
+            <span>美妆卡</span>
+          </button>
+        </div>
+        <button class="whx_walletBanner" data-whx-mine-tip="随心省">
+          <span class="whx_walletBanner__tag">随心省</span>
+          <span class="whx_walletBanner__text">开卡立省 <b>135</b> 元</span>
+          <span class="whx_walletBanner__action">立即领取</span>
+        </button>
+      </section>
+
+      <section class="whx_sellerRow">
+        <button class="whx_sellerCard" data-whx-mine-tip="申请成为个人卖家">
+          <span class="whx_sellerCard__title">申请成为个人卖家</span>
+          <span class="whx_sellerCard__desc">出售闲置 快速回血</span>
+        </button>
+        <button class="whx_sellerCard" data-whx-mine-tip="企业/品牌商家入驻">
+          <span class="whx_sellerCard__title">企业/品牌商家入驻</span>
+          <span class="whx_sellerCard__desc">企业商家0元入驻</span>
+        </button>
+      </section>
+    </div>
+
+    <nav id="whx_tabbar"></nav>
+  </div>
+
+  <script src="./js/whx_data.js"></script>
+  <script src="./js/whx_common.js"></script>
+  <script src="./js/whx_mine.js"></script>
+</body>
+</html>

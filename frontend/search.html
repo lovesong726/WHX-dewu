@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>得物 · 搜索</title>
+  <link rel="stylesheet" href="./css/whx_common.css">
+  <link rel="stylesheet" href="./css/whx_search.css">
+</head>
+<body data-whx-tab="">
+  <div class="whx_app whx_searchPage">
+    <header class="whx_searchHeader">
+      <button class="whx_iconBtn" id="whx_backBtn" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 5l-7 7 7 7"/>
+        </svg>
+      </button>
+      <div class="whx_searchBox">
+        <input class="whx_searchInput" id="whx_searchInput" type="text" value="香奈儿康鹏包" placeholder="搜索你想要的" autocomplete="off">
+        <button class="whx_searchBox__scan" id="whx_scanBtn" aria-label="识图搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M4 9V6.5A2.5 2.5 0 016.5 4H9M15 4h2.5A2.5 2.5 0 0120 6.5V9M20 15v2.5a2.5 2.5 0 01-2.5 2.5H15M9 20H6.5A2.5 2.5 0 014 17.5V15"/>
+            <path d="M8 12h8"/>
+          </svg>
+        </button>
+      </div>
+      <button class="whx_searchSubmit" id="whx_searchSubmit">搜索</button>
+    </header>
+
+    <div class="whx_suggestPanel" id="whx_suggestPanel"></div>
+
+    <main class="whx_discovery" id="whx_discovery">
+      <section class="whx_section">
+        <div class="whx_section__head">
+          <h2 class="whx_section__title">历史记录</h2>
+          <button class="whx_trashBtn" id="whx_clearHistory" aria-label="清空历史记录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5"/>
+            </svg>
+          </button>
+        </div>
+        <div class="whx_chipList" id="whx_historyList"></div>
+        <button class="whx_expandBtn" id="whx_expandHistory" aria-label="展开更多历史记录">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </button>
+      </section>
+
+      <section class="whx_section">
+        <div class="whx_section__head">
+          <h2 class="whx_section__title">猜你想搜</h2>
+          <button class="whx_refreshBtn" id="whx_refreshSuggest" aria-label="换一换">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 11a8 8 0 10-2.3 6.3"/>
+              <path d="M20 5v6h-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="whx_suggestGrid" id="whx_suggestGrid"></div>
+      </section>
+
+      <section class="whx_hotArea">
+        <div class="whx_hotCard">
+          <div class="whx_hotCard__head">
+            <span class="whx_hotCard__dot"></span>
+            <h3 class="whx_hotCard__title">得物新热榜</h3>
+          </div>
+          <ol class="whx_hotList" id="whx_hotList"></ol>
+          <p class="whx_hotCard__more">查看完整得物新热榜 ›</p>
+        </div>
+        <div class="whx_hotCard">
+          <div class="whx_hotCard__head">
+            <span class="whx_hotCard__dot"></span>
+            <h3 class="whx_hotCard__title">活动榜</h3>
+          </div>
+          <ol class="whx_hotList" id="whx_activityList"></ol>
+        </div>
+      </section>
+    </main>
+
+    <section class="whx_results" id="whx_results" hidden></section>
+
+    <button class="whx_voiceBtn" id="whx_voiceBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <rect x="9" y="3.5" width="6" height="11" rx="3"/>
+        <path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/>
+      </svg>
+      按住 语音搜索
+    </button>
+  </div>
+
+  <script src="./js/whx_data.js"></script>
+  <script src="./js/whx_api.js"></script>
+  <script src="./js/whx_common.js"></script>
+  <script src="./js/whx_search.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>得物 · 购买</title>
+  <link rel="stylesheet" href="./css/whx_common.css">
+  <link rel="stylesheet" href="./css/whx_buy.css">
+</head>
+<body data-whx-tab="buy">
+  <div class="whx_app whx_app--tabbar">
+    <header class="whx_buyHeader" id="whx_buyHeader">
+      <div class="whx_buyHeader__row">
+        <a class="whx_searchPill" href="search.html">
+          <span class="whx_searchPill__hint">男生送礼实用生日</span>
+          <span class="whx_searchPill__scan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <path d="M4 9V6.5A2.5 2.5 0 016.5 4H9M15 4h2.5A2.5 2.5 0 0120 6.5V9M20 15v2.5a2.5 2.5 0 01-2.5 2.5H15M9 20H6.5A2.5 2.5 0 014 17.5V15"/>
+              <path d="M8 12h8"/>
+            </svg>
+          </span>
+        </a>
+        <a class="whx_searchBtn" href="search.html">搜索</a>
+      </div>
+      <nav class="whx_buyTabs" id="whx_buyTabs">
+        <button class="whx_buyTabs__item whx_buyTabs__item--active" data-whx-category="推荐">推荐</button>
+        <button class="whx_buyTabs__item" data-whx-category="包袋">包袋</button>
+        <button class="whx_buyTabs__item" data-whx-category="服饰">女装</button>
+        <button class="whx_buyTabs__item" data-whx-category="服饰">男装</button>
+        <button class="whx_buyTabs__item" data-whx-category="美妆">美妆</button>
+        <button class="whx_buyTabs__item" data-whx-category="鞋类">鞋类</button>
+        <button class="whx_buyTabs__item" data-whx-category="包袋">饰品</button>
+        <button class="whx_buyTabs__item whx_buyTabs__more" data-whx-category="推荐">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          分类
+        </button>
+      </nav>
+    </header>
+
+    <section class="whx_categoryRow" id="whx_categoryRow">
+      <button class="whx_category" data-whx-cat-tip="送礼指南">
+        <span class="whx_category__thumb whx_category__thumb--blue"><img class="whx_img" src="" alt="送礼指南"></span>
+        <span class="whx_category__text">送礼指南</span>
+      </button>
+      <button class="whx_category" data-whx-cat-tip="宠女神包">
+        <span class="whx_category__thumb"><img class="whx_img" src="" alt="宠女神包"></span>
+        <span class="whx_category__text">宠女神包</span>
+      </button>
+      <button class="whx_category" data-whx-cat-tip="星愿森林">
+        <span class="whx_category__thumb"><img class="whx_img" src="" alt="星愿森林"></span>
+        <span class="whx_category__text">星愿森林</span>
+      </button>
+      <button class="whx_category" data-whx-cat-tip="品牌专区">
+        <span class="whx_category__thumb"><img class="whx_img" src="" alt="品牌专区"></span>
+        <span class="whx_category__text">品牌专区</span>
+      </button>
+      <button class="whx_category" data-whx-cat-tip="疯狂折扣">
+        <span class="whx_category__thumb"><img class="whx_img" src="" alt="疯狂折扣"></span>
+        <span class="whx_category__text">疯狂折扣</span>
+      </button>
+    </section>
+
+    <section class="whx_promo">
+      <span class="whx_promo__badge">得物</span>
+      <span class="whx_promo__text">先鉴别后发货的开拓者</span>
+      <span class="whx_promo__divider"></span>
+      <span class="whx_promo__news">得物给贵州山区儿童建了个新球场</span>
+      <span class="whx_promo__arrow">›</span>
+    </section>
+
+    <main class="whx_productGrid" id="whx_productGrid"></main>
+
+    <nav id="whx_tabbar"></nav>
+  </div>
+
+  <script src="./js/whx_data.js"></script>
+  <script src="./js/whx_api.js"></script>
+  <script src="./js/whx_common.js"></script>
+  <script src="./js/whx_buy.js"></script>
+</body>
+</html>

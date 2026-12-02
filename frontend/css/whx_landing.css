@@ -1,0 +1,312 @@
+/* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: #eef7f5;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(0, 194, 168, 0.18), transparent 55%),
+    radial-gradient(ellipse at 90% 20%, rgba(84, 120, 255, 0.14), transparent 50%),
+    linear-gradient(160deg, #06100f 0%, #081714 45%, #050c0b 100%);
+}
+
+.whx_landingCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.whx_landingOrb {
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.whx_landingOrb--one {
+  top: -90px;
+  left: -60px;
+  width: 280px;
+  height: 280px;
+  background: rgba(0, 194, 168, 0.35);
+  animation: whx_orbFloat 11s ease-in-out infinite alternate;
+}
+
+.whx_landingOrb--two {
+  right: -80px;
+  bottom: -60px;
+  width: 320px;
+  height: 320px;
+  background: rgba(66, 108, 255, 0.28);
+  animation: whx_orbFloat 14s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes whx_orbFloat {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(30px, 40px, 0) scale(1.12);
+  }
+}
+
+.whx_landing {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 64px 24px 36px;
+}
+
+.whx_landingHead {
+  animation: whx_landingUp 0.7s ease both;
+}
+
+.whx_landingEyebrow {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: rgba(0, 214, 189, 0.85);
+  text-transform: uppercase;
+}
+
+.whx_landingTitle {
+  margin-top: 16px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 1px;
+}
+
+.whx_landingTitle span {
+  color: transparent;
+  background: linear-gradient(92deg, #ffffff 8%, #47e4d0 58%, #8fa8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.whx_landingDesc {
+  margin-top: 14px;
+  font-size: 14px;
+  color: rgba(226, 244, 241, 0.62);
+}
+
+.whx_landingTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.whx_landingTags span {
+  padding: 5px 11px;
+  font-size: 11px;
+  color: rgba(224, 247, 243, 0.78);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+.whx_studentCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 28px;
+  padding: 12px 16px 12px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  animation: whx_landingUp 0.7s 0.08s ease both;
+}
+
+.whx_studentCard__avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 19px;
+  font-weight: 600;
+  color: #04201c;
+  background: linear-gradient(140deg, #7ff0e2, #00b49b);
+  border-radius: 13px;
+  box-shadow: 0 6px 18px rgba(0, 194, 168, 0.32);
+}
+
+.whx_studentCard__name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.whx_studentCard__id {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: rgba(224, 245, 241, 0.6);
+  letter-spacing: 1px;
+}
+
+.whx_studentCard__badge {
+  margin-left: 6px;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #7ff0e2;
+  background: rgba(0, 194, 168, 0.12);
+  border: 1px solid rgba(0, 214, 189, 0.32);
+  border-radius: 6px;
+}
+
+.whx_pageGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-top: 34px;
+}
+
+.whx_pageCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 118px;
+  padding: 18px 18px 16px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
+  animation: whx_landingUp 0.6s ease both;
+}
+
+.whx_pageCard:nth-child(1) { animation-delay: 0.12s; }
+.whx_pageCard:nth-child(2) { animation-delay: 0.17s; }
+.whx_pageCard:nth-child(3) { animation-delay: 0.22s; }
+.whx_pageCard:nth-child(4) { animation-delay: 0.27s; }
+.whx_pageCard:nth-child(5) { animation-delay: 0.32s; }
+.whx_pageCard:nth-child(6) { animation-delay: 0.37s; }
+.whx_pageCard:nth-child(7) { animation-delay: 0.42s; }
+.whx_pageCard:nth-child(8) { animation-delay: 0.47s; }
+
+.whx_pageCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #00d6bd, transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.whx_pageCard:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(0, 214, 189, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+  transform: translateY(-4px);
+}
+
+.whx_pageCard:hover::before {
+  opacity: 1;
+}
+
+.whx_pageCard__index {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  color: rgba(0, 214, 189, 0.8);
+  letter-spacing: 1px;
+}
+
+.whx_pageCard__name {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.whx_pageCard__desc {
+  padding-right: 14px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: rgba(220, 242, 238, 0.5);
+}
+
+.whx_pageCard__arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: 15px;
+  color: rgba(0, 214, 189, 0.55);
+  transition: transform 0.28s ease, color 0.28s ease;
+}
+
+.whx_pageCard:hover .whx_pageCard__arrow {
+  color: #47e4d0;
+  transform: translateX(3px);
+}
+
+.whx_landingFoot {
+  margin-top: 30px;
+  padding-top: 18px;
+  font-size: 11px;
+  color: rgba(210, 235, 231, 0.35);
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  animation: whx_landingUp 0.7s 0.5s ease both;
+}
+
+@keyframes whx_landingUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .whx_pageGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .whx_landing {
+    padding: 44px 18px 28px;
+  }
+
+  .whx_landingTitle {
+    font-size: 32px;
+  }
+
+  .whx_pageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .whx_studentCard {
+    display: flex;
+    width: 100%;
+  }
+
+  .whx_studentCard__badge {
+    margin-left: auto;
+  }
+}

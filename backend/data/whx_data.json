@@ -1,0 +1,366 @@
+{
+  "posts": [
+    {
+      "whx_id": "p1",
+      "whx_title": "奖励自己的新包包！YSL黑金太好看啦··✨",
+      "whx_author": "风缓岁月安然",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20with%20long%20hair%2C%20warm%20soft%20lighting%2C%20natural%20makeup%2C%20smiling",
+      "whx_likes": 24,
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20leather%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography",
+      "whx_category": "穿搭",
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20leather%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20paper%20shopping%20bag%20with%20gold%20logo%20on%20black%20table%2C%20dark%20elegant%20product%20photo"
+      ],
+      "whx_body": "想挑个日常都能背的黑包，看到这只YSL腋下包直接走不动路了！黑色的光泽皮面摸着特别舒服，配上经典的金色logo，搭大衣、毛衣都很高级。\n\n容量比想象中大，手机、气垫、口红都能装下，通勤和约会都很合适，真的越看越喜欢。",
+      "whx_product": {
+        "whx_name": "SAINT LAURENT圣罗兰 YSL Le 5 A 7 做旧金标Logo 牛皮革腋下包",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+        "whx_tag": "限时补¥50"
+      }
+    },
+    {
+      "whx_id": "p2",
+      "whx_title": "为什么线下849，线上四百多。四百多差哪里了",
+      "whx_author": "终究不想遗憾",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 531,
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=flat%20lay%20of%20white%20sneakers%20and%20a%20small%20blue%20handbag%20on%20beige%20background%2C%20minimal%20ecommerce%20photography%2C%20top%20view",
+      "whx_category": "潮玩",
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=flat%20lay%20of%20white%20sneakers%20and%20a%20small%20blue%20handbag%20on%20beige%20background%2C%20minimal%20ecommerce%20photography%2C%20top%20view",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20suede%20sneakers%20with%20white%20stripes%20on%20black%20shoe%20box%2C%20studio%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20quilted%20small%20shoulder%20bag%20with%20blue%20strap%2C%20held%20by%20a%20hand%2C%20on%20beige%20couch%2C%20lifestyle%20product%20photo"
+      ],
+      "whx_body": "同一双鞋，线下门店标价和线上差了将近一半，到底差在哪里？\n\n做了几天功课：货期、渠道、版本都会影响价格，得物这边有鉴别和售后，买之前还是要看清楚版本和尺码。",
+      "whx_product": {
+        "whx_name": "adidas 三叶草 SAMBA OG 复古低帮休闲板鞋",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20suede%20sneakers%20with%20white%20stripes%20on%20black%20shoe%20box%2C%20studio%20product%20photography",
+        "whx_tag": "平台鉴别"
+      }
+    },
+    {
+      "whx_id": "p3",
+      "whx_title": "搭大衣、毛衣都好看，拍照氛围感直接拉满",
+      "whx_author": "晚风慢慢",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20with%20long%20hair%2C%20warm%20soft%20lighting%2C%20natural%20makeup%2C%20smiling",
+      "whx_likes": 88,
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=asian%20woman%20wearing%20large%20gray%20monogram%20scarf%20and%20white%20sweater%2C%20mirror%20selfie%20in%20bright%20room%2C%20fashion%20lifestyle%20photo",
+      "whx_category": "穿搭",
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=asian%20woman%20wearing%20large%20gray%20monogram%20scarf%20and%20white%20sweater%2C%20mirror%20selfie%20in%20bright%20room%2C%20fashion%20lifestyle%20photo",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20leather%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=light%20blue%20oversized%20hoodie%2C%20white%20background%2C%20streetwear%20product%20photography"
+      ],
+      "whx_body": "入冬第一件围巾选了灰色老花，真的好搭。\n\n配白色毛衣很温柔，配黑色大衣又很利落，随便一拍氛围感就出来了。",
+      "whx_product": {
+        "whx_name": "LOUIS VUITTON 路易威登 灰色老花羊毛围巾",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=asian%20woman%20wearing%20large%20gray%20monogram%20scarf%20and%20white%20sweater%2C%20mirror%20selfie%20in%20bright%20room%2C%20fashion%20lifestyle%20photo",
+        "whx_tag": "冬日精选"
+      }
+    },
+    {
+      "whx_id": "p4",
+      "whx_title": "阿迪泥小汁~双肩包都设计的介么韩里韩气的嘛~",
+      "whx_author": "财财小喵喵",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 170,
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20quilted%20small%20shoulder%20bag%20with%20blue%20strap%2C%20held%20by%20a%20hand%2C%20on%20beige%20couch%2C%20lifestyle%20product%20photo",
+      "whx_category": "穿搭",
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20quilted%20small%20shoulder%20bag%20with%20blue%20strap%2C%20held%20by%20a%20hand%2C%20on%20beige%20couch%2C%20lifestyle%20product%20photo",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=light%20blue%20oversized%20hoodie%2C%20white%20background%2C%20streetwear%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20suede%20sneakers%20with%20white%20stripes%20on%20black%20shoe%20box%2C%20studio%20product%20photography"
+      ],
+      "whx_body": "这只小白包真的很有韩系感，蓝色肩带是点睛之笔。\n\n容量日常够用，斜挎和单肩都好看，周末出门就背它了。",
+      "whx_product": {
+        "whx_name": "adidas 三叶草 白色绗缝迷你斜挎包",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20quilted%20small%20shoulder%20bag%20with%20blue%20strap%2C%20held%20by%20a%20hand%2C%20on%20beige%20couch%2C%20lifestyle%20product%20photo",
+        "whx_tag": "新品"
+      }
+    },
+    {
+      "whx_id": "p5",
+      "whx_title": "秋冬通勤必备的黑色小方包，容量真的很惊喜",
+      "whx_author": "小满同学",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20with%20long%20hair%2C%20warm%20soft%20lighting%2C%20natural%20makeup%2C%20smiling",
+      "whx_likes": 96,
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+      "whx_category": "穿搭",
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=small%20black%20leather%20hobo%20shoulder%20bag%2C%20pure%20white%20background%2C%20minimal%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography"
+      ],
+      "whx_body": "黑色小方包永远不会出错，链条质感很好，通勤背刚刚好。",
+      "whx_product": {
+        "whx_name": "CinviKrose 精致实用时尚气垫包",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+        "whx_tag": "礼盒可选"
+      }
+    },
+    {
+      "whx_id": "p6",
+      "whx_title": "周末宅家听黑胶，治愈感拉满",
+      "whx_author": "不爱吃香菜Queen",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 146,
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20retro%20vinyl%20record%20player%20on%20wooden%20desk%2C%20cozy%20room%2C%20warm%20light%2C%20lifestyle%20photography",
+      "whx_category": "潮玩",
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20retro%20vinyl%20record%20player%20on%20wooden%20desk%2C%20cozy%20room%2C%20warm%20light%2C%20lifestyle%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=christmas%20gift%20set%20with%20teal%20ornaments%20and%20small%20handbag%2C%20festive%20flat%20lay%2C%20clean%20background"
+      ],
+      "whx_body": "音质不错，性价比极强，外观漂亮，材质好，重量轻便，质感也很在线。",
+      "whx_product": {
+        "whx_name": "复古黑胶唱片机 蓝牙音响一体机",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20retro%20vinyl%20record%20player%20on%20wooden%20desk%2C%20cozy%20room%2C%20warm%20light%2C%20lifestyle%20photography",
+        "whx_tag": "好物推荐"
+      }
+    }
+  ],
+  "products": [
+    {
+      "whx_id": "pr1",
+      "whx_name": "CinviKrose 精致实用时尚气垫包",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+      "whx_price": 206,
+      "whx_origin": 380,
+      "whx_rating": "9.5",
+      "whx_reviews": "649",
+      "whx_paid": "2.4万+人付款",
+      "whx_tag": "礼盒可选",
+      "whx_category": "包袋",
+      "whx_title": "CinviKrose 精致实用时尚气垫包",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 128,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20paper%20shopping%20bag%20with%20gold%20logo%20on%20black%20table%2C%20dark%20elegant%20product%20photo"
+      ],
+      "whx_body": "正品保障 · 先鉴别后发货。\n\n平台已完成多道鉴别流程，支持 7 天无理由退换，具体成色与尺码可在购买页选择。",
+      "whx_product": {
+        "whx_name": "CinviKrose 精致实用时尚气垫包",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+        "whx_tag": "礼盒可选"
+      }
+    },
+    {
+      "whx_id": "pr2",
+      "whx_name": "COACH蔻驰 Mollie 25 金标Logo老花托特包",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=beige%20monogram%20canvas%20tote%20bag%20with%20leather%20handles%2C%20white%20background%2C%20studio%20product%20photography",
+      "whx_price": 1299,
+      "whx_origin": 1690,
+      "whx_rating": "",
+      "whx_reviews": "",
+      "whx_paid": "1.2万+人付款",
+      "whx_tag": "NEW 新品发售",
+      "whx_category": "包袋",
+      "whx_title": "COACH蔻驰 Mollie 25 金标Logo老花托特包",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 168,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=beige%20monogram%20canvas%20tote%20bag%20with%20leather%20handles%2C%20white%20background%2C%20studio%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background"
+      ],
+      "whx_body": "经典老花托特包，通勤容量充足，肩带可调节。\n\n平台鉴别后发货，支持 7 天无理由退换。",
+      "whx_product": {
+        "whx_name": "COACH蔻驰 Mollie 25 金标Logo老花托特包",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=beige%20monogram%20canvas%20tote%20bag%20with%20leather%20handles%2C%20white%20background%2C%20studio%20product%20photography",
+        "whx_tag": "NEW 新品发售"
+      }
+    },
+    {
+      "whx_id": "pr3",
+      "whx_name": "【定制球鞋】adidas BARRED",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20suede%20sneakers%20with%20white%20stripes%20on%20black%20shoe%20box%2C%20studio%20product%20photography",
+      "whx_price": 319,
+      "whx_origin": 699,
+      "whx_rating": "",
+      "whx_reviews": "",
+      "whx_paid": "345人付款",
+      "whx_tag": "AR试穿",
+      "whx_category": "鞋类",
+      "whx_title": "【定制球鞋】adidas BARRED",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 96,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20suede%20sneakers%20with%20white%20stripes%20on%20black%20shoe%20box%2C%20studio%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=flat%20lay%20of%20white%20sneakers%20and%20a%20small%20blue%20handbag%20on%20beige%20background%2C%20minimal%20ecommerce%20photography%2C%20top%20view",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20quilted%20small%20shoulder%20bag%20with%20blue%20strap%2C%20held%20by%20a%20hand%2C%20on%20beige%20couch%2C%20lifestyle%20product%20photo"
+      ],
+      "whx_body": "支持 AR 试穿，线上线下同款。\n\n下单前请确认尺码，平台鉴别后发货。",
+      "whx_product": {
+        "whx_name": "【定制球鞋】adidas BARRED",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20suede%20sneakers%20with%20white%20stripes%20on%20black%20shoe%20box%2C%20studio%20product%20photography",
+        "whx_tag": "AR试穿"
+      }
+    },
+    {
+      "whx_id": "pr4",
+      "whx_name": "CHARLES&KEITH 小ck 秋冬新款单肩包",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=small%20black%20leather%20hobo%20shoulder%20bag%2C%20pure%20white%20background%2C%20minimal%20product%20photography",
+      "whx_price": 338,
+      "whx_origin": 599,
+      "whx_rating": "9.5",
+      "whx_reviews": "387",
+      "whx_paid": "1.5万+人付款",
+      "whx_tag": "尖货直补",
+      "whx_category": "包袋",
+      "whx_title": "CHARLES&KEITH 小ck 秋冬新款单肩包",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20with%20long%20hair%2C%20warm%20soft%20lighting%2C%20natural%20makeup%2C%20smiling",
+      "whx_likes": 204,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=small%20black%20leather%20hobo%20shoulder%20bag%2C%20pure%20white%20background%2C%20minimal%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography"
+      ],
+      "whx_body": "秋冬新款，小ck 经典版型，日常通勤百搭。\n\n平台鉴别后发货，支持 7 天无理由退换。",
+      "whx_product": {
+        "whx_name": "CHARLES&KEITH 小ck 秋冬新款单肩包",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=small%20black%20leather%20hobo%20shoulder%20bag%2C%20pure%20white%20background%2C%20minimal%20product%20photography",
+        "whx_tag": "尖货直补"
+      }
+    },
+    {
+      "whx_id": "pr5",
+      "whx_name": "得物自营 美式复古连帽卫衣 加绒加厚",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=light%20blue%20oversized%20hoodie%2C%20white%20background%2C%20streetwear%20product%20photography",
+      "whx_price": 259,
+      "whx_origin": 399,
+      "whx_rating": "9.4",
+      "whx_reviews": "268",
+      "whx_paid": "8千+人付款",
+      "whx_tag": "品牌直供",
+      "whx_category": "服饰",
+      "whx_title": "得物自营 美式复古连帽卫衣 加绒加厚",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 132,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=light%20blue%20oversized%20hoodie%2C%20white%20background%2C%20streetwear%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=asian%20woman%20wearing%20large%20gray%20monogram%20scarf%20and%20white%20sweater%2C%20mirror%20selfie%20in%20bright%20room%2C%20fashion%20lifestyle%20photo",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=white%20quilted%20small%20shoulder%20bag%20with%20blue%20strap%2C%20held%20by%20a%20hand%2C%20on%20beige%20couch%2C%20lifestyle%20product%20photo"
+      ],
+      "whx_body": "得物自营美式复古卫衣，加绒加厚，秋冬百搭。\n\n支持 7 天无理由退换。",
+      "whx_product": {
+        "whx_name": "得物自营 美式复古连帽卫衣 加绒加厚",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=light%20blue%20oversized%20hoodie%2C%20white%20background%2C%20streetwear%20product%20photography",
+        "whx_tag": "品牌直供"
+      }
+    },
+    {
+      "whx_id": "pr6",
+      "whx_name": "圣罗兰 YSL 黑鸦片香水 50ml 礼盒装",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+      "whx_price": 699,
+      "whx_origin": 899,
+      "whx_rating": "9.6",
+      "whx_reviews": "1.2万",
+      "whx_paid": "6千+人付款",
+      "whx_tag": "礼盒装",
+      "whx_category": "美妆",
+      "whx_title": "圣罗兰 YSL 黑鸦片香水 50ml 礼盒装",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20with%20long%20hair%2C%20warm%20soft%20lighting%2C%20natural%20makeup%2C%20smiling",
+      "whx_likes": 310,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=pink%20cosmetic%20gift%20set%20with%20perfume%20and%20lipstick%2C%20pastel%20background%2C%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=christmas%20gift%20set%20with%20teal%20ornaments%20and%20small%20handbag%2C%20festive%20flat%20lay%2C%20clean%20background"
+      ],
+      "whx_body": "黑鸦片经典香调，礼盒装含正装与旅行装。\n\n平台鉴别后发货，支持 7 天无理由退换。",
+      "whx_product": {
+        "whx_name": "圣罗兰 YSL 黑鸦片香水 50ml 礼盒装",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20perfume%20bottle%20with%20gold%20cap%20on%20black%20gift%20box%2C%20luxury%20product%20photography%2C%20dark%20background",
+        "whx_tag": "礼盒装"
+      }
+    },
+    {
+      "whx_id": "pr7",
+      "whx_name": "得物×星愿森林 圣诞限定礼盒",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=christmas%20gift%20set%20with%20teal%20ornaments%20and%20small%20handbag%2C%20festive%20flat%20lay%2C%20clean%20background",
+      "whx_price": 199,
+      "whx_origin": 299,
+      "whx_rating": "9.7",
+      "whx_reviews": "980",
+      "whx_paid": "3千+人付款",
+      "whx_tag": "圣诞限定",
+      "whx_category": "美妆",
+      "whx_title": "得物×星愿森林 圣诞限定礼盒",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20in%20beige%20sweater%2C%20cozy%20room%2C%20soft%20light",
+      "whx_likes": 258,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=christmas%20gift%20set%20with%20teal%20ornaments%20and%20small%20handbag%2C%20festive%20flat%20lay%2C%20clean%20background",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=teal%20christmas%20tree%20with%20silver%20ornaments%2C%20light%20background%2C%20festive%20minimal%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=pink%20cosmetic%20gift%20set%20with%20perfume%20and%20lipstick%2C%20pastel%20background%2C%20product%20photography"
+      ],
+      "whx_body": "得物 × 星愿森林联名圣诞限定礼盒，送礼首选。\n\n数量有限，售完即止。",
+      "whx_product": {
+        "whx_name": "得物×星愿森林 圣诞限定礼盒",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=christmas%20gift%20set%20with%20teal%20ornaments%20and%20small%20handbag%2C%20festive%20flat%20lay%2C%20clean%20background",
+        "whx_tag": "圣诞限定"
+      }
+    },
+    {
+      "whx_id": "pr8",
+      "whx_name": "轻奢链条小方包 通勤单肩斜挎两用",
+      "whx_image": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20leather%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography",
+      "whx_price": 458,
+      "whx_origin": 780,
+      "whx_rating": "9.3",
+      "whx_reviews": "521",
+      "whx_paid": "4千+人付款",
+      "whx_tag": "每日上新",
+      "whx_category": "包袋",
+      "whx_title": "轻奢链条小方包 通勤单肩斜挎两用",
+      "whx_author": "得物官方",
+      "whx_avatar": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=portrait%20of%20young%20asian%20woman%20with%20long%20hair%2C%20warm%20soft%20lighting%2C%20natural%20makeup%2C%20smiling",
+      "whx_likes": 187,
+      "whx_images": [
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20leather%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=small%20black%20leather%20hobo%20shoulder%20bag%2C%20pure%20white%20background%2C%20minimal%20product%20photography",
+        "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=black%20quilted%20leather%20shoulder%20bag%20with%20silver%20chain%20strap%2C%20on%20light%20gray%20background%2C%20luxury%20product%20photography"
+      ],
+      "whx_body": "轻奢链条小方包，单肩斜挎两用，通勤百搭。\n\n平台鉴别后发货。",
+      "whx_product": {
+        "whx_name": "轻奢链条小方包 通勤单肩斜挎两用",
+        "whx_thumb": "https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?image_size=square&prompt=luxury%20black%20leather%20hobo%20shoulder%20bag%20with%20gold%20logo%20buckle%2C%20on%20black%20gift%20box%2C%20beige%20curtain%20background%2C%20soft%20studio%20lighting%2C%20high%20end%20product%20photography",
+        "whx_tag": "每日上新"
+      }
+    }
+  ],
+  "hotList": [
+    { "whx_rank": 1, "whx_text": "耐克Ja4 High「电光绿」曝光", "whx_tag": "" },
+    { "whx_rank": 2, "whx_text": "准者「氢3」提前开箱", "whx_tag": "新品" },
+    { "whx_rank": 3, "whx_text": "AJ11「Space Jam」来袭", "whx_tag": "热门" },
+    { "whx_rank": 4, "whx_text": "Adizero EVO SL 2登场", "whx_tag": "" },
+    { "whx_rank": 5, "whx_text": "影石Ace Pro 3新品发布", "whx_tag": "" },
+    { "whx_rank": 6, "whx_text": "回春丹演唱会火热抢购中", "whx_tag": "" },
+    { "whx_rank": 7, "whx_text": "泡泡玛特Hirono「风止之处」上新", "whx_tag": "潮" },
+    { "whx_rank": 8, "whx_text": "王者荣耀S46赛季前瞻", "whx_tag": "" }
+  ],
+  "activityList": [
+    { "whx_rank": 1, "whx_text": "#幸福是收到礼物的瞬间", "whx_tag": "" },
+    { "whx_rank": 2, "whx_text": "#韩娱发文为金赛纶庆生", "whx_tag": "" },
+    { "whx_rank": 3, "whx_text": "#星星人的冬日派对", "whx_tag": "" },
+    { "whx_rank": 4, "whx_text": "#软fufu的秋冬穿搭", "whx_tag": "" },
+    { "whx_rank": 5, "whx_text": "#明星冬日氛围感穿搭", "whx_tag": "" },
+    { "whx_rank": 6, "whx_text": "#大把时间花在喜欢的事上", "whx_tag": "" },
+    { "whx_rank": 7, "whx_text": "#送礼这么挑不出错", "whx_tag": "" },
+    { "whx_rank": 8, "whx_text": "#看背影猜明星", "whx_tag": "热" }
+  ],
+  "suggestions": [
+    "男士生日礼物", "蔻驰包包", "托特包", "lv包",
+    "男生礼物", "香奈儿包包", "冬季外套", "ck"
+  ]
+}
