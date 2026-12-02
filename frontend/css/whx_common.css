@@ -120,6 +120,23 @@ img {
   transform: translateY(-1px) scale(1.06);
 }
 
+.whx_tabbar__img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  opacity: 0.45;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.whx_tabbar__item--active .whx_tabbar__img {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
+}
+
+.whx_tabbar__item:active .whx_tabbar__img {
+  transform: scale(0.88);
+}
+
 .whx_tabbar__item--active {
   color: #111;
   font-weight: 500;

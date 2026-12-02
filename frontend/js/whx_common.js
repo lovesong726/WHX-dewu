@@ -151,7 +151,7 @@ function whx_renderTabbar() {
       whx_key: 'buy',
       whx_text: '购买',
       whx_href: 'buy.html',
-      whx_icon: '<svg class="whx_tabbar__symbol" aria-hidden="true"><use xlink:href="#icon-a-500549263"></use></svg>'
+      whx_icon: '<img class="whx_tabbar__img" src="images/whx_asset_20.png" alt="购买">'
     },
     {
       whx_key: 'explore',
