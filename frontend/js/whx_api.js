@@ -6,7 +6,7 @@ async function whx_apiRequest(whx_path, whx_options) {
   console.log('[API] ' + whx_path, whx_result);
 
   if (whx_result.code !== 0) {
-    throw new Error(whx_result.msg || '接口请求失败');
+    throw new Error(whx_result.message || '接口请求失败');
   }
   return whx_result.data;
 }

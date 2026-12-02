@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>得物项目接口测试报告 · 用户鉴权</title><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#f5f6f8;font-family:"Microsoft YaHei",Arial,sans-serif;color:#1f2329}header{background:#111;color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:20px}h1{margin:0 0 8px;font-size:22px}header p{margin:4px 0;color:#c9c9c9;font-size:13px}.summary{display:flex;gap:12px;margin-top:16px}.pill{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px;font-size:13px}.group{margin-bottom:18px}.group h2{font-size:15px;margin:0 0 10px;color:#555}.card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid #18a058;box-shadow:0 2px 10px rgba(0,0,0,.04)}.card.fail{border-left-color:#d03050}.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.card-head strong{margin-left:auto;font-size:13px}.badge{font-size:11px;font-weight:700;color:#fff;background:#18a058;padding:3px 8px;border-radius:6px}.card.fail .badge{background:#d03050}.method{font-weight:700;color:#b07c00}.card-head code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:12px}.status,.ms{color:#666;font-size:12px}.block{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-top:10px}.block label{font-size:12px;color:#8a8f99;padding-top:6px}.block pre{margin:0;background:#0f1419;color:#d7e0ea;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:hidden}</style></head><body><header><h1>得物 App 网页还原 · 接口测试报告（用户鉴权）</h1><p>姓名：吴慧贤 | 学号：24002120213 | 测试时间：2026/12/2 18:18:01</p><p>服务地址：http://localhost:8213 | 数据规模：笔记 8 条 / 商品 8 个 / 用户 8 个</p><div class="summary"><span class="pill">用例 33</span><span class="pill">通过 33</span><span class="pill">失败 0</span><span class="pill">响应格式 code / message / data</span></div></header><section class="group"><h2>用户鉴权</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/auth/profile</code><span class="status">HTTP 401</span><span class="ms">8 ms</span><strong>未登录读取资料</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;登录已过期，请重新登录&quot;,
+  &quot;data&quot;: null
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login</code><span class="status">HTTP 200</span><span class="ms">74 ms</span><strong>用户登录</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;phone&quot;: &quot;13800138000&quot;,
+  &quot;password&quot;: &quot;whx123456&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;登录成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTE0Nzk4ODh9.1nCnXO7k7Fbsfr4THVtJNFyj-gKUa1VOcMDC_yBP0AA&quot;,
+    &quot;whx_user&quot;: {
+      &quot;whx_id&quot;: &quot;u1&quot;,
+      &quot;whx_name&quot;: &quot;不爱吃香菜Queen&quot;,
+      &quot;whx_phone&quot;: &quot;13800138000&quot;,
+      &quot;whx_level&quot;: &quot;Lv1&quot;,
+      &quot;whx_city&quot;: &quot;辽宁&quot;,
+      &quot;whx_status&quot;: &quot;正常&quot;,
+      &quot;whx_joinDays&quot;: 1545
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login</code><span class="status">HTTP 401</span><span class="ms">40 ms</span><strong>密码错误登录</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;phone&quot;: &quot;13800138000&quot;,
+  &quot;password&quot;: &quot;wrong123&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 1,
+  &quot;message&quot;: &quot;手机号或密码错误&quot;,
+  &quot;data&quot;: null
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/auth/profile</code><span class="status">HTTP 200</span><span class="ms">4 ms</span><strong>携带 token 读取资料</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_user&quot;: {
+      &quot;whx_id&quot;: &quot;u1&quot;,
+      &quot;whx_name&quot;: &quot;不爱吃香菜Queen&quot;,
+      &quot;whx_phone&quot;: &quot;13800138000&quot;,
+      &quot;whx_level&quot;: &quot;Lv1&quot;,
+      &quot;whx_city&quot;: &quot;辽宁&quot;,
+      &quot;whx_status&quot;: &quot;正常&quot;,
+      &quot;whx_joinDays&quot;: 1545
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/register</code><span class="status">HTTP 200</span><span class="ms">56 ms</span><strong>注册新用户</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;name&quot;: &quot;接口测试号&quot;,
+  &quot;phone&quot;: &quot;13100000009&quot;,
+  &quot;password&quot;: &quot;test123456&quot;,
+  &quot;confirmPassword&quot;: &quot;test123456&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;注册成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTE3OTYyMDY2Nzk5ODUiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAwOSIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTE0Nzk5ODh9.C4IQEVeGuVOLHaOJJs2O_5exhNvqIEtzu7yhhPOxBLo&quot;,
+    &quot;whx_user&quot;: {
+      &quot;whx_id&quot;: &quot;u1796206679985&quot;,
+      &quot;whx_name&quot;: &quot;接口测试号&quot;,
+      &quot;whx_phone&quot;: &quot;13100000009&quot;,
+      &quot;whx_level&quot;: &quot;Lv1&quot;,
+      &quot;whx_city&quot;: &quot;未知&quot;,
+      &quot;whx_status&quot;: &quot;正常&quot;,
+      &quot;whx_joinDays&quot;: 0
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/register</code><span class="status">HTTP 409</span><span class="ms">2 ms</span><strong>重复手机号注册</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;name&quot;: &quot;接口测试号&quot;,
+  &quot;phone&quot;: &quot;13100000009&quot;,
+  &quot;password&quot;: &quot;test123456&quot;,
+  &quot;confirmPassword&quot;: &quot;test123456&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 1,
+  &quot;message&quot;: &quot;该手机号已注册，请直接登录&quot;,
+  &quot;data&quot;: null
+}</pre></div></article></section></body></html>

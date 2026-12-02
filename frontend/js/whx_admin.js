@@ -118,7 +118,7 @@ async function whx_adminApi(whx_path, whx_options) {
   }
 
   if (!whx_json || whx_json.code !== 0) {
-    throw new Error((whx_json && whx_json.msg) || '请求失败');
+    throw new Error((whx_json && whx_json.message) || '请求失败');
   }
 
   return whx_json.data;
@@ -160,7 +160,7 @@ async function whx_adminLogin() {
     const whx_json = await whx_response.json();
 
     if (!whx_json || whx_json.code !== 0) {
-      whx_errorBox.textContent = (whx_json && whx_json.msg) || '登录失败';
+      whx_errorBox.textContent = (whx_json && whx_json.message) || '登录失败';
       return;
     }
 

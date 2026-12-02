@@ -49,7 +49,7 @@ function whx_adminAuth(whx_req, whx_res, whx_next) {
   const whx_payload = whx_verifyToken(whx_token);
 
   if (!whx_payload) {
-    whx_res.status(401).json({ code: 401, msg: '未登录或登录已过期', data: null });
+    whx_res.status(401).json({ code: 401, message: '未登录或登录已过期', data: null });
     return;
   }
 

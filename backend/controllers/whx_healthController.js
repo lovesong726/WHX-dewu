@@ -2,7 +2,7 @@
 function whx_getHealth(whx_req, whx_res) {
   whx_res.json({
     code: 0,
-    msg: '服务运行正常',
+    message: '服务运行正常',
     data: {
       whx_time: new Date().toISOString()
     }

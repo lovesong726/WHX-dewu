@@ -1,0 +1,409 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>得物项目接口测试报告 · 公共接口</title><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#f5f6f8;font-family:"Microsoft YaHei",Arial,sans-serif;color:#1f2329}header{background:#111;color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:20px}h1{margin:0 0 8px;font-size:22px}header p{margin:4px 0;color:#c9c9c9;font-size:13px}.summary{display:flex;gap:12px;margin-top:16px}.pill{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px;font-size:13px}.group{margin-bottom:18px}.group h2{font-size:15px;margin:0 0 10px;color:#555}.card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid #18a058;box-shadow:0 2px 10px rgba(0,0,0,.04)}.card.fail{border-left-color:#d03050}.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.card-head strong{margin-left:auto;font-size:13px}.badge{font-size:11px;font-weight:700;color:#fff;background:#18a058;padding:3px 8px;border-radius:6px}.card.fail .badge{background:#d03050}.method{font-weight:700;color:#b07c00}.card-head code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:12px}.status,.ms{color:#666;font-size:12px}.block{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-top:10px}.block label{font-size:12px;color:#8a8f99;padding-top:6px}.block pre{margin:0;background:#0f1419;color:#d7e0ea;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:hidden}</style></head><body><header><h1>得物 App 网页还原 · 接口测试报告（公共接口）</h1><p>姓名：吴慧贤 | 学号：24002120213 | 测试时间：2026/12/2 18:18:01</p><p>服务地址：http://localhost:8213 | 数据规模：笔记 8 条 / 商品 8 个 / 用户 8 个</p><div class="summary"><span class="pill">用例 33</span><span class="pill">通过 33</span><span class="pill">失败 0</span><span class="pill">响应格式 code / message / data</span></div></header><section class="group"><h2>公共接口</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/health</code><span class="status">HTTP 200</span><span class="ms">107 ms</span><strong>健康检查</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;服务运行正常&quot;,
+  &quot;data&quot;: {
+    &quot;whx_time&quot;: &quot;2026-12-02T10:17:59.668Z&quot;
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">10 ms</span><strong>笔记列表（分页）</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;p1&quot;,
+        &quot;whx_title&quot;: &quot;奖励自己的新包包！YSL黑金太好看啦··✨&quot;,
+        &quot;whx_author&quot;: &quot;风缓岁月安然&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
+        &quot;whx_likes&quot;: 24,
+        &quot;whx_image&quot;: &quot;images/whx_asset_11.jpg&quot;,
+        &quot;whx_category&quot;: &quot;穿搭&quot;,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_11.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;,
+          &quot;images/whx_asset_12.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;想挑个日常都能背的黑包，看到这只YSL腋下包直接走不动路了！黑色的光泽皮面摸着特别舒服，配上经典的金色logo，搭大衣、毛衣都很高级。\n\n容量比想象中大，手机、气垫、口红都能装下，通勤和约会都很合适，真的越看越喜欢。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;SAINT LAURENT圣罗兰 YSL Le 5 A 7 做旧金标Logo 牛皮革腋下包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_04.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;限时补¥50&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;p2&quot;,
+        &quot;whx_title&quot;: &quot;为什么线下849，线上四百多。四百多差哪里了&quot;,
+        &quot;whx_author&quot;: &quot;终究不想遗憾&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 531,
+        &quot;whx_image&quot;: &quot;images/whx_asset_08.jpg&quot;,
+        &quot;whx_category&quot;: &quot;潮玩&quot;,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_08.jpg&quot;,
+          &quot;images/whx_asset_06.jpg&quot;,
+          &quot;images/whx_asset_18.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;同一双鞋，线下门店标价和线上差了将近一半，到底差在哪里？\n\n做了几天功课：货期、渠道、版本都会影响价格，得物这边有鉴别和售后，买之前还是要看清楚版本和尺码。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;adidas 三叶草 SAMBA OG 复古低帮休闲板鞋&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_06.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;平台鉴别&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;p3&quot;,
+        &quot;whx_title&quot;: &quot;搭大衣、毛衣都好看，拍照氛围感直接拉满&quot;,
+        &quot;whx_author&quot;: &quot;晚风慢慢&quot;,
+   </pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts?category=%E7%A9%BF%E6%90%AD</code><span class="status">HTTP 200</span><span class="ms">13 ms</span><strong>笔记列表（分类筛选）</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;p1&quot;,
+        &quot;whx_title&quot;: &quot;奖励自己的新包包！YSL黑金太好看啦··✨&quot;,
+        &quot;whx_author&quot;: &quot;风缓岁月安然&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
+        &quot;whx_likes&quot;: 24,
+        &quot;whx_image&quot;: &quot;images/whx_asset_11.jpg&quot;,
+        &quot;whx_category&quot;: &quot;穿搭&quot;,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_11.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;,
+          &quot;images/whx_asset_12.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;想挑个日常都能背的黑包，看到这只YSL腋下包直接走不动路了！黑色的光泽皮面摸着特别舒服，配上经典的金色logo，搭大衣、毛衣都很高级。\n\n容量比想象中大，手机、气垫、口红都能装下，通勤和约会都很合适，真的越看越喜欢。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;SAINT LAURENT圣罗兰 YSL Le 5 A 7 做旧金标Logo 牛皮革腋下包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_04.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;限时补¥50&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;p3&quot;,
+        &quot;whx_title&quot;: &quot;搭大衣、毛衣都好看，拍照氛围感直接拉满&quot;,
+        &quot;whx_author&quot;: &quot;晚风慢慢&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
+        &quot;whx_likes&quot;: 88,
+        &quot;whx_image&quot;: &quot;images/whx_asset_02.jpg&quot;,
+        &quot;whx_category&quot;: &quot;穿搭&quot;,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_02.jpg&quot;,
+          &quot;images/whx_asset_11.jpg&quot;,
+          &quot;images/whx_asset_09.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;入冬第一件围巾选了灰色老花，真的好搭。\n\n配白色毛衣很温柔，配黑色大衣又很利落，随便一拍氛围感就出来了。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;LOUIS VUITTON 路易威登 灰色老花羊毛围巾&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_02.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;冬日精选&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;p4&quot;,
+        &quot;whx_title&quot;: &quot;阿迪泥小汁~双肩包都设计的介么韩里韩气的嘛~&quot;,
+        &quot;whx_author&quot;: &quot;财财小喵喵&quot;,
+        &quot;whx_avatar&quot;: &quot;images/wh</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts/p1</code><span class="status">HTTP 200</span><span class="ms">16 ms</span><strong>笔记详情</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_id&quot;: &quot;p1&quot;,
+    &quot;whx_title&quot;: &quot;奖励自己的新包包！YSL黑金太好看啦··✨&quot;,
+    &quot;whx_author&quot;: &quot;风缓岁月安然&quot;,
+    &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
+    &quot;whx_likes&quot;: 24,
+    &quot;whx_image&quot;: &quot;images/whx_asset_11.jpg&quot;,
+    &quot;whx_category&quot;: &quot;穿搭&quot;,
+    &quot;whx_images&quot;: [
+      &quot;images/whx_asset_11.jpg&quot;,
+      &quot;images/whx_asset_04.jpg&quot;,
+      &quot;images/whx_asset_12.jpg&quot;
+    ],
+    &quot;whx_body&quot;: &quot;想挑个日常都能背的黑包，看到这只YSL腋下包直接走不动路了！黑色的光泽皮面摸着特别舒服，配上经典的金色logo，搭大衣、毛衣都很高级。\n\n容量比想象中大，手机、气垫、口红都能装下，通勤和约会都很合适，真的越看越喜欢。&quot;,
+    &quot;whx_product&quot;: {
+      &quot;whx_name&quot;: &quot;SAINT LAURENT圣罗兰 YSL Le 5 A 7 做旧金标Logo 牛皮革腋下包&quot;,
+      &quot;whx_thumb&quot;: &quot;images/whx_asset_04.jpg&quot;,
+      &quot;whx_tag&quot;: &quot;限时补¥50&quot;
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts/not_exist</code><span class="status">HTTP 404</span><span class="ms">24 ms</span><strong>笔记详情不存在</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 1,
+  &quot;message&quot;: &quot;笔记不存在&quot;,
+  &quot;data&quot;: null
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products?page=1&amp;pageSize=8</code><span class="status">HTTP 200</span><span class="ms">16 ms</span><strong>商品列表（分页）</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;pr1&quot;,
+        &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+        &quot;whx_price&quot;: 206,
+        &quot;whx_origin&quot;: 380,
+        &quot;whx_rating&quot;: &quot;9.5&quot;,
+        &quot;whx_reviews&quot;: &quot;649&quot;,
+        &quot;whx_paid&quot;: &quot;2.4万+人付款&quot;,
+        &quot;whx_tag&quot;: &quot;礼盒可选&quot;,
+        &quot;whx_category&quot;: &quot;包袋&quot;,
+        &quot;whx_title&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_author&quot;: &quot;得物官方&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 128,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_05.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;,
+          &quot;images/whx_asset_12.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;正品保障 · 先鉴别后发货。\n\n平台已完成多道鉴别流程，支持 7 天无理由退换，具体成色与尺码可在购买页选择。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_05.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;礼盒可选&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;pr2&quot;,
+        &quot;whx_name&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_03.jpg&quot;,
+        &quot;whx_price&quot;: 1299,
+        &quot;whx_origin&quot;: 1690,
+        &quot;whx_rating&quot;: &quot;&quot;,
+        &quot;whx_reviews&quot;: &quot;&quot;,
+        &quot;whx_paid&quot;: &quot;1.2万+人付款&quot;,
+        &quot;whx_tag&quot;: &quot;NEW 新品发售&quot;,
+        &quot;whx_category&quot;: &quot;包袋&quot;,
+        &quot;whx_title&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_author&quot;: &quot;得物官方&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 168,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_03.jpg&quot;,
+          &quot;images/whx_asset_05.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products?category=%E5%8C%85%E8%A2%8B</code><span class="status">HTTP 200</span><span class="ms">12 ms</span><strong>商品列表（分类筛选）</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;pr1&quot;,
+        &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+        &quot;whx_price&quot;: 206,
+        &quot;whx_origin&quot;: 380,
+        &quot;whx_rating&quot;: &quot;9.5&quot;,
+        &quot;whx_reviews&quot;: &quot;649&quot;,
+        &quot;whx_paid&quot;: &quot;2.4万+人付款&quot;,
+        &quot;whx_tag&quot;: &quot;礼盒可选&quot;,
+        &quot;whx_category&quot;: &quot;包袋&quot;,
+        &quot;whx_title&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_author&quot;: &quot;得物官方&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 128,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_05.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;,
+          &quot;images/whx_asset_12.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;正品保障 · 先鉴别后发货。\n\n平台已完成多道鉴别流程，支持 7 天无理由退换，具体成色与尺码可在购买页选择。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_05.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;礼盒可选&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;pr2&quot;,
+        &quot;whx_name&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_03.jpg&quot;,
+        &quot;whx_price&quot;: 1299,
+        &quot;whx_origin&quot;: 1690,
+        &quot;whx_rating&quot;: &quot;&quot;,
+        &quot;whx_reviews&quot;: &quot;&quot;,
+        &quot;whx_paid&quot;: &quot;1.2万+人付款&quot;,
+        &quot;whx_tag&quot;: &quot;NEW 新品发售&quot;,
+        &quot;whx_category&quot;: &quot;包袋&quot;,
+        &quot;whx_title&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_author&quot;: &quot;得物官方&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 168,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_03.jpg&quot;,
+          &quot;images/whx_asset_05.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products/pr1</code><span class="status">HTTP 200</span><span class="ms">8 ms</span><strong>商品详情</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_id&quot;: &quot;pr1&quot;,
+    &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+    &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+    &quot;whx_price&quot;: 206,
+    &quot;whx_origin&quot;: 380,
+    &quot;whx_rating&quot;: &quot;9.5&quot;,
+    &quot;whx_reviews&quot;: &quot;649&quot;,
+    &quot;whx_paid&quot;: &quot;2.4万+人付款&quot;,
+    &quot;whx_tag&quot;: &quot;礼盒可选&quot;,
+    &quot;whx_category&quot;: &quot;包袋&quot;,
+    &quot;whx_title&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+    &quot;whx_author&quot;: &quot;得物官方&quot;,
+    &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+    &quot;whx_likes&quot;: 128,
+    &quot;whx_images&quot;: [
+      &quot;images/whx_asset_05.jpg&quot;,
+      &quot;images/whx_asset_04.jpg&quot;,
+      &quot;images/whx_asset_12.jpg&quot;
+    ],
+    &quot;whx_body&quot;: &quot;正品保障 · 先鉴别后发货。\n\n平台已完成多道鉴别流程，支持 7 天无理由退换，具体成色与尺码可在购买页选择。&quot;,
+    &quot;whx_product&quot;: {
+      &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+      &quot;whx_thumb&quot;: &quot;images/whx_asset_05.jpg&quot;,
+      &quot;whx_tag&quot;: &quot;礼盒可选&quot;
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/search?keyword=%E5%8C%85</code><span class="status">HTTP 200</span><span class="ms">13 ms</span><strong>综合搜索</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;搜索成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_type&quot;: &quot;product&quot;,
+        &quot;whx_id&quot;: &quot;pr1&quot;,
+        &quot;whx_title&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+        &quot;whx_price&quot;: 206,
+        &quot;whx_tag&quot;: &quot;礼盒可选&quot;
+      },
+      {
+        &quot;whx_type&quot;: &quot;product&quot;,
+        &quot;whx_id&quot;: &quot;pr2&quot;,
+        &quot;whx_title&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_03.jpg&quot;,
+        &quot;whx_price&quot;: 1299,
+        &quot;whx_tag&quot;: &quot;NEW 新品发售&quot;
+      },
+      {
+        &quot;whx_type&quot;: &quot;product&quot;,
+        &quot;whx_id&quot;: &quot;pr4&quot;,
+        &quot;whx_title&quot;: &quot;CHARLES&amp;KEITH 小ck 秋冬新款单肩包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_16.jpg&quot;,
+        &quot;whx_price&quot;: 338,
+        &quot;whx_tag&quot;: &quot;尖货直补&quot;
+      },
+      {
+        &quot;whx_type&quot;: &quot;product&quot;,
+        &quot;whx_id&quot;: &quot;pr8&quot;,
+        &quot;whx_title&quot;: &quot;轻奢链条小方包 通勤单肩斜挎两用&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_11.jpg&quot;,
+        &quot;whx_price&quot;: 458,
+        &quot;whx_tag&quot;: &quot;每日上新&quot;
+      },
+      {
+        &quot;whx_type&quot;: &quot;post&quot;,
+        &quot;whx_id&quot;: &quot;p1&quot;,
+        &quot;whx_title&quot;: &quot;奖励自己的新包包！YSL黑金太好看啦··✨&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_11.jpg&quot;,
+        &quot;whx_price&quot;: null,
+        &quot;whx_tag&quot;: &quot;种草笔记&quot;
+      },
+      {
+        &quot;whx_type&quot;: &quot;post&quot;,
+        &quot;whx_id&quot;: &quot;p4&quot;,
+        &quot;whx_title&quot;: &quot;阿迪泥小汁~双肩包都设计的介么韩里韩气的嘛~&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_18.jpg&quot;,
+        &quot;whx_price&quot;: null,
+        &quot;whx_tag&quot;: &quot;种草笔记&quot;
+      },
+      {
+        &quot;whx_type&quot;: &quot;post&quot;,
+        &quot;whx_id&quot;: &quot;p5&quot;,
+        &quot;whx_title&quot;: &quot;秋冬通勤必备的黑色小方包，容量真的很惊喜&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+        &quot;whx_price&quot;: null,
+        &quot;whx_tag&quot;: &quot;种草笔记&quot;
+      },</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/rankings</code><span class="status">HTTP 200</span><span class="ms">12 ms</span><strong>热搜与推荐词</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_hotList&quot;: [
+      {
+        &quot;whx_rank&quot;: 1,
+        &quot;whx_text&quot;: &quot;耐克Ja4 High「电光绿」曝光&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 2,
+        &quot;whx_text&quot;: &quot;准者「氢3」提前开箱&quot;,
+        &quot;whx_tag&quot;: &quot;新品&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 3,
+        &quot;whx_text&quot;: &quot;AJ11「Space Jam」来袭&quot;,
+        &quot;whx_tag&quot;: &quot;热门&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 4,
+        &quot;whx_text&quot;: &quot;Adizero EVO SL 2登场&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 5,
+        &quot;whx_text&quot;: &quot;影石Ace Pro 3新品发布&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 6,
+        &quot;whx_text&quot;: &quot;回春丹演唱会火热抢购中&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 7,
+        &quot;whx_text&quot;: &quot;泡泡玛特Hirono「风止之处」上新&quot;,
+        &quot;whx_tag&quot;: &quot;潮&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 8,
+        &quot;whx_text&quot;: &quot;王者荣耀S46赛季前瞻&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      }
+    ],
+    &quot;whx_activityList&quot;: [
+      {
+        &quot;whx_rank&quot;: 1,
+        &quot;whx_text&quot;: &quot;#幸福是收到礼物的瞬间&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 2,
+        &quot;whx_text&quot;: &quot;#韩娱发文为金赛纶庆生&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 3,
+        &quot;whx_text&quot;: &quot;#星星人的冬日派对&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 4,
+        &quot;whx_text&quot;: &quot;#软fufu的秋冬穿搭&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 5,
+        &quot;whx_text&quot;: &quot;#明星冬日氛围感穿搭&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 6,
+        &quot;whx_text&quot;: &quot;#大把时间花在喜欢的事上&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+        &quot;whx_rank&quot;: 7,
+        &quot;whx_text&quot;: &quot;#送礼这么挑不出错&quot;,
+        &quot;whx_tag&quot;: &quot;&quot;
+      },
+      {
+      </pre></div></article></section></body></html>

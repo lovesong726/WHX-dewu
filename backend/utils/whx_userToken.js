@@ -48,7 +48,7 @@ function whx_userAuth(whx_req, whx_res, whx_next) {
   const whx_payload = whx_verifyUserToken(whx_token);
 
   if (!whx_payload) {
-    whx_res.status(401).json({ code: 401, msg: '登录已过期，请重新登录', data: null });
+    whx_res.status(401).json({ code: 401, message: '登录已过期，请重新登录', data: null });
     return;
   }
 

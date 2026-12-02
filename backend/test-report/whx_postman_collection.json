@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "得物项目接口集合（吴慧贤 24002120213）",
+    "description": "导入 Postman 后将 baseUrl 设为 http://localhost:8213；先执行「用户登录」「管理员登录」以自动保存 token。所有接口统一返回 { code, message, data }。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8213" },
+    { "key": "userToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "newPostId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 公共接口",
+      "item": [
+        {
+          "name": "健康检查",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/health" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('统一响应结构', function () {", "  var j = pm.response.json();", "  pm.expect(j).to.have.property('code');", "  pm.expect(j).to.have.property('message');", "  pm.expect(j).to.have.property('data');", "});"] } }]
+        },
+        {
+          "name": "笔记列表（分页）",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts?page=1&pageSize=6" }
+        },
+        {
+          "name": "笔记详情",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/posts/p1" }
+        },
+        {
+          "name": "商品列表（分类筛选）",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products?category=包袋" }
+        },
+        {
+          "name": "商品详情",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/products/pr1" }
+        },
+        {
+          "name": "综合搜索",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/search?keyword=包" }
+        },
+        {
+          "name": "热搜与推荐词",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/rankings" }
+        }
+      ]
+    },
+    {
+      "name": "02 用户鉴权",
+      "item": [
+        {
+          "name": "用户登录",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"13800138000\",\n  \"password\": \"whx123456\"\n}" },
+            "url": "{{baseUrl}}/api/login"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["var j = pm.response.json();", "pm.test('登录成功', function () { pm.expect(j.code).to.eql(0); });", "if (j.data && j.data.whx_token) { pm.collectionVariables.set('userToken', j.data.whx_token); }"] } }]
+        },
+        {
+          "name": "读取当前用户资料",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+            "url": "{{baseUrl}}/api/auth/profile"
+          }
+        },
+        {
+          "name": "未登录访问资料（401）",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/profile" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('未登录返回 401', function () { pm.response.to.have.status(401); });"] } }]
+        },
+        {
+          "name": "注册新用户",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"接口测试号\",\n  \"phone\": \"13100000009\",\n  \"password\": \"test123456\",\n  \"confirmPassword\": \"test123456\"\n}" },
+            "url": "{{baseUrl}}/api/register"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 后台管理（需登录）",
+      "item": [
+        {
+          "name": "管理员登录",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"whx123456\"\n}" },
+            "url": "{{baseUrl}}/api/admin/login"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["var j = pm.response.json();", "pm.test('登录成功', function () { pm.expect(j.code).to.eql(0); });", "if (j.data && j.data.whx_token) { pm.collectionVariables.set('adminToken', j.data.whx_token); }"] } }]
+        },
+        {
+          "name": "未登录访问后台（401）",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/posts" },
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('后台未登录返回 401', function () { pm.response.to.have.status(401); });"] } }]
+        },
+        {
+          "name": "后台笔记列表（搜索分页）",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/admin/posts?keyword=包&page=1&pageSize=6"
+          }
+        },
+        {
+          "name": "新增笔记",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"whx_title\": \"接口测试笔记\",\n  \"whx_author\": \"接口测试\",\n  \"whx_category\": \"穿搭\",\n  \"whx_body\": \"接口自动化测试创建\",\n  \"whx_image\": \"images/whx_asset_01.jpg\"\n}" },
+            "url": "{{baseUrl}}/api/admin/posts"
+          },
+          "event": [{ "listen": "test", "script": { "exec": ["var j = pm.response.json();", "if (j.data && j.data.whx_id) { pm.collectionVariables.set('newPostId', j.data.whx_id); }"] } }]
+        },
+        {
+          "name": "修改笔记",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"whx_title\": \"接口测试笔记（已改）\",\n  \"whx_likes\": 66\n}" },
+            "url": "{{baseUrl}}/api/admin/posts/{{newPostId}}"
+          }
+        },
+        {
+          "name": "删除笔记",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/admin/posts/{{newPostId}}"
+          }
+        },
+        {
+          "name": "数据仪表盘",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/api/admin/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 AI 能力",
+      "item": [
+        {
+          "name": "AI 导购对话",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"message\": \"推荐一只通勤包\"\n}" },
+            "url": "{{baseUrl}}/api/chat"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>得物项目接口测试报告 · 后台管理</title><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#f5f6f8;font-family:"Microsoft YaHei",Arial,sans-serif;color:#1f2329}header{background:#111;color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:20px}h1{margin:0 0 8px;font-size:22px}header p{margin:4px 0;color:#c9c9c9;font-size:13px}.summary{display:flex;gap:12px;margin-top:16px}.pill{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px;font-size:13px}.group{margin-bottom:18px}.group h2{font-size:15px;margin:0 0 10px;color:#555}.card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid #18a058;box-shadow:0 2px 10px rgba(0,0,0,.04)}.card.fail{border-left-color:#d03050}.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.card-head strong{margin-left:auto;font-size:13px}.badge{font-size:11px;font-weight:700;color:#fff;background:#18a058;padding:3px 8px;border-radius:6px}.card.fail .badge{background:#d03050}.method{font-weight:700;color:#b07c00}.card-head code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:12px}.status,.ms{color:#666;font-size:12px}.block{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-top:10px}.block label{font-size:12px;color:#8a8f99;padding-top:6px}.block pre{margin:0;background:#0f1419;color:#d7e0ea;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:hidden}</style></head><body><header><h1>得物 App 网页还原 · 接口测试报告（后台管理）</h1><p>姓名：吴慧贤 | 学号：24002120213 | 测试时间：2026/12/2 18:18:01</p><p>服务地址：http://localhost:8213 | 数据规模：笔记 8 条 / 商品 8 个 / 用户 8 个</p><div class="summary"><span class="pill">用例 33</span><span class="pill">通过 33</span><span class="pill">失败 0</span><span class="pill">响应格式 code / message / data</span></div></header><section class="group"><h2>后台管理</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/posts</code><span class="status">HTTP 401</span><span class="ms">3 ms</span><strong>未登录访问管理接口</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 401,
+  &quot;message&quot;: &quot;未登录或登录已过期&quot;,
+  &quot;data&quot;: null
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/login</code><span class="status">HTTP 200</span><span class="ms">4 ms</span><strong>管理员登录</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;username&quot;: &quot;admin&quot;,
+  &quot;password&quot;: &quot;whx123456&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;登录成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_token&quot;: &quot;eyJ3aHhfbmFtZSI6ImFkbWluIiwid2h4X3JvbGUiOiJhZG1pbiIsIndoeF9leHAiOjE3OTYyMTM4Nzk5OTh9.pSx4wGOAN_5_1q3wEd4wgpOSq-4pb42bTcUw5Aeextc&quot;,
+    &quot;whx_admin&quot;: &quot;admin&quot;
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/posts?keyword=%E5%8C%85&amp;page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">9 ms</span><strong>后台笔记列表（搜索分页）</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;查询成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;p1&quot;,
+        &quot;whx_title&quot;: &quot;奖励自己的新包包！YSL黑金太好看啦··✨&quot;,
+        &quot;whx_author&quot;: &quot;风缓岁月安然&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
+        &quot;whx_likes&quot;: 24,
+        &quot;whx_image&quot;: &quot;images/whx_asset_11.jpg&quot;,
+        &quot;whx_category&quot;: &quot;穿搭&quot;,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_11.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;,
+          &quot;images/whx_asset_12.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;想挑个日常都能背的黑包，看到这只YSL腋下包直接走不动路了！黑色的光泽皮面摸着特别舒服，配上经典的金色logo，搭大衣、毛衣都很高级。\n\n容量比想象中大，手机、气垫、口红都能装下，通勤和约会都很合适，真的越看越喜欢。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;SAINT LAURENT圣罗兰 YSL Le 5 A 7 做旧金标Logo 牛皮革腋下包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_04.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;限时补¥50&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;p4&quot;,
+        &quot;whx_title&quot;: &quot;阿迪泥小汁~双肩包都设计的介么韩里韩气的嘛~&quot;,
+        &quot;whx_author&quot;: &quot;财财小喵喵&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 170,
+        &quot;whx_image&quot;: &quot;images/whx_asset_18.jpg&quot;,
+        &quot;whx_category&quot;: &quot;穿搭&quot;,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_18.jpg&quot;,
+          &quot;images/whx_asset_09.jpg&quot;,
+          &quot;images/whx_asset_06.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;这只小白包真的很有韩系感，蓝色肩带是点睛之笔。\n\n容量日常够用，斜挎和单肩都好看，周末出门就背它了。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;adidas 三叶草 白色绗缝迷你斜挎包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_18.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;新品&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;p5&quot;,
+        &quot;whx_title&quot;: &quot;秋冬通勤必备的黑色小方包，容量真的很惊喜&quot;,
+        &quot;whx_author&quot;: &quot;小满同学&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_1</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/products?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">15 ms</span><strong>后台商品列表</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;查询成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;pr1&quot;,
+        &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+        &quot;whx_price&quot;: 206,
+        &quot;whx_origin&quot;: 380,
+        &quot;whx_rating&quot;: &quot;9.5&quot;,
+        &quot;whx_reviews&quot;: &quot;649&quot;,
+        &quot;whx_paid&quot;: &quot;2.4万+人付款&quot;,
+        &quot;whx_tag&quot;: &quot;礼盒可选&quot;,
+        &quot;whx_category&quot;: &quot;包袋&quot;,
+        &quot;whx_title&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+        &quot;whx_author&quot;: &quot;得物官方&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 128,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_05.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;,
+          &quot;images/whx_asset_12.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;正品保障 · 先鉴别后发货。\n\n平台已完成多道鉴别流程，支持 7 天无理由退换，具体成色与尺码可在购买页选择。&quot;,
+        &quot;whx_product&quot;: {
+          &quot;whx_name&quot;: &quot;CinviKrose 精致实用时尚气垫包&quot;,
+          &quot;whx_thumb&quot;: &quot;images/whx_asset_05.jpg&quot;,
+          &quot;whx_tag&quot;: &quot;礼盒可选&quot;
+        }
+      },
+      {
+        &quot;whx_id&quot;: &quot;pr2&quot;,
+        &quot;whx_name&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_image&quot;: &quot;images/whx_asset_03.jpg&quot;,
+        &quot;whx_price&quot;: 1299,
+        &quot;whx_origin&quot;: 1690,
+        &quot;whx_rating&quot;: &quot;&quot;,
+        &quot;whx_reviews&quot;: &quot;&quot;,
+        &quot;whx_paid&quot;: &quot;1.2万+人付款&quot;,
+        &quot;whx_tag&quot;: &quot;NEW 新品发售&quot;,
+        &quot;whx_category&quot;: &quot;包袋&quot;,
+        &quot;whx_title&quot;: &quot;COACH蔻驰 Mollie 25 金标Logo老花托特包&quot;,
+        &quot;whx_author&quot;: &quot;得物官方&quot;,
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
+        &quot;whx_likes&quot;: 168,
+        &quot;whx_images&quot;: [
+          &quot;images/whx_asset_03.jpg&quot;,
+          &quot;images/whx_asset_05.jpg&quot;,
+          &quot;images/whx_asset_04.jpg&quot;
+        ],
+        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/users?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">12 ms</span><strong>后台用户列表</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;查询成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_list&quot;: [
+      {
+        &quot;whx_id&quot;: &quot;u1796206679985&quot;,
+        &quot;whx_name&quot;: &quot;接口测试号&quot;,
+        &quot;whx_phone&quot;: &quot;13100000009&quot;,
+        &quot;whx_level&quot;: &quot;Lv1&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;未知&quot;,
+        &quot;whx_joinDays&quot;: 0
+      },
+      {
+        &quot;whx_id&quot;: &quot;u1&quot;,
+        &quot;whx_name&quot;: &quot;不爱吃香菜Queen&quot;,
+        &quot;whx_phone&quot;: &quot;13800138000&quot;,
+        &quot;whx_level&quot;: &quot;Lv1&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;辽宁&quot;,
+        &quot;whx_joinDays&quot;: 1545
+      },
+      {
+        &quot;whx_id&quot;: &quot;u2&quot;,
+        &quot;whx_name&quot;: &quot;风缓岁月安然&quot;,
+        &quot;whx_phone&quot;: &quot;13912345678&quot;,
+        &quot;whx_level&quot;: &quot;Lv3&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;上海&quot;,
+        &quot;whx_joinDays&quot;: 892
+      },
+      {
+        &quot;whx_id&quot;: &quot;u3&quot;,
+        &quot;whx_name&quot;: &quot;终究不想遗憾&quot;,
+        &quot;whx_phone&quot;: &quot;13755556666&quot;,
+        &quot;whx_level&quot;: &quot;Lv4&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;广东&quot;,
+        &quot;whx_joinDays&quot;: 1204
+      },
+      {
+        &quot;whx_id&quot;: &quot;u4&quot;,
+        &quot;whx_name&quot;: &quot;晚风慢慢&quot;,
+        &quot;whx_phone&quot;: &quot;13688889999&quot;,
+        &quot;whx_level&quot;: &quot;Lv2&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;浙江&quot;,
+        &quot;whx_joinDays&quot;: 420
+      },
+      {
+        &quot;whx_id&quot;: &quot;u5&quot;,
+        &quot;whx_name&quot;: &quot;财财小喵喵&quot;,
+        &quot;whx_phone&quot;: &quot;13566667777&quot;,
+        &quot;whx_level&quot;: &quot;Lv3&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;江苏&quot;,
+        &quot;whx_joinDays&quot;: 655
+      }
+    ],
+    &quot;whx_total&quot;: 9,
+    &quot;whx_page&quot;: 1,
+    &quot;whx_pageSize&quot;: 6,
+    &quot;whx_totalPages&quot;: 2
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/dashboard</code><span class="status">HTTP 200</span><span class="ms">11 ms</span><strong>数据仪表盘</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;获取成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_stats&quot;: {
+      &quot;whx_posts&quot;: 8,
+      &quot;whx_products&quot;: 8,
+      &quot;whx_users&quot;: 9,
+      &quot;whx_likes&quot;: 1340
+    },
+    &quot;whx_charts&quot;: {
+      &quot;whx_postsByCategory&quot;: [
+        {
+          &quot;whx_name&quot;: &quot;穿搭&quot;,
+          &quot;whx_value&quot;: 5
+        },
+        {
+          &quot;whx_name&quot;: &quot;潮玩&quot;,
+          &quot;whx_value&quot;: 3
+        }
+      ],
+      &quot;whx_priceRanges&quot;: [
+        {
+          &quot;whx_name&quot;: &quot;0-299&quot;,
+          &quot;whx_value&quot;: 3
+        },
+        {
+          &quot;whx_name&quot;: &quot;300-599&quot;,
+          &quot;whx_value&quot;: 3
+        },
+        {
+          &quot;whx_name&quot;: &quot;600-999&quot;,
+          &quot;whx_value&quot;: 1
+        },
+        {
+          &quot;whx_name&quot;: &quot;1000+&quot;,
+          &quot;whx_value&quot;: 1
+        }
+      ],
+      &quot;whx_likesTop&quot;: [
+        {
+          &quot;whx_name&quot;: &quot;为什么线下849，线…&quot;,
+          &quot;whx_value&quot;: 531
+        },
+        {
+          &quot;whx_name&quot;: &quot;球鞋开箱｜这双黑武士…&quot;,
+          &quot;whx_value&quot;: 212
+        },
+        {
+          &quot;whx_name&quot;: &quot;阿迪泥小汁~双肩包都…&quot;,
+          &quot;whx_value&quot;: 170
+        },
+        {
+          &quot;whx_name&quot;: &quot;周末宅家听黑胶，治愈…&quot;,
+          &quot;whx_value&quot;: 146
+        },
+        {
+          &quot;whx_name&quot;: &quot;秋冬通勤必备的黑色小…&quot;,
+          &quot;whx_value&quot;: 96
+        }
+      ]
+    }
+  }
+}</pre></div></article></section></body></html>

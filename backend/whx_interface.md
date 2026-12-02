@@ -14,7 +14,7 @@
 ```json
 {
   "code": 0,
-  "msg": "服务运行正常",
+  "message": "服务运行正常",
   "data": {
     "whx_time": "2026-12-02T06:57:00.000Z"
   }
@@ -36,7 +36,7 @@
 ```json
 {
   "code": 0,
-  "msg": "获取成功",
+  "message": "获取成功",
   "data": {
     "whx_list": [
       {
@@ -68,7 +68,7 @@
 ```json
 {
   "code": 0,
-  "msg": "获取成功",
+  "message": "获取成功",
   "data": {
     "whx_id": "p1",
     "whx_title": "奖励自己的新包包！YSL黑金太好看啦··✨",
@@ -83,7 +83,7 @@
 }
 ```
 
-- 失败示例（不存在时 HTTP 404）：`{ "code": 1, "msg": "笔记不存在", "data": null }`
+- 失败示例（不存在时 HTTP 404）：`{ "code": 1, "message": "笔记不存在", "data": null }`
 - 修改时间：2026-12-02 16:10
 
 ---
@@ -99,7 +99,7 @@
 ```json
 {
   "code": 0,
-  "msg": "获取成功",
+  "message": "获取成功",
   "data": {
     "whx_list": [
       {
@@ -135,7 +135,7 @@
 ```json
 {
   "code": 0,
-  "msg": "获取成功",
+  "message": "获取成功",
   "data": {
     "whx_id": "pr1",
     "whx_name": "CinviKrose 精致实用时尚气垫包",
@@ -146,7 +146,7 @@
 }
 ```
 
-- 失败示例（不存在时 HTTP 404）：`{ "code": 1, "msg": "商品不存在", "data": null }`
+- 失败示例（不存在时 HTTP 404）：`{ "code": 1, "message": "商品不存在", "data": null }`
 - 修改时间：2026-12-02 16:10
 
 ---
@@ -162,7 +162,7 @@
 ```json
 {
   "code": 0,
-  "msg": "搜索成功",
+  "message": "搜索成功",
   "data": {
     "whx_list": [
       {
@@ -188,7 +188,7 @@
 }
 ```
 
-- 失败示例（缺少关键词时 HTTP 400）：`{ "code": 1, "msg": "请输入搜索关键词", "data": { "whx_list": [], "whx_total": 0 } }`
+- 失败示例（缺少关键词时 HTTP 400）：`{ "code": 1, "message": "请输入搜索关键词", "data": { "whx_list": [], "whx_total": 0 } }`
 - 修改时间：2026-12-02 16:10
 
 ---
@@ -204,7 +204,7 @@
 ```json
 {
   "code": 0,
-  "msg": "获取成功",
+  "message": "获取成功",
   "data": {
     "whx_hotList": [
       { "whx_rank": 1, "whx_text": "耐克Ja4 High「电光绿」曝光", "whx_tag": "" }
@@ -236,7 +236,7 @@
 ```json
 {
   "code": 0,
-  "msg": "登录成功",
+  "message": "登录成功",
   "data": {
     "whx_user": {
       "whx_phone": "13800138000",
@@ -247,7 +247,7 @@
 }
 ```
 
-- 失败示例（手机号格式错误时 HTTP 400）：`{ "code": 1, "msg": "请输入正确的 11 位手机号", "data": null }`
+- 失败示例（手机号格式错误时 HTTP 400）：`{ "code": 1, "message": "请输入正确的 11 位手机号", "data": null }`
 - 修改时间：2026-12-02 16:10
 
 ---
@@ -276,7 +276,7 @@
 ```json
 {
   "code": 0,
-  "msg": "回复成功",
+  "message": "回复成功",
   "data": {
     "whx_reply": "推荐你看看得物上的 FURLA 方型手拿包，价格在 450 元左右，简约设计很适合日常通勤。记得得物支持先鉴别后发货哦。",
     "whx_model": "Qwen/Qwen2.5-7B-Instruct"
@@ -284,8 +284,8 @@
 }
 ```
 
-- 失败示例（消息为空时 HTTP 400）：`{ "code": 1, "msg": "请输入消息内容", "data": null }`
-- 失败示例（模型超时）：`{ "code": 1, "msg": "模型响应超时，请稍后重试", "data": null }`
+- 失败示例（消息为空时 HTTP 400）：`{ "code": 1, "message": "请输入消息内容", "data": null }`
+- 失败示例（模型超时）：`{ "code": 1, "message": "模型响应超时，请稍后重试", "data": null }`
 - 修改时间：2026-12-02 16:55
 
 ---
@@ -293,7 +293,7 @@
 # 后台管理接口
 
 > 除 `/api/admin/login` 外，所有 `/api/admin/*` 接口须携带请求头 `Authorization: Bearer {token}`。
-> 未携带或 token 过期时返回 HTTP 401：`{ "code": 401, "msg": "未登录或登录已过期", "data": null }`。
+> 未携带或 token 过期时返回 HTTP 401：`{ "code": 401, "message": "未登录或登录已过期", "data": null }`。
 > token 使用 HMAC-SHA256 签名，有效期 2 小时，密钥存于 `backend/.env` 的 `ADMIN_SECRET`。
 
 ## POST /api/admin/login
@@ -305,7 +305,7 @@
 ```json
 {
   "code": 0,
-  "msg": "登录成功",
+  "message": "登录成功",
   "data": {
     "whx_token": "eyJ3aHhfbmFtZSI6ImFkbWluIi...",
     "whx_admin": "admin"
@@ -318,7 +318,7 @@
 ## GET /api/admin/profile
 
 - 说明：校验登录态并返回当前管理员
-- 响应示例：`{ "code": 0, "msg": "获取成功", "data": { "whx_name": "admin", "whx_role": "admin" } }`
+- 响应示例：`{ "code": 0, "message": "获取成功", "data": { "whx_name": "admin", "whx_role": "admin" } }`
 - 修改时间：2026-12-02 17:10
 
 ## GET /api/admin/dashboard
@@ -329,7 +329,7 @@
 ```json
 {
   "code": 0,
-  "msg": "获取成功",
+  "message": "获取成功",
   "data": {
     "whx_stats": { "whx_posts": 8, "whx_products": 8, "whx_users": 8, "whx_likes": 1340 },
     "whx_charts": {
@@ -357,7 +357,7 @@
 ```json
 {
   "code": 0,
-  "msg": "查询成功",
+  "message": "查询成功",
   "data": {
     "whx_list": [{ "whx_id": "p1", "whx_title": "初雪降临｜氛围感穿搭", "whx_author": "不爱吃香菜Queen", "whx_category": "穿搭", "whx_likes": 128 }],
     "whx_total": 8,
@@ -370,7 +370,7 @@
 
 - 新增/修改请求示例（笔记）：`{ "whx_title": "后台测试笔记", "whx_author": "管理员", "whx_category": "生活", "whx_likes": 12, "whx_body": "正文内容" }`
 - 商品必填：`whx_name`、`whx_price`（>0）；用户必填：`whx_name`、`whx_phone`（11 位手机号）
-- 删除成功响应：`{ "code": 0, "msg": "删除成功", "data": { "whx_id": "p1" } }`
+- 删除成功响应：`{ "code": 0, "message": "删除成功", "data": { "whx_id": "p1" } }`
 - 修改时间：2026-12-02 17:10
 
 ---
@@ -389,7 +389,7 @@
 ```json
 {
   "code": 0,
-  "msg": "登录成功",
+  "message": "登录成功",
   "data": {
     "whx_token": "eyJ3aHhfc3ViIjo...",
     "whx_user": {
@@ -405,7 +405,7 @@
 }
 ```
 
-- 失败示例：密码错误 HTTP 401 `{ "code": 1, "msg": "手机号或密码错误", "data": null }`
+- 失败示例：密码错误 HTTP 401 `{ "code": 1, "message": "手机号或密码错误", "data": null }`
 - 演示账号：`13800138000 / whx123456`（存量用户初始化密码）
 - 修改时间：2026-12-02 18:20
 
@@ -414,13 +414,73 @@
 - 请求参数：`name`（昵称 2-16 字）、`phone`、`password`（6-20 位）、`confirmPassword`
 - 请求示例：`{ "name": "测试小号", "phone": "13100000002", "password": "test123456", "confirmPassword": "test123456" }`
 - 响应示例：与登录一致，返回 `whx_token` 和 `whx_user`，注册后自动登录
-- 失败示例：手机号重复 HTTP 409 `{ "code": 1, "msg": "该手机号已注册，请直接登录", "data": null }`
+- 失败示例：手机号重复 HTTP 409 `{ "code": 1, "message": "该手机号已注册，请直接登录", "data": null }`
 - 修改时间：2026-12-02 18:20
 
 ## GET /api/auth/profile
 
 - 请求头：`Authorization: Bearer {userToken}`
 - 说明：校验登录态，用于前端保持登录状态
-- 响应示例：`{ "code": 0, "msg": "获取成功", "data": { "whx_user": { "whx_id": "u1", "whx_name": "不爱吃香菜Queen", "whx_phone": "13800138000" } } }`
-- 未携带 token 时：HTTP 401 `{ "code": 401, "msg": "登录已过期，请重新登录", "data": null }`
+- 响应示例：`{ "code": 0, "message": "获取成功", "data": { "whx_user": { "whx_id": "u1", "whx_name": "不爱吃香菜Queen", "whx_phone": "13800138000" } } }`
+- 未携带 token 时：HTTP 401 `{ "code": 401, "message": "登录已过期，请重新登录", "data": null }`
 - 修改时间：2026-12-02 18:20
+
+---
+
+# 接口总览（2026-12-02）
+
+## 1. 统一响应格式
+
+所有接口（含错误与 401）统一返回：
+
+```json
+{ "code": 0, "message": "ok", "data": { } }
+```
+
+```json
+{ "code": 401, "message": "未登录", "data": null }
+```
+
+- `code=0` 成功；`code=1` 业务失败；`code=401` 未登录或登录过期
+- `message` 为提示文本，`data` 为数据对象，失败时为 `null`
+
+## 2. 接口清单
+
+| 序号 | 方法 | 路径 | 说明 | 是否需要登录 |
+| --- | --- | --- | --- | --- |
+| 1 | GET | /api/health | 健康检查 | 否 |
+| 2 | GET | /api/posts | 笔记列表（分页、分类筛选） | 否 |
+| 3 | GET | /api/posts/:id | 笔记详情 | 否 |
+| 4 | GET | /api/products | 商品列表（分页、分类筛选） | 否 |
+| 5 | GET | /api/products/:id | 商品详情 | 否 |
+| 6 | GET | /api/search?keyword= | 综合搜索（笔记 + 商品） | 否 |
+| 7 | GET | /api/rankings | 热搜、活动榜、推荐词 | 否 |
+| 8 | POST | /api/login | 用户登录 | 否 |
+| 9 | POST | /api/register | 用户注册 | 否 |
+| 10 | GET | /api/auth/profile | 当前用户资料 | 用户 token |
+| 11 | POST | /api/chat | AI 导购对话 | 否 |
+| 12 | POST | /api/admin/login | 管理员登录 | 否 |
+| 13 | GET | /api/admin/profile | 管理员资料 | 管理员 token |
+| 14 | GET | /api/admin/dashboard | 仪表盘统计与图表数据 | 管理员 token |
+| 15 | GET | /api/admin/posts | 笔记列表（搜索分页） | 管理员 token |
+| 16 | POST | /api/admin/posts | 新增笔记 | 管理员 token |
+| 17 | PUT | /api/admin/posts/:id | 修改笔记 | 管理员 token |
+| 18 | DELETE | /api/admin/posts/:id | 删除笔记 | 管理员 token |
+| 19 | GET | /api/admin/products | 商品列表（搜索分页） | 管理员 token |
+| 20 | POST | /api/admin/products | 新增商品 | 管理员 token |
+| 21 | PUT | /api/admin/products/:id | 修改商品 | 管理员 token |
+| 22 | DELETE | /api/admin/products/:id | 删除商品 | 管理员 token |
+| 23 | GET | /api/admin/users | 用户列表（搜索分页） | 管理员 token |
+| 24 | POST | /api/admin/users | 新增用户 | 管理员 token |
+| 25 | PUT | /api/admin/users/:id | 修改用户 | 管理员 token |
+| 26 | DELETE | /api/admin/users/:id | 删除用户 | 管理员 token |
+
+## 3. 接口测试记录
+
+- 测试脚本：`backend/whx_api_test.js`（逐个调用并记录请求、状态码、响应、耗时）
+- Postman 集合：`backend/test-report/whx_postman_collection.json`（可直接导入，登录请求会自动写入 token 变量）
+- 测试结果：`backend/test-report/whx_api_test_result.json`
+- 可视化报告：`backend/test-report/whx_api_test_report.html`
+- 请求/响应截图：`backend/test-report/screenshots/01_public_apis.png` ～ `05_ai_chat.png`
+- 最近一次结果：33 个用例全部通过（含 401 拦截、重复注册 409、三实体增删改、AI 对话），测试后数据恢复为笔记 8 / 商品 8 / 用户 8
+- 修改时间：2026-12-02 18:30

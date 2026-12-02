@@ -27,7 +27,8 @@
 - 前端：原生 HTML5、CSS3、JavaScript（无第三方库、无框架、无 CDN 链接）
 - 后端：Node.js + Express，RESTful + MVC 风格，统一 `/api` 前缀
 - 数据：`backend/data/whx_data.json` 作为主数据源，由接口返回给前端
-- 接口响应统一格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`
+- 接口响应统一格式：`{ "code": 0, "message": "ok", "data": {...} }`，未登录返回 `code: 401`
+- 接口测试：Postman 集合见 `backend/test-report/whx_postman_collection.json`，自动化测试报告见 `backend/test-report/whx_api_test_report.html`
 - 静态资源：Express 托管 `frontend/` 目录，服务端口固定 `8213`
 - 数据库：预留 MySQL 配置（`backend/.env`），当前主数据由 JSON 驱动
 - 大模型：硅基流动（SiliconFlow）OpenAI 兼容接口，密钥存于 `backend/.env`，由后端代理调用
