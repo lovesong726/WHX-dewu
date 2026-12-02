@@ -30,6 +30,7 @@
 - 静态资源：Express 托管 `frontend/` 目录，服务端口固定 `8213`
 - 数据库：预留 MySQL 配置（`backend/.env`），当前主数据由 JSON 驱动
 - 大模型：硅基流动（SiliconFlow）OpenAI 兼容接口，密钥存于 `backend/.env`，由后端代理调用
+- 静态资源全部本地化：图片存放于 `frontend/images/`（19 张），底部 Tab 图标使用本地 iconfont Symbol（`frontend/font/`），其余图标为内联 SVG，字体使用系统字体，无任何 CDN 或外链资源
 
 目录结构：
 

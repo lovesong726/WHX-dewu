@@ -111,16 +111,18 @@ img {
 .whx_tabbar__item svg {
   width: 23px;
   height: 23px;
-  transition: transform 0.25s ease;
+  opacity: 0.45;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.whx_tabbar__item--active svg {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.06);
 }
 
 .whx_tabbar__item--active {
   color: #111;
   font-weight: 500;
-}
-
-.whx_tabbar__item--active svg {
-  transform: translateY(-1px) scale(1.06);
 }
 
 .whx_tabbar__item:active svg {

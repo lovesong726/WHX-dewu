@@ -144,25 +144,25 @@ function whx_renderTabbar() {
       whx_key: 'home',
       whx_text: '得物',
       whx_href: 'home.html',
-      whx_icon: '<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="currentColor"/><text x="12" y="15.4" font-size="7.4" text-anchor="middle" fill="#fff" font-family="sans-serif">得物</text></svg>'
+      whx_icon: '<svg class="whx_tabbar__symbol" aria-hidden="true"><use xlink:href="#icon-a-500549579"></use></svg>'
     },
     {
       whx_key: 'buy',
       whx_text: '购买',
       whx_href: 'buy.html',
-      whx_icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5.5 8.5h13l-1 12h-11l-1-12z"/><path d="M9 8.5V6a3 3 0 016 0v2.5"/></svg>'
+      whx_icon: '<svg class="whx_tabbar__symbol" aria-hidden="true"><use xlink:href="#icon-a-500549263"></use></svg>'
     },
     {
       whx_key: 'explore',
       whx_text: '探索',
       whx_href: 'explore.html',
-      whx_icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="6.4"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-22 12 12)"/></svg>'
+      whx_icon: '<svg class="whx_tabbar__symbol" aria-hidden="true"><use xlink:href="#icon-a-500549264"></use></svg>'
     },
     {
       whx_key: 'mine',
       whx_text: '我',
       whx_href: 'mine.html',
-      whx_icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5c-3.9 0-6.6 2.8-6.6 6.6v3.4c0 .8-.6 1.2-.9 1.7-.5.8.1 1.9 1 1.9.8 0 1.3-.5 1.7-1.2.4-.7 1-.7 1.3 0 .5 1 1.3 1.6 2.1 1.6.9 0 1.4-.7 1.5-1.6.1-1 .4-1.5.9-1.5s.8.5.9 1.5c.1.9.6 1.6 1.5 1.6.8 0 1.6-.6 2.1-1.6.3-.7.9-.7 1.3 0 .4.7.9 1.2 1.7 1.2.9 0 1.5-1.1 1-1.9-.3-.5-.9-.9-.9-1.7V10c0-3.8-2.7-6.5-6.6-6.5z"/></svg>'
+      whx_icon: '<svg class="whx_tabbar__symbol" aria-hidden="true"><use xlink:href="#icon-a-500549265"></use></svg>'
     }
   ];
 
