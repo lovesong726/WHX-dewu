@@ -8,7 +8,7 @@ let whx_inputTimer = null;
 
 function whx_renderHistory() {
   const whx_listBox = document.getElementById('whx_historyList');
-  const whx_showList = whx_historyOpen ? whx_history : whx_history.slice(0, 4);
+  const whx_showList = whx_historyOpen ? whx_history : whx_history.slice(0, 6);
 
   if (!whx_showList.length) {
     whx_listBox.innerHTML = '<p style="font-size:12px;color:#bbb;">暂无搜索历史</p>';
@@ -17,7 +17,10 @@ function whx_renderHistory() {
 
   whx_listBox.innerHTML = whx_showList.map(function (whx_word) {
     return '<button class="whx_chip" data-whx-word="' + whx_word + '">' + whx_word + '</button>';
-  }).join('');
+  }).join('') +
+    '<button class="whx_expandBtn' + (whx_historyOpen ? ' whx_expandBtn--up' : '') + '" data-whx-expand="1" aria-label="展开更多历史记录">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
+    '</button>';
 
   whx_listBox.classList.toggle('whx_chipList--open', whx_historyOpen);
 }
@@ -31,11 +34,12 @@ function whx_renderSuggestions() {
 
 function whx_buildHotListHtml(whx_data) {
   return whx_data.map(function (whx_item) {
-    const whx_rankClass = whx_item.whx_rank <= 3 ? ' whx_hotItem__rank--top' : '';
+    const whx_rankClass = whx_item.whx_rank <= 3 ? ' whx_hotItem__rank--' + whx_item.whx_rank : '';
+    const whx_tagClass = whx_item.whx_tag === '新品' ? ' whx_hotItem__tag--blue' : (whx_item.whx_tag === '潮' ? ' whx_hotItem__tag--teal' : '');
     return '<li><button class="whx_hotItem" data-whx-hot="' + whx_item.whx_text + '">' +
       '<span class="whx_hotItem__rank' + whx_rankClass + '">' + whx_item.whx_rank + '</span>' +
       '<span class="whx_hotItem__text">' + whx_item.whx_text + '</span>' +
-      (whx_item.whx_tag ? '<span class="whx_hotItem__tag' + (whx_item.whx_tag === '潮' ? ' whx_hotItem__tag--teal' : '') + '">' + whx_item.whx_tag + '</span>' : '') +
+      (whx_item.whx_tag ? '<span class="whx_hotItem__tag' + whx_tagClass + '">' + whx_item.whx_tag + '</span>' : '') +
     '</button></li>';
   }).join('');
 }
@@ -205,12 +209,6 @@ function whx_bindSearchEvents() {
     whx_toast('已清空搜索历史');
   });
 
-  document.getElementById('whx_expandHistory').addEventListener('click', function (whx_event) {
-    whx_historyOpen = !whx_historyOpen;
-    whx_event.currentTarget.classList.toggle('whx_expandBtn--up', whx_historyOpen);
-    whx_renderHistory();
-  });
-
   document.getElementById('whx_refreshSuggest').addEventListener('click', function (whx_event) {
     const whx_btn = whx_event.currentTarget;
     whx_btn.classList.add('whx_refreshBtn--spin');
@@ -228,6 +226,13 @@ function whx_bindSearchEvents() {
   });
 
   document.getElementById('whx_discovery').addEventListener('click', function (whx_event) {
+    const whx_expand = whx_event.target.closest('[data-whx-expand]');
+    if (whx_expand) {
+      whx_historyOpen = !whx_historyOpen;
+      whx_renderHistory();
+      return;
+    }
+
     const whx_chip = whx_event.target.closest('[data-whx-word]');
     if (whx_chip) {
       whx_doSearch(whx_chip.getAttribute('data-whx-word'));

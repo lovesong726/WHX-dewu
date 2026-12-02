@@ -2,6 +2,9 @@
 
 let whx_loginMode = 'phone';
 
+/* 课程演示：仅该手机号允许登录 */
+const whx_allowedPhone = '18949049609';
+
 function whx_isPasswordMode() {
   return whx_loginMode === 'password';
 }
@@ -55,7 +58,7 @@ function whx_saveLogin(whx_data) {
   console.log('登录成功：', whx_data.whx_user);
   whx_toast('登录成功');
   setTimeout(function () {
-    window.location.href = 'mine.html';
+    window.location.href = 'home.html';
   }, 650);
 }
 
@@ -114,6 +117,12 @@ function whx_bindLoginEvents() {
       return;
     }
 
+    if (whx_state.whx_phone !== whx_allowedPhone) {
+      whx_showFormError('该手机号无法登录，请使用 18949049609');
+      whx_phoneInput.focus();
+      return;
+    }
+
     if (whx_isPasswordMode() && !whx_state.whx_validPassword) {
       whx_showFormError('密码长度需为 6-20 位');
       whx_passwordInput.focus();
@@ -162,27 +171,13 @@ function whx_bindLoginEvents() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', async function () {
-  const whx_user = whx_storageGet('whx_user', null);
-  const whx_token = whx_storageGet('whx_userToken', '');
+document.addEventListener('DOMContentLoaded', function () {
+  const whx_phoneInput = document.getElementById('whx_phoneInput');
 
-  if (whx_user && whx_user.whx_phone) {
-    document.getElementById('whx_phoneInput').value = whx_user.whx_phone;
-    document.getElementById('whx_agreeCheckbox').checked = true;
-  }
+  /* 演示号码预填，可修改；仅允许使用 whx_allowedPhone 登录 */
+  whx_phoneInput.value = whx_allowedPhone;
+  document.getElementById('whx_agreeCheckbox').checked = true;
 
   whx_bindLoginEvents();
   whx_applyLoginMode('phone');
-
-  if (whx_token) {
-    try {
-      const whx_profile = await whx_apiAuthGet('/auth/profile');
-      whx_storageSet('whx_user', whx_profile.whx_user);
-      console.log('登录状态有效：', whx_profile.whx_user);
-      window.location.href = 'mine.html';
-    } catch (whx_error) {
-      console.warn('登录状态已失效：', whx_error.message);
-      localStorage.removeItem('whx_userToken');
-    }
-  }
 });

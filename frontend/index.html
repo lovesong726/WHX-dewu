@@ -5,6 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>得物网页还原 · 吴慧贤 24002120213</title>
+  <script>
+    /* 首页展示 5 秒，无其他操作时自动跳转到登录页 */
+    var whx_redirectTimer = setTimeout(function () {
+      window.location.replace('login.html');
+    }, 5000);
+    document.addEventListener('click', function () {
+      clearTimeout(whx_redirectTimer);
+    }, { once: true });
+  </script>
   <link rel="stylesheet" href="./css/wuhuixian.css">
 </head>
 <body class="whx_landingBody">

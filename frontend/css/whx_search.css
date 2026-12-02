@@ -1,7 +1,10 @@
 /* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
 
 .whx_searchPage {
-  padding-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 64px;
   background: #fff;
 }
 
@@ -21,10 +24,10 @@
   display: flex;
   flex: 1;
   align-items: center;
-  height: 36px;
+  height: 38px;
   padding: 0 10px 0 12px;
   background: #f5f5f6;
-  border-radius: 18px;
+  border-radius: 10px;
   transition: box-shadow 0.22s ease, background 0.22s ease;
 }
 
@@ -132,8 +135,16 @@
   color: #111;
 }
 
+.whx_discovery {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .whx_section {
-  padding: 6px 14px 2px;
+  flex: none;
+  padding: 10px 14px 4px;
 }
 
 .whx_section__head {
@@ -170,17 +181,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
-  max-height: 34px;
+  max-height: 70px;
   overflow: hidden;
   transition: max-height 0.3s ease;
 }
 
 .whx_chipList--open {
-  max-height: 160px;
+  max-height: 300px;
 }
 
 .whx_chip {
-  padding: 6px 11px;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
   font-size: 12.5px;
   color: #333;
   background: #fff;
@@ -198,9 +212,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   color: #999;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
 }
 
 .whx_expandBtn svg {
@@ -216,12 +233,12 @@
 .whx_suggestGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  row-gap: 14px;
-  padding: 4px 0 8px;
+  row-gap: 18px;
+  padding: 6px 0 10px;
 }
 
 .whx_suggestGrid__item {
-  font-size: 13.5px;
+  font-size: 14px;
   color: #333;
   text-align: left;
   transition: opacity 0.25s ease;
@@ -233,7 +250,10 @@
 
 .whx_hotArea {
   display: flex;
+  flex: 1;
+  align-items: stretch;
   gap: 10px;
+  min-height: 0;
   padding: 12px 0 20px 14px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -244,11 +264,17 @@
 }
 
 .whx_hotCard {
+  display: flex;
   flex: none;
+  flex-direction: column;
   width: 86%;
   padding: 12px 12px 14px;
-  background: #f3fbfa;
+  background: #fffbf1;
   border-radius: 10px;
+}
+
+.whx_hotCard:nth-child(2) {
+  background: #fff4f6;
 }
 
 .whx_hotCard__head {
@@ -266,15 +292,25 @@
   transform: rotate(45deg);
 }
 
+.whx_hotCard:nth-child(2) .whx_hotCard__dot {
+  background: linear-gradient(160deg, #ffa8b8, #e8617f);
+}
+
 .whx_hotCard__title {
   font-size: 13.5px;
   font-weight: 600;
   color: #0a8c83;
 }
 
+.whx_hotCard:nth-child(2) .whx_hotCard__title {
+  color: #d1546e;
+}
+
 .whx_hotList {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: space-between;
   gap: 9px;
 }
 
@@ -282,21 +318,29 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: #444;
   text-align: left;
 }
 
 .whx_hotItem__rank {
   flex: none;
-  width: 14px;
-  font-size: 12px;
+  width: 16px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #b9c0c0;
 }
 
-.whx_hotItem__rank--top {
-  color: #ff5a3c;
+.whx_hotItem__rank--1 {
+  color: #00b7ad;
+}
+
+.whx_hotItem__rank--2 {
+  color: #4a7dff;
+}
+
+.whx_hotItem__rank--3 {
+  color: #ff8a3d;
 }
 
 .whx_hotItem__text {
@@ -320,8 +364,13 @@
   border-color: #b7ebe5;
 }
 
+.whx_hotItem__tag--blue {
+  color: #4a7dff;
+  border-color: #cdd9ff;
+}
+
 .whx_hotCard__more {
-  margin-top: 12px;
+  margin-top: 8px;
   font-size: 11px;
   color: #9fb6b4;
   text-align: center;
