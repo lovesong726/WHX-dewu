@@ -17,7 +17,7 @@ function whx_safeUser(whx_user) {
   };
 }
 
-function whx_login(whx_req, whx_res) {
+async function whx_login(whx_req, whx_res) {
   const whx_phone = String((whx_req.body && whx_req.body.phone) || '').trim();
   const whx_password = String((whx_req.body && whx_req.body.password) || '');
 
@@ -31,7 +31,7 @@ function whx_login(whx_req, whx_res) {
     return;
   }
 
-  const whx_user = whx_model.whx_findUserByPhone(whx_phone);
+  const whx_user = await whx_model.whx_findUserByPhone(whx_phone);
   if (!whx_user) {
     whx_send(whx_res, 1, '该手机号尚未注册，请先注册', null, 404);
     return;
@@ -53,7 +53,7 @@ function whx_login(whx_req, whx_res) {
   });
 }
 
-function whx_phoneLogin(whx_req, whx_res) {
+async function whx_phoneLogin(whx_req, whx_res) {
   const whx_phone = String((whx_req.body && whx_req.body.phone) || '').trim();
 
   if (!/^1[3-9]\d{9}$/.test(whx_phone)) {
@@ -61,7 +61,7 @@ function whx_phoneLogin(whx_req, whx_res) {
     return;
   }
 
-  let whx_user = whx_model.whx_findUserByPhone(whx_phone);
+  let whx_user = await whx_model.whx_findUserByPhone(whx_phone);
 
   if (whx_user && whx_user.whx_status === '禁言') {
     whx_send(whx_res, 1, '该账号已被限制登录，请联系客服', null, 403);
@@ -69,7 +69,7 @@ function whx_phoneLogin(whx_req, whx_res) {
   }
 
   if (!whx_user) {
-    whx_user = whx_model.whx_registerUser({
+    whx_user = await whx_model.whx_registerUser({
       whx_name: '得物用户' + whx_phone.slice(-4),
       whx_phone: whx_phone,
       whx_passwordHash: whx_hashPassword(crypto.randomBytes(16).toString('hex'))
@@ -82,7 +82,7 @@ function whx_phoneLogin(whx_req, whx_res) {
   });
 }
 
-function whx_register(whx_req, whx_res) {
+async function whx_register(whx_req, whx_res) {
   const whx_body = whx_req.body || {};
   const whx_name = String(whx_body.name || '').trim();
   const whx_phone = String(whx_body.phone || '').trim();
@@ -109,12 +109,12 @@ function whx_register(whx_req, whx_res) {
     return;
   }
 
-  if (whx_model.whx_findUserByPhone(whx_phone)) {
+  if (await whx_model.whx_findUserByPhone(whx_phone)) {
     whx_send(whx_res, 1, '该手机号已注册，请直接登录', null, 409);
     return;
   }
 
-  const whx_user = whx_model.whx_registerUser({
+  const whx_user = await whx_model.whx_registerUser({
     whx_name: whx_name,
     whx_phone: whx_phone,
     whx_passwordHash: whx_hashPassword(whx_password)
@@ -126,8 +126,8 @@ function whx_register(whx_req, whx_res) {
   });
 }
 
-function whx_profile(whx_req, whx_res) {
-  const whx_user = whx_model.whx_findUserById(whx_req.whx_auth.whx_sub);
+async function whx_profile(whx_req, whx_res) {
+  const whx_user = await whx_model.whx_findUserById(whx_req.whx_auth.whx_sub);
   if (!whx_user) {
     whx_send(whx_res, 1, '账号不存在，请重新登录', null, 401);
     return;

@@ -49,18 +49,18 @@ function whx_adminProfile(whx_req, whx_res) {
   });
 }
 
-function whx_adminDashboard(whx_req, whx_res) {
-  whx_send(whx_res, 0, '获取成功', whx_model.whx_getDashboard());
+async function whx_adminDashboard(whx_req, whx_res) {
+  whx_send(whx_res, 0, '获取成功', await whx_model.whx_getDashboard());
 }
 
 /* 笔记 */
-function whx_adminPosts(whx_req, whx_res) {
+async function whx_adminPosts(whx_req, whx_res) {
   const whx_pageInfo = whx_parsePage(whx_req.query);
-  const whx_result = whx_model.whx_adminListPosts(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
+  const whx_result = await whx_model.whx_adminListPosts(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
   whx_listResponse(whx_res, whx_result);
 }
 
-function whx_adminCreatePost(whx_req, whx_res) {
+async function whx_adminCreatePost(whx_req, whx_res) {
   const whx_payload = whx_req.body || {};
   if (!String(whx_payload.whx_title || '').trim()) {
     whx_send(whx_res, 1, '笔记标题不能为空', null, 400);
@@ -70,15 +70,15 @@ function whx_adminCreatePost(whx_req, whx_res) {
     whx_send(whx_res, 1, '作者不能为空', null, 400);
     return;
   }
-  whx_send(whx_res, 0, '新增成功', whx_model.whx_createPost(whx_payload));
+  whx_send(whx_res, 0, '新增成功', await whx_model.whx_createPost(whx_payload));
 }
 
-function whx_adminUpdatePost(whx_req, whx_res) {
+async function whx_adminUpdatePost(whx_req, whx_res) {
   if (!String((whx_req.body && whx_req.body.whx_title) || '').trim()) {
     whx_send(whx_res, 1, '笔记标题不能为空', null, 400);
     return;
   }
-  const whx_result = whx_model.whx_updatePost(whx_req.params.id, whx_req.body || {});
+  const whx_result = await whx_model.whx_updatePost(whx_req.params.id, whx_req.body || {});
   if (!whx_result) {
     whx_send(whx_res, 1, '笔记不存在', null, 404);
     return;
@@ -86,8 +86,8 @@ function whx_adminUpdatePost(whx_req, whx_res) {
   whx_send(whx_res, 0, '修改成功', whx_result);
 }
 
-function whx_adminDeletePost(whx_req, whx_res) {
-  if (!whx_model.whx_deletePost(whx_req.params.id)) {
+async function whx_adminDeletePost(whx_req, whx_res) {
+  if (!(await whx_model.whx_deletePost(whx_req.params.id))) {
     whx_send(whx_res, 1, '笔记不存在', null, 404);
     return;
   }
@@ -95,13 +95,13 @@ function whx_adminDeletePost(whx_req, whx_res) {
 }
 
 /* 商品 */
-function whx_adminProducts(whx_req, whx_res) {
+async function whx_adminProducts(whx_req, whx_res) {
   const whx_pageInfo = whx_parsePage(whx_req.query);
-  const whx_result = whx_model.whx_adminListProducts(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
+  const whx_result = await whx_model.whx_adminListProducts(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
   whx_listResponse(whx_res, whx_result);
 }
 
-function whx_adminCreateProduct(whx_req, whx_res) {
+async function whx_adminCreateProduct(whx_req, whx_res) {
   const whx_payload = whx_req.body || {};
   if (!String(whx_payload.whx_name || '').trim()) {
     whx_send(whx_res, 1, '商品名称不能为空', null, 400);
@@ -111,10 +111,10 @@ function whx_adminCreateProduct(whx_req, whx_res) {
     whx_send(whx_res, 1, '商品价格必须大于 0', null, 400);
     return;
   }
-  whx_send(whx_res, 0, '新增成功', whx_model.whx_createProduct(whx_payload));
+  whx_send(whx_res, 0, '新增成功', await whx_model.whx_createProduct(whx_payload));
 }
 
-function whx_adminUpdateProduct(whx_req, whx_res) {
+async function whx_adminUpdateProduct(whx_req, whx_res) {
   const whx_payload = whx_req.body || {};
   if (!String(whx_payload.whx_name || '').trim()) {
     whx_send(whx_res, 1, '商品名称不能为空', null, 400);
@@ -124,7 +124,7 @@ function whx_adminUpdateProduct(whx_req, whx_res) {
     whx_send(whx_res, 1, '商品价格必须大于 0', null, 400);
     return;
   }
-  const whx_result = whx_model.whx_updateProduct(whx_req.params.id, whx_payload);
+  const whx_result = await whx_model.whx_updateProduct(whx_req.params.id, whx_payload);
   if (!whx_result) {
     whx_send(whx_res, 1, '商品不存在', null, 404);
     return;
@@ -132,8 +132,8 @@ function whx_adminUpdateProduct(whx_req, whx_res) {
   whx_send(whx_res, 0, '修改成功', whx_result);
 }
 
-function whx_adminDeleteProduct(whx_req, whx_res) {
-  if (!whx_model.whx_deleteProduct(whx_req.params.id)) {
+async function whx_adminDeleteProduct(whx_req, whx_res) {
+  if (!(await whx_model.whx_deleteProduct(whx_req.params.id))) {
     whx_send(whx_res, 1, '商品不存在', null, 404);
     return;
   }
@@ -141,9 +141,9 @@ function whx_adminDeleteProduct(whx_req, whx_res) {
 }
 
 /* 用户 */
-function whx_adminUsers(whx_req, whx_res) {
+async function whx_adminUsers(whx_req, whx_res) {
   const whx_pageInfo = whx_parsePage(whx_req.query);
-  const whx_result = whx_model.whx_adminListUsers(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
+  const whx_result = await whx_model.whx_adminListUsers(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
   whx_result.whx_list = whx_result.whx_list.map(function (whx_user) {
     return {
       whx_id: whx_user.whx_id,
@@ -158,7 +158,7 @@ function whx_adminUsers(whx_req, whx_res) {
   whx_listResponse(whx_res, whx_result);
 }
 
-function whx_adminCreateUser(whx_req, whx_res) {
+async function whx_adminCreateUser(whx_req, whx_res) {
   const whx_payload = whx_req.body || {};
   if (!String(whx_payload.whx_name || '').trim()) {
     whx_send(whx_res, 1, '用户昵称不能为空', null, 400);
@@ -168,10 +168,10 @@ function whx_adminCreateUser(whx_req, whx_res) {
     whx_send(whx_res, 1, '请输入正确的 11 位手机号', null, 400);
     return;
   }
-  whx_send(whx_res, 0, '新增成功', whx_model.whx_createUser(whx_payload));
+  whx_send(whx_res, 0, '新增成功', await whx_model.whx_createUser(whx_payload));
 }
 
-function whx_adminUpdateUser(whx_req, whx_res) {
+async function whx_adminUpdateUser(whx_req, whx_res) {
   const whx_payload = whx_req.body || {};
   if (!String(whx_payload.whx_name || '').trim()) {
     whx_send(whx_res, 1, '用户昵称不能为空', null, 400);
@@ -181,7 +181,7 @@ function whx_adminUpdateUser(whx_req, whx_res) {
     whx_send(whx_res, 1, '请输入正确的 11 位手机号', null, 400);
     return;
   }
-  const whx_result = whx_model.whx_updateUser(whx_req.params.id, whx_payload);
+  const whx_result = await whx_model.whx_updateUser(whx_req.params.id, whx_payload);
   if (!whx_result) {
     whx_send(whx_res, 1, '用户不存在', null, 404);
     return;
@@ -189,8 +189,8 @@ function whx_adminUpdateUser(whx_req, whx_res) {
   whx_send(whx_res, 0, '修改成功', whx_result);
 }
 
-function whx_adminDeleteUser(whx_req, whx_res) {
-  if (!whx_model.whx_deleteUser(whx_req.params.id)) {
+async function whx_adminDeleteUser(whx_req, whx_res) {
+  if (!(await whx_model.whx_deleteUser(whx_req.params.id))) {
     whx_send(whx_res, 1, '用户不存在', null, 404);
     return;
   }

@@ -136,3 +136,61 @@
 - 当前数据规模：笔记 8 条、商品 8 个、用户 8 个，均为真实业务语义测试数据。
 - 数据文件随项目提供，新机器克隆后无需建表即可运行；用户密码在服务首次启动时自动补齐哈希。
 
+---
+
+# 数据源迁移阶段 · MySQL（路径 A）
+
+> 时间：2026-12-02
+> 说明：主数据由 JSON 文件迁移至 MySQL 8（库名 `whx_three_level`），接口契约与响应格式保持不变。完整建表 SQL 见 `backend/database/whx_schema.sql`；首次启动由 `backend/config/whx_db.js` 自动建库、建表并导入测试数据。
+
+## 1. 建库
+
+```sql
+CREATE DATABASE IF NOT EXISTS `whx_three_level`
+  DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+```
+
+## 2. 表结构（按执行顺序）
+
+| 顺序 | 表名 | 主键 | 关键字段 | 关联 |
+| --- | --- | --- | --- | --- |
+| 1 | `whx_users` | `whx_id` | `whx_name`、`whx_phone`(唯一)、`whx_level`、`whx_status`、`whx_city`、`whx_join_days`、`whx_register_time`、`whx_password_hash` | 1:N 笔记（按作者名逻辑关联） |
+| 2 | `whx_posts` | `whx_id` | `whx_title`、`whx_author`、`whx_avatar`、`whx_likes`、`whx_image`、`whx_category`、`whx_body`、商品快照 `whx_product_name/thumb/tag`、`whx_created_at` | 1:N `whx_post_images` |
+| 3 | `whx_post_images` | (`whx_post_id`,`whx_sort`) | `whx_image` | 外键 → `whx_posts.whx_id`，级联删除 |
+| 4 | `whx_products` | `whx_id` | `whx_name`、`whx_image`、`whx_price`、`whx_origin`、`whx_rating`、`whx_reviews`、`whx_paid`、`whx_tag`、`whx_category`、详情字段与商品快照 | 1:N `whx_product_images` |
+| 5 | `whx_product_images` | (`whx_product_id`,`whx_sort`) | `whx_image` | 外键 → `whx_products.whx_id`，级联删除 |
+| 6 | `whx_rank_items` | (`whx_kind`,`whx_rank`) | `whx_text`、`whx_tag`，`whx_kind` 取 `hot` / `activity` | 对应搜索页双榜单 |
+| 7 | `whx_suggestions` | `whx_id` 自增 | `whx_word`(唯一)、`whx_sort` | 猜你想搜 |
+
+索引：`whx_users.uk_whx_phone` 唯一索引；`whx_posts` 的 `whx_category`、`whx_likes` 普通索引；`whx_products` 的 `whx_category`、`whx_price` 普通索引。
+
+## 3. 初始化与测试数据
+
+- 建表 SQL：`backend/database/whx_schema.sql`（7 张表，按上表顺序执行）。
+- 完整导出：`backend/database/whx_dewu.sql`（建库、建表与全部 INSERT 测试数据，可用 `mysql -u root -p < whx_dewu.sql` 直接导入）。
+- 种子数据：首次启动时若 `whx_posts` 为空，自动读取 `backend/data/whx_data.json` 写入，包含笔记 8 条、商品 8 个、用户 10 个、榜单 20 条、推荐词 8 条、笔记图片 22 条、商品图片 24 条。
+- 手动重建：
+
+```bash
+# 1. 确认 MySQL 已启动，backend/.env 中 DB_* 配置正确
+# 2. 启动服务，自动建库建表并导入种子数据
+cd backend
+npm start
+```
+
+- 验证 SQL：
+
+```sql
+SELECT COUNT(*) FROM whx_posts;        -- 8
+SELECT COUNT(*) FROM whx_products;     -- 8
+SELECT COUNT(*) FROM whx_users;        -- 10
+SELECT COUNT(*) FROM whx_rank_items;   -- 20
+SELECT COUNT(*) FROM whx_suggestions;  -- 8
+```
+
+## 4. 数据源切换与回退
+
+- 默认 `DB_DRIVER=mysql`，全部读写走 MySQL。
+- 设置 `DB_DRIVER=json` 可回退到 `backend/models/whx_jsonModel.js`，用于本机无 MySQL 的演示场景。
+- JSON 文件仅作为种子与回退数据保留，正常运行不再写入。
+

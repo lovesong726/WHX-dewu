@@ -2,8 +2,8 @@
 const whx_model = require('../models/whx_dataModel');
 const { whx_send } = require('../utils/whx_response');
 
-function whx_getRankings(whx_req, whx_res) {
-  whx_send(whx_res, 0, '获取成功', whx_model.whx_getRankings());
+async function whx_getRankings(whx_req, whx_res) {
+  whx_send(whx_res, 0, '获取成功', await whx_model.whx_getRankings());
 }
 
 module.exports = { whx_getRankings };

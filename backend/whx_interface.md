@@ -494,3 +494,11 @@
 - 请求/响应截图：`backend/test-report/screenshots/01_public_apis.png` ～ `05_ai_chat.png`
 - 最近一次结果：38 个用例全部通过（含 401 拦截、重复注册 409、昵称/手机号正则 400、一键登录、三实体增删改、AI 对话），测试后数据恢复为笔记 8 / 商品 8 / 用户 8
 - 修改时间：2026-12-02 18:30
+
+## 4. 数据源变更记录
+
+- 修改时间：2026-12-02
+- 变更内容：主数据由 `backend/data/whx_data.json` 切换为 MySQL 8（库 `whx_three_level`），共 7 张表；接口路径、请求参数、响应结构与状态码全部保持不变。
+- 实现方式：`backend/config/whx_db.js` 负责连接池、建库建表与种子导入；`backend/models/whx_mysqlModel.js` 提供与 JSON 模型同名的异步方法；`backend/models/whx_dataModel.js` 作为门面，`DB_DRIVER=json` 时可回退。
+- 回归结果：`backend/whx_api_test.js` 38/38 通过，包含 401 拦截、重复注册 409、正则 400、一键登录、三实体 CRUD 与 AI 对话。
+- 当前种子数据：笔记 8、商品 8、用户 10、榜单 20、推荐词 8。

@@ -23,15 +23,20 @@
 - 后台管理：笔记 / 商品 / 用户三实体 CRUD、搜索分页、登录鉴权、实时数据图表
 - 登录与注册：手机号 + 密码登录/注册、表单校验、登录态保持，密码使用 scrypt 加盐哈希存储
 
+## 发布链接
+
+- GitHub 仓库（public）：<https://github.com/lovesong726/WHX-dewu>
+- 本地运行入口：<http://localhost:8213/>
+
 ## 技术架构
 
 - 前端：原生 HTML5、CSS3、JavaScript（无第三方库、无框架、无 CDN 链接）
 - 后端：Node.js + Express，RESTful + MVC 风格，统一 `/api` 前缀
-- 数据：`backend/data/whx_data.json` 作为主数据源，由接口返回给前端
+- 数据：MySQL 8 主数据源（库名 `whx_three_level`），首次启动自动建库建表并从 `backend/data/whx_data.json` 导入测试数据
 - 接口响应统一格式：`{ "code": 0, "message": "ok", "data": {...} }`，未登录返回 `code: 401`
 - 接口测试：Postman 集合见 `backend/test-report/whx_postman_collection.json`，自动化测试报告见 `backend/test-report/whx_api_test_report.html`
 - 静态资源：Express 托管 `frontend/` 目录，服务端口固定 `8213`
-- 数据库：预留 MySQL 配置（`backend/.env`），当前主数据由 JSON 驱动
+- 数据库：MySQL 8 + `mysql2` 连接池，表结构见 `backend/database/whx_schema.sql`；可用 `DB_DRIVER=json` 回退到 JSON 文件模式
 - 大模型：硅基流动（SiliconFlow）OpenAI 兼容接口，密钥存于 `backend/.env`，由后端代理调用
 - 静态资源全部本地化：图片存放于 `frontend/images/`（20 张），底部 Tab 图标使用本地 iconfont Symbol（`frontend/fonts/`），其余图标为内联 SVG，字体使用系统字体，无任何 CDN 或外链资源
 
@@ -104,10 +109,12 @@ project-root/
 │  ├─ fonts/                 # iconfont 图标字体
 │  └─ images/                # 图片目录
 └─ backend/                  # 服务端
-   ├─ app.js                 # Express 入口（8213 端口）
+   ├─ app.js                 # Express 入口（8213 端口，启动时初始化数据库）
    ├─ .env                   # 数据库凭据（不提交）
-   ├─ data/whx_data.json     # 主数据
-   ├─ models/                # 数据模型
+   ├─ config/whx_db.js       # MySQL 连接池、建库建表与种子数据
+   ├─ database/              # whx_schema.sql 建表脚本等
+   ├─ data/whx_data.json     # 首次启动的种子数据 / JSON 回退数据
+   ├─ models/                # 数据模型（MySQL 主实现 + JSON 回退）
    ├─ controllers/           # 控制器
    ├─ routes/                # 路由
    ├─ utils/                 # 响应、鉴权、密码工具
@@ -136,11 +143,11 @@ project-root/
 | GET/POST/PUT/DELETE | `/api/admin/posts`、`/api/admin/products`、`/api/admin/users` | 三实体 CRUD，支持 `keyword`、`page`、`pageSize` |
 
 > 后台管理默认演示账号：`admin` / `whx123456`，未登录访问管理接口返回 401。
-> 前台用户演示账号：`13800138000` / `whx123456`，也可在 `register.html` 自行注册。
+> 前台演示手机号：`18949049609`（验证码模式自动注册并登录）。
 
 ## 本地运行步骤
 
-1. 复制环境变量模板并填写真实配置：
+1. 确认本机 MySQL 8 已启动，并在 `backend/.env` 中填写 `DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`（默认 `whx_three_level`）。也可以复制模板：
 
    ```bash
    cp backend/.env.example backend/.env
@@ -159,7 +166,7 @@ project-root/
    npm install
    ```
 
-4. 启动服务：
+4. 启动服务（首次启动会自动建库、建表并导入测试数据）：
 
    ```bash
    npm start
@@ -171,6 +178,7 @@ project-root/
    - 得物首页：<http://localhost:8213/home.html>
 
 > 如需换机运行，仅需 `backend/` 目录与 `frontend/` 目录；数据库凭据放在 `backend/.env`，不会提交到仓库。
+> 若本机暂时没有 MySQL，可在 `backend/.env` 中设置 `DB_DRIVER=json` 回退到 JSON 文件模式。
 
 ## 记录文件
 

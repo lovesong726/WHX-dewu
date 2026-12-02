@@ -2,8 +2,9 @@
 const { whx_send } = require('../utils/whx_response');
 const whx_dataModel = require('../models/whx_dataModel');
 
-function whx_buildSystemPrompt() {
-  const whx_productPool = whx_dataModel.whx_getProducts().slice(0, 8).map(function (whx_product) {
+async function whx_buildSystemPrompt() {
+  const whx_products = await whx_dataModel.whx_getProducts();
+  const whx_productPool = whx_products.slice(0, 8).map(function (whx_product) {
     return whx_product.whx_name + '（¥' + whx_product.whx_price + '）';
   }).join('；');
 
@@ -38,7 +39,7 @@ async function whx_chat(whx_req, whx_res) {
     return;
   }
 
-  const whx_messages = [{ role: 'system', content: whx_buildSystemPrompt() }];
+  const whx_messages = [{ role: 'system', content: await whx_buildSystemPrompt() }];
   whx_history.slice(-6).forEach(function (whx_item) {
     if (
       whx_item &&

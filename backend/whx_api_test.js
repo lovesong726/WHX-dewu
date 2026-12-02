@@ -156,17 +156,28 @@ async function whx_run() {
     await whx_request({ group: '清理测试数据', name: '删除一键登录测试账号', method: 'DELETE', path: '/api/admin/users/' + whx_quickRegId, token: whx_adminToken });
   }
 
-  const whx_dataAfter = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'whx_data.json'), 'utf8'));
+  let whx_counts = { whx_posts: 0, whx_products: 0, whx_users: 0 };
+  try {
+    const whx_postsRes = await (await fetch(whx_base + '/api/posts')).json();
+    const whx_productsRes = await (await fetch(whx_base + '/api/products')).json();
+    const whx_usersRes = await (await fetch(whx_base + '/api/admin/users?page=1&pageSize=1', {
+      headers: { Authorization: 'Bearer ' + whx_adminToken }
+    })).json();
+    whx_counts = {
+      whx_posts: whx_postsRes.data.whx_total,
+      whx_products: whx_productsRes.data.whx_total,
+      whx_users: whx_usersRes.data.whx_total
+    };
+  } catch (whx_error) {
+    console.error('读取测试后数据量失败：', whx_error.message);
+  }
+
   const whx_summary = {
     whx_total: whx_results.length,
     whx_passed: whx_results.filter(function (whx_item) { return whx_item.whx_ok; }).length,
     whx_failed: whx_results.filter(function (whx_item) { return !whx_item.whx_ok; }).length,
     whx_time: new Date().toLocaleString('zh-CN', { hour12: false }),
-    whx_counts: {
-      whx_posts: whx_dataAfter.posts.length,
-      whx_products: whx_dataAfter.products.length,
-      whx_users: whx_dataAfter.users.length
-    }
+    whx_counts: whx_counts
   };
 
   fs.writeFileSync(path.join(whx_outDir, 'whx_api_test_result.json'), JSON.stringify({ whx_summary, whx_results }, null, 2), 'utf8');
