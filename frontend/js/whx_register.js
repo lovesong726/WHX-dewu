@@ -7,11 +7,11 @@ function whx_registerState() {
   const whx_confirm = document.getElementById('whx_registerConfirm').value;
   const whx_agreed = document.getElementById('whx_registerAgree').checked;
 
-  const whx_validName = whx_name.length >= 2 && whx_name.length <= 16;
+  const whx_validName = /^[\u4e00-\u9fa5A-Za-z0-9_]{2,16}$/.test(whx_name);
   const whx_validPhone = /^1[3-9]\d{9}$/.test(whx_phone);
   const whx_validPassword = whx_password.length >= 6 && whx_password.length <= 20;
   const whx_validConfirm = whx_confirm === whx_password && whx_confirm.length > 0;
-  const whx_ready = whx_validName && whx_validPhone && whx_validPassword && whx_validConfirm && whx_agreed;
+  const whx_ready = whx_name.length > 0 && whx_phone.length > 0 && whx_password.length > 0 && whx_confirm.length > 0 && whx_agreed;
 
   const whx_btn = document.getElementById('whx_registerBtn');
   whx_btn.disabled = !whx_ready;
@@ -66,7 +66,7 @@ function whx_bindRegisterEvents() {
     const whx_state = whx_registerState();
 
     if (!whx_state.whx_validName) {
-      whx_registerError('昵称长度需为 2-16 个字符');
+      whx_registerError('昵称需为 2-16 位中文、字母、数字或下划线');
       document.getElementById('whx_registerName').focus();
       return;
     }

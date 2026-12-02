@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>得物项目接口测试报告</title><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#f5f6f8;font-family:"Microsoft YaHei",Arial,sans-serif;color:#1f2329}header{background:#111;color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:20px}h1{margin:0 0 8px;font-size:22px}header p{margin:4px 0;color:#c9c9c9;font-size:13px}.summary{display:flex;gap:12px;margin-top:16px}.pill{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px;font-size:13px}.group{margin-bottom:18px}.group h2{font-size:15px;margin:0 0 10px;color:#555}.card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid #18a058;box-shadow:0 2px 10px rgba(0,0,0,.04)}.card.fail{border-left-color:#d03050}.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.card-head strong{margin-left:auto;font-size:13px}.badge{font-size:11px;font-weight:700;color:#fff;background:#18a058;padding:3px 8px;border-radius:6px}.card.fail .badge{background:#d03050}.method{font-weight:700;color:#b07c00}.card-head code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:12px}.status,.ms{color:#666;font-size:12px}.block{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-top:10px}.block label{font-size:12px;color:#8a8f99;padding-top:6px}.block pre{margin:0;background:#0f1419;color:#d7e0ea;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:hidden}</style></head><body><header><h1>得物 App 网页还原 · 接口测试报告</h1><p>姓名：吴慧贤 | 学号：24002120213 | 测试时间：2026/12/2 18:18:01</p><p>服务地址：http://localhost:8213 | 数据规模：笔记 8 条 / 商品 8 个 / 用户 8 个</p><div class="summary"><span class="pill">用例 33</span><span class="pill">通过 33</span><span class="pill">失败 0</span><span class="pill">响应格式 code / message / data</span></div></header><section class="group"><h2>公共接口</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/health</code><span class="status">HTTP 200</span><span class="ms">107 ms</span><strong>健康检查</strong></div><div class="block"><label>响应</label><pre>{
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>得物项目接口测试报告</title><style>*{box-sizing:border-box}body{margin:0;padding:32px;background:#f5f6f8;font-family:"Microsoft YaHei",Arial,sans-serif;color:#1f2329}header{background:#111;color:#fff;border-radius:16px;padding:24px 28px;margin-bottom:20px}h1{margin:0 0 8px;font-size:22px}header p{margin:4px 0;color:#c9c9c9;font-size:13px}.summary{display:flex;gap:12px;margin-top:16px}.pill{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:20px;font-size:13px}.group{margin-bottom:18px}.group h2{font-size:15px;margin:0 0 10px;color:#555}.card{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:10px;border-left:4px solid #18a058;box-shadow:0 2px 10px rgba(0,0,0,.04)}.card.fail{border-left-color:#d03050}.card-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}.card-head strong{margin-left:auto;font-size:13px}.badge{font-size:11px;font-weight:700;color:#fff;background:#18a058;padding:3px 8px;border-radius:6px}.card.fail .badge{background:#d03050}.method{font-weight:700;color:#b07c00}.card-head code{background:#f2f3f5;padding:2px 6px;border-radius:4px;font-size:12px}.status,.ms{color:#666;font-size:12px}.block{display:grid;grid-template-columns:56px 1fr;gap:10px;margin-top:10px}.block label{font-size:12px;color:#8a8f99;padding-top:6px}.block pre{margin:0;background:#0f1419;color:#d7e0ea;padding:10px 12px;border-radius:8px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:hidden}</style></head><body><header><h1>得物 App 网页还原 · 接口测试报告</h1><p>姓名：吴慧贤 | 学号：24002120213 | 测试时间：2026/12/2 19:25:28</p><p>服务地址：http://localhost:8213 | 数据规模：笔记 8 条 / 商品 8 个 / 用户 8 个</p><div class="summary"><span class="pill">用例 38</span><span class="pill">通过 38</span><span class="pill">失败 0</span><span class="pill">响应格式 code / message / data</span></div></header><section class="group"><h2>公共接口</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/health</code><span class="status">HTTP 200</span><span class="ms">109 ms</span><strong>健康检查</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;服务运行正常&quot;,
   &quot;data&quot;: {
-    &quot;whx_time&quot;: &quot;2026-12-02T10:17:59.668Z&quot;
+    &quot;whx_time&quot;: &quot;2026-12-02T11:25:25.491Z&quot;
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">10 ms</span><strong>笔记列表（分页）</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">14 ms</span><strong>笔记列表（分页）</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -53,7 +53,7 @@
         &quot;whx_id&quot;: &quot;p3&quot;,
         &quot;whx_title&quot;: &quot;搭大衣、毛衣都好看，拍照氛围感直接拉满&quot;,
         &quot;whx_author&quot;: &quot;晚风慢慢&quot;,
-   </pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts?category=%E7%A9%BF%E6%90%AD</code><span class="status">HTTP 200</span><span class="ms">13 ms</span><strong>笔记列表（分类筛选）</strong></div><div class="block"><label>响应</label><pre>{
+   </pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts?category=%E7%A9%BF%E6%90%AD</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>笔记列表（分类筛选）</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -102,7 +102,7 @@
         &quot;whx_id&quot;: &quot;p4&quot;,
         &quot;whx_title&quot;: &quot;阿迪泥小汁~双肩包都设计的介么韩里韩气的嘛~&quot;,
         &quot;whx_author&quot;: &quot;财财小喵喵&quot;,
-        &quot;whx_avatar&quot;: &quot;images/wh</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts/p1</code><span class="status">HTTP 200</span><span class="ms">16 ms</span><strong>笔记详情</strong></div><div class="block"><label>响应</label><pre>{
+        &quot;whx_avatar&quot;: &quot;images/wh</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts/p1</code><span class="status">HTTP 200</span><span class="ms">8 ms</span><strong>笔记详情</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -125,11 +125,11 @@
       &quot;whx_tag&quot;: &quot;限时补¥50&quot;
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts/not_exist</code><span class="status">HTTP 404</span><span class="ms">24 ms</span><strong>笔记详情不存在</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/posts/not_exist</code><span class="status">HTTP 404</span><span class="ms">5 ms</span><strong>笔记详情不存在</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 1,
   &quot;message&quot;: &quot;笔记不存在&quot;,
   &quot;data&quot;: null
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products?page=1&amp;pageSize=8</code><span class="status">HTTP 200</span><span class="ms">16 ms</span><strong>商品列表（分页）</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products?page=1&amp;pageSize=8</code><span class="status">HTTP 200</span><span class="ms">6 ms</span><strong>商品列表（分页）</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -181,7 +181,7 @@
           &quot;images/whx_asset_05.jpg&quot;,
           &quot;images/whx_asset_04.jpg&quot;
         ],
-        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products?category=%E5%8C%85%E8%A2%8B</code><span class="status">HTTP 200</span><span class="ms">12 ms</span><strong>商品列表（分类筛选）</strong></div><div class="block"><label>响应</label><pre>{
+        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products?category=%E5%8C%85%E8%A2%8B</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>商品列表（分类筛选）</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -233,7 +233,7 @@
           &quot;images/whx_asset_05.jpg&quot;,
           &quot;images/whx_asset_04.jpg&quot;
         ],
-        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products/pr1</code><span class="status">HTTP 200</span><span class="ms">8 ms</span><strong>商品详情</strong></div><div class="block"><label>响应</label><pre>{
+        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/products/pr1</code><span class="status">HTTP 200</span><span class="ms">7 ms</span><strong>商品详情</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -263,7 +263,7 @@
       &quot;whx_tag&quot;: &quot;礼盒可选&quot;
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/search?keyword=%E5%8C%85</code><span class="status">HTTP 200</span><span class="ms">13 ms</span><strong>综合搜索</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/search?keyword=%E5%8C%85</code><span class="status">HTTP 200</span><span class="ms">6 ms</span><strong>综合搜索</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;搜索成功&quot;,
   &quot;data&quot;: {
@@ -323,7 +323,7 @@
         &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
         &quot;whx_price&quot;: null,
         &quot;whx_tag&quot;: &quot;种草笔记&quot;
-      },</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/rankings</code><span class="status">HTTP 200</span><span class="ms">12 ms</span><strong>热搜与推荐词</strong></div><div class="block"><label>响应</label><pre>{
+      },</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/rankings</code><span class="status">HTTP 200</span><span class="ms">7 ms</span><strong>热搜与推荐词</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -406,18 +406,18 @@
         &quot;whx_tag&quot;: &quot;&quot;
       },
       {
-      </pre></div></article></section><section class="group"><h2>用户鉴权</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/auth/profile</code><span class="status">HTTP 401</span><span class="ms">8 ms</span><strong>未登录读取资料</strong></div><div class="block"><label>响应</label><pre>{
+      </pre></div></article></section><section class="group"><h2>用户鉴权</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/auth/profile</code><span class="status">HTTP 401</span><span class="ms">9 ms</span><strong>未登录读取资料</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 401,
   &quot;message&quot;: &quot;登录已过期，请重新登录&quot;,
   &quot;data&quot;: null
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login</code><span class="status">HTTP 200</span><span class="ms">74 ms</span><strong>用户登录</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login</code><span class="status">HTTP 200</span><span class="ms">394 ms</span><strong>用户登录</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;phone&quot;: &quot;13800138000&quot;,
   &quot;password&quot;: &quot;whx123456&quot;
 }</pre></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;登录成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTE0Nzk4ODh9.1nCnXO7k7Fbsfr4THVtJNFyj-gKUa1VOcMDC_yBP0AA&quot;,
+    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjU5Njl9.glBtsv2sxCyDP6ENpLLW3FSGJlxh7HWpB7fAXdO28iQ&quot;,
     &quot;whx_user&quot;: {
       &quot;whx_id&quot;: &quot;u1&quot;,
       &quot;whx_name&quot;: &quot;不爱吃香菜Queen&quot;,
@@ -428,14 +428,48 @@
       &quot;whx_joinDays&quot;: 1545
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login</code><span class="status">HTTP 401</span><span class="ms">40 ms</span><strong>密码错误登录</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login</code><span class="status">HTTP 401</span><span class="ms">75 ms</span><strong>密码错误登录</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;phone&quot;: &quot;13800138000&quot;,
   &quot;password&quot;: &quot;wrong123&quot;
 }</pre></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 1,
   &quot;message&quot;: &quot;手机号或密码错误&quot;,
   &quot;data&quot;: null
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/auth/profile</code><span class="status">HTTP 200</span><span class="ms">4 ms</span><strong>携带 token 读取资料</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login/phone</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>手机号一键登录</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;phone&quot;: &quot;13800138000&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;登录成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjYwNTJ9.nFGjjTJ3iDavZ1R74oMPArxhC9UDiLAzLUxt6AABaoA&quot;,
+    &quot;whx_user&quot;: {
+      &quot;whx_id&quot;: &quot;u1&quot;,
+      &quot;whx_name&quot;: &quot;不爱吃香菜Queen&quot;,
+      &quot;whx_phone&quot;: &quot;13800138000&quot;,
+      &quot;whx_level&quot;: &quot;Lv1&quot;,
+      &quot;whx_city&quot;: &quot;辽宁&quot;,
+      &quot;whx_status&quot;: &quot;正常&quot;,
+      &quot;whx_joinDays&quot;: 1545
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/login/phone</code><span class="status">HTTP 200</span><span class="ms">83 ms</span><strong>新手机号一键注册登录</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;phone&quot;: &quot;13100000010&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;登录成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTE3OTYyMTA3MjYxMzAiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAxMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjYxMzV9.egujeCa2ll73d_AWSJqHxDJ2lOlgHKY3qVsM1PPC0cE&quot;,
+    &quot;whx_user&quot;: {
+      &quot;whx_id&quot;: &quot;u1796210726130&quot;,
+      &quot;whx_name&quot;: &quot;得物用户0010&quot;,
+      &quot;whx_phone&quot;: &quot;13100000010&quot;,
+      &quot;whx_level&quot;: &quot;Lv1&quot;,
+      &quot;whx_city&quot;: &quot;未知&quot;,
+      &quot;whx_status&quot;: &quot;正常&quot;,
+      &quot;whx_joinDays&quot;: 0
+    }
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/auth/profile</code><span class="status">HTTP 200</span><span class="ms">7 ms</span><strong>携带 token 读取资料</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
@@ -449,7 +483,7 @@
       &quot;whx_joinDays&quot;: 1545
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/register</code><span class="status">HTTP 200</span><span class="ms">56 ms</span><strong>注册新用户</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/register</code><span class="status">HTTP 200</span><span class="ms">72 ms</span><strong>注册新用户</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;name&quot;: &quot;接口测试号&quot;,
   &quot;phone&quot;: &quot;13100000009&quot;,
   &quot;password&quot;: &quot;test123456&quot;,
@@ -458,9 +492,9 @@
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;注册成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTE3OTYyMDY2Nzk5ODUiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAwOSIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTE0Nzk5ODh9.C4IQEVeGuVOLHaOJJs2O_5exhNvqIEtzu7yhhPOxBLo&quot;,
+    &quot;whx_token&quot;: &quot;eyJ3aHhfc3ViIjoidTE3OTYyMTA3MjYyMTMiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAwOSIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjYyMTV9.MB4PlsiD467lntUEswWlsWc9cmzFHU2UOeH_uozFGQI&quot;,
     &quot;whx_user&quot;: {
-      &quot;whx_id&quot;: &quot;u1796206679985&quot;,
+      &quot;whx_id&quot;: &quot;u1796210726213&quot;,
       &quot;whx_name&quot;: &quot;接口测试号&quot;,
       &quot;whx_phone&quot;: &quot;13100000009&quot;,
       &quot;whx_level&quot;: &quot;Lv1&quot;,
@@ -478,7 +512,25 @@
   &quot;code&quot;: 1,
   &quot;message&quot;: &quot;该手机号已注册，请直接登录&quot;,
   &quot;data&quot;: null
-}</pre></div></article></section><section class="group"><h2>后台管理</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/posts</code><span class="status">HTTP 401</span><span class="ms">3 ms</span><strong>未登录访问管理接口</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/register</code><span class="status">HTTP 400</span><span class="ms">3 ms</span><strong>昵称正则校验</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;name&quot;: &quot;a!&quot;,
+  &quot;phone&quot;: &quot;13100000007&quot;,
+  &quot;password&quot;: &quot;test123456&quot;,
+  &quot;confirmPassword&quot;: &quot;test123456&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 1,
+  &quot;message&quot;: &quot;昵称需为 2-16 位中文、字母、数字或下划线&quot;,
+  &quot;data&quot;: null
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/register</code><span class="status">HTTP 400</span><span class="ms">2 ms</span><strong>手机号正则校验</strong></div><div class="block"><label>请求体</label><pre>{
+  &quot;name&quot;: &quot;测试用户&quot;,
+  &quot;phone&quot;: &quot;123456&quot;,
+  &quot;password&quot;: &quot;test123456&quot;,
+  &quot;confirmPassword&quot;: &quot;test123456&quot;
+}</pre></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 1,
+  &quot;message&quot;: &quot;请输入正确的 11 位手机号&quot;,
+  &quot;data&quot;: null
+}</pre></div></article></section><section class="group"><h2>后台管理</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/posts</code><span class="status">HTTP 401</span><span class="ms">4 ms</span><strong>未登录访问管理接口</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 401,
   &quot;message&quot;: &quot;未登录或登录已过期&quot;,
   &quot;data&quot;: null
@@ -489,10 +541,10 @@
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;登录成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_token&quot;: &quot;eyJ3aHhfbmFtZSI6ImFkbWluIiwid2h4X3JvbGUiOiJhZG1pbiIsIndoeF9leHAiOjE3OTYyMTM4Nzk5OTh9.pSx4wGOAN_5_1q3wEd4wgpOSq-4pb42bTcUw5Aeextc&quot;,
+    &quot;whx_token&quot;: &quot;eyJ3aHhfbmFtZSI6ImFkbWluIiwid2h4X3JvbGUiOiJhZG1pbiIsIndoeF9leHAiOjE3OTYyMTc5MjYyMzN9.TWqhMMBIV1IyjBIxSG02L7Mwr_raiReyaIE9bcT-1fk&quot;,
     &quot;whx_admin&quot;: &quot;admin&quot;
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/posts?keyword=%E5%8C%85&amp;page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">9 ms</span><strong>后台笔记列表（搜索分页）</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/posts?keyword=%E5%8C%85&amp;page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">4 ms</span><strong>后台笔记列表（搜索分页）</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;查询成功&quot;,
   &quot;data&quot;: {
@@ -541,7 +593,7 @@
         &quot;whx_id&quot;: &quot;p5&quot;,
         &quot;whx_title&quot;: &quot;秋冬通勤必备的黑色小方包，容量真的很惊喜&quot;,
         &quot;whx_author&quot;: &quot;小满同学&quot;,
-        &quot;whx_avatar&quot;: &quot;images/whx_asset_1</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/products?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">15 ms</span><strong>后台商品列表</strong></div><div class="block"><label>响应</label><pre>{
+        &quot;whx_avatar&quot;: &quot;images/whx_asset_1</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/products?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">4 ms</span><strong>后台商品列表</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;查询成功&quot;,
   &quot;data&quot;: {
@@ -593,15 +645,24 @@
           &quot;images/whx_asset_05.jpg&quot;,
           &quot;images/whx_asset_04.jpg&quot;
         ],
-        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/users?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">12 ms</span><strong>后台用户列表</strong></div><div class="block"><label>响应</label><pre>{
+        &quot;whx_body&quot;: &quot;经典老花</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/users?page=1&amp;pageSize=6</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>后台用户列表</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;查询成功&quot;,
   &quot;data&quot;: {
     &quot;whx_list&quot;: [
       {
-        &quot;whx_id&quot;: &quot;u1796206679985&quot;,
+        &quot;whx_id&quot;: &quot;u1796210726213&quot;,
         &quot;whx_name&quot;: &quot;接口测试号&quot;,
         &quot;whx_phone&quot;: &quot;13100000009&quot;,
+        &quot;whx_level&quot;: &quot;Lv1&quot;,
+        &quot;whx_status&quot;: &quot;正常&quot;,
+        &quot;whx_city&quot;: &quot;未知&quot;,
+        &quot;whx_joinDays&quot;: 0
+      },
+      {
+        &quot;whx_id&quot;: &quot;u1796210726130&quot;,
+        &quot;whx_name&quot;: &quot;得物用户0010&quot;,
+        &quot;whx_phone&quot;: &quot;13100000010&quot;,
         &quot;whx_level&quot;: &quot;Lv1&quot;,
         &quot;whx_status&quot;: &quot;正常&quot;,
         &quot;whx_city&quot;: &quot;未知&quot;,
@@ -642,30 +703,21 @@
         &quot;whx_status&quot;: &quot;正常&quot;,
         &quot;whx_city&quot;: &quot;浙江&quot;,
         &quot;whx_joinDays&quot;: 420
-      },
-      {
-        &quot;whx_id&quot;: &quot;u5&quot;,
-        &quot;whx_name&quot;: &quot;财财小喵喵&quot;,
-        &quot;whx_phone&quot;: &quot;13566667777&quot;,
-        &quot;whx_level&quot;: &quot;Lv3&quot;,
-        &quot;whx_status&quot;: &quot;正常&quot;,
-        &quot;whx_city&quot;: &quot;江苏&quot;,
-        &quot;whx_joinDays&quot;: 655
       }
     ],
-    &quot;whx_total&quot;: 9,
+    &quot;whx_total&quot;: 10,
     &quot;whx_page&quot;: 1,
     &quot;whx_pageSize&quot;: 6,
     &quot;whx_totalPages&quot;: 2
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/dashboard</code><span class="status">HTTP 200</span><span class="ms">11 ms</span><strong>数据仪表盘</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">GET</span><code>/api/admin/dashboard</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>数据仪表盘</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;获取成功&quot;,
   &quot;data&quot;: {
     &quot;whx_stats&quot;: {
       &quot;whx_posts&quot;: 8,
       &quot;whx_products&quot;: 8,
-      &quot;whx_users&quot;: 9,
+      &quot;whx_users&quot;: 10,
       &quot;whx_likes&quot;: 1340
     },
     &quot;whx_charts&quot;: {
@@ -721,7 +773,7 @@
       ]
     }
   }
-}</pre></div></article></section><section class="group"><h2>后台增删改</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/posts</code><span class="status">HTTP 200</span><span class="ms">14 ms</span><strong>新增笔记</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article></section><section class="group"><h2>后台增删改</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/posts</code><span class="status">HTTP 200</span><span class="ms">6 ms</span><strong>新增笔记</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;whx_title&quot;: &quot;接口测试笔记&quot;,
   &quot;whx_author&quot;: &quot;接口测试&quot;,
   &quot;whx_category&quot;: &quot;穿搭&quot;,
@@ -731,7 +783,7 @@
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;新增成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;p1796206680053&quot;,
+    &quot;whx_id&quot;: &quot;p1796210726256&quot;,
     &quot;whx_title&quot;: &quot;接口测试笔记&quot;,
     &quot;whx_author&quot;: &quot;接口测试&quot;,
     &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
@@ -748,37 +800,38 @@
       &quot;whx_tag&quot;: &quot;好物推荐&quot;
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">PUT</span><code>/api/admin/posts/p1796206680053</code><span class="status">HTTP 200</span><span class="ms">11 ms</span><strong>修改笔记</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">PUT</span><code>/api/admin/posts/p1796210726256</code><span class="status">HTTP 200</span><span class="ms">7 ms</span><strong>修改笔记</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;whx_title&quot;: &quot;接口测试笔记（已改）&quot;,
-  &quot;whx_likes&quot;: 66
+  &quot;whx_likes&quot;: 66,
+  &quot;whx_image&quot;: &quot;images/whx_asset_02.jpg&quot;
 }</pre></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;修改成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;p1796206680053&quot;,
+    &quot;whx_id&quot;: &quot;p1796210726256&quot;,
     &quot;whx_title&quot;: &quot;接口测试笔记（已改）&quot;,
     &quot;whx_author&quot;: &quot;接口测试&quot;,
     &quot;whx_avatar&quot;: &quot;images/whx_asset_15.jpg&quot;,
     &quot;whx_likes&quot;: 66,
-    &quot;whx_image&quot;: &quot;images/whx_asset_01.jpg&quot;,
+    &quot;whx_image&quot;: &quot;images/whx_asset_02.jpg&quot;,
     &quot;whx_category&quot;: &quot;穿搭&quot;,
     &quot;whx_images&quot;: [
-      &quot;images/whx_asset_01.jpg&quot;
+      &quot;images/whx_asset_02.jpg&quot;
     ],
     &quot;whx_body&quot;: &quot;接口自动化测试创建&quot;,
     &quot;whx_product&quot;: {
       &quot;whx_name&quot;: &quot;接口测试笔记&quot;,
-      &quot;whx_thumb&quot;: &quot;images/whx_asset_01.jpg&quot;,
+      &quot;whx_thumb&quot;: &quot;images/whx_asset_02.jpg&quot;,
       &quot;whx_tag&quot;: &quot;好物推荐&quot;
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/posts/p1796206680053</code><span class="status">HTTP 200</span><span class="ms">10 ms</span><strong>删除笔记</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/posts/p1796210726256</code><span class="status">HTTP 200</span><span class="ms">3 ms</span><strong>删除笔记</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;删除成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;p1796206680053&quot;
+    &quot;whx_id&quot;: &quot;p1796210726256&quot;
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/products</code><span class="status">HTTP 200</span><span class="ms">11 ms</span><strong>新增商品</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/products</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>新增商品</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;whx_name&quot;: &quot;接口测试商品&quot;,
   &quot;whx_price&quot;: 199,
   &quot;whx_origin&quot;: 299,
@@ -792,7 +845,7 @@
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;新增成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;pr1796206680089&quot;,
+    &quot;whx_id&quot;: &quot;pr1796210726271&quot;,
     &quot;whx_name&quot;: &quot;接口测试商品&quot;,
     &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
     &quot;whx_price&quot;: 199,
@@ -816,21 +869,24 @@
       &quot;whx_tag&quot;: &quot;测试&quot;
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">PUT</span><code>/api/admin/products/pr1796206680089</code><span class="status">HTTP 200</span><span class="ms">10 ms</span><strong>修改商品</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">PUT</span><code>/api/admin/products/pr1796210726271</code><span class="status">HTTP 200</span><span class="ms">6 ms</span><strong>修改商品</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;whx_name&quot;: &quot;接口测试商品（已改）&quot;,
   &quot;whx_price&quot;: 188,
-  &quot;whx_tag&quot;: &quot;已改价&quot;
+  &quot;whx_tag&quot;: &quot;已改价&quot;,
+  &quot;whx_rating&quot;: &quot;9.2&quot;,
+  &quot;whx_reviews&quot;: &quot;20&quot;,
+  &quot;whx_image&quot;: &quot;images/whx_asset_06.jpg&quot;
 }</pre></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;修改成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;pr1796206680089&quot;,
+    &quot;whx_id&quot;: &quot;pr1796210726271&quot;,
     &quot;whx_name&quot;: &quot;接口测试商品（已改）&quot;,
-    &quot;whx_image&quot;: &quot;images/whx_asset_05.jpg&quot;,
+    &quot;whx_image&quot;: &quot;images/whx_asset_06.jpg&quot;,
     &quot;whx_price&quot;: 188,
     &quot;whx_origin&quot;: 299,
-    &quot;whx_rating&quot;: &quot;9.0&quot;,
-    &quot;whx_reviews&quot;: &quot;10&quot;,
+    &quot;whx_rating&quot;: &quot;9.2&quot;,
+    &quot;whx_reviews&quot;: &quot;20&quot;,
     &quot;whx_paid&quot;: &quot;0人付款&quot;,
     &quot;whx_tag&quot;: &quot;已改价&quot;,
     &quot;whx_category&quot;: &quot;包袋&quot;,
@@ -839,22 +895,22 @@
     &quot;whx_avatar&quot;: &quot;images/whx_asset_14.jpg&quot;,
     &quot;whx_likes&quot;: 0,
     &quot;whx_images&quot;: [
-      &quot;images/whx_asset_05.jpg&quot;
+      &quot;images/whx_asset_06.jpg&quot;
     ],
     &quot;whx_body&quot;: &quot;正品保障 · 先鉴别后发货。&quot;,
     &quot;whx_product&quot;: {
       &quot;whx_name&quot;: &quot;接口测试商品（已改）&quot;,
-      &quot;whx_thumb&quot;: &quot;images/whx_asset_05.jpg&quot;,
+      &quot;whx_thumb&quot;: &quot;images/whx_asset_06.jpg&quot;,
       &quot;whx_tag&quot;: &quot;已改价&quot;
     }
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/products/pr1796206680089</code><span class="status">HTTP 200</span><span class="ms">13 ms</span><strong>删除商品</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/products/pr1796210726271</code><span class="status">HTTP 200</span><span class="ms">6 ms</span><strong>删除商品</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;删除成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;pr1796206680089&quot;
+    &quot;whx_id&quot;: &quot;pr1796210726271&quot;
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/users</code><span class="status">HTTP 200</span><span class="ms">96 ms</span><strong>新增用户</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/admin/users</code><span class="status">HTTP 200</span><span class="ms">79 ms</span><strong>新增用户</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;whx_name&quot;: &quot;后台测试用户&quot;,
   &quot;whx_phone&quot;: &quot;13100000008&quot;,
   &quot;whx_level&quot;: &quot;Lv1&quot;,
@@ -864,16 +920,16 @@
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;新增成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;u1796206680125&quot;,
+    &quot;whx_id&quot;: &quot;u1796210726288&quot;,
     &quot;whx_name&quot;: &quot;后台测试用户&quot;,
     &quot;whx_phone&quot;: &quot;13100000008&quot;,
     &quot;whx_level&quot;: &quot;Lv1&quot;,
     &quot;whx_status&quot;: &quot;正常&quot;,
     &quot;whx_city&quot;: &quot;测试&quot;,
     &quot;whx_joinDays&quot;: 0,
-    &quot;whx_passwordHash&quot;: &quot;scrypt$c0dfa85bcbcfd9c41090a615f924e1f1$147bbe760a25d96d73fd5c0fc580600ce0e2eead8d0c0bb59150d4827c913518cdb814b7c19e121517d1bb0830d5c5e6e56015a154f8217f03394515767e1cf2&quot;
+    &quot;whx_passwordHash&quot;: &quot;scrypt$e75dd80205a607b74a246ef59582e8a2$8058aa1ad0e86c94411d4c0b80714478b7b9837c3933f537ad5c45a06ef9dcbf9b2261aea90947050fcbd3283b48f9868301c2188a47279c3c968f7a2a318203&quot;
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">PUT</span><code>/api/admin/users/u1796206680125</code><span class="status">HTTP 200</span><span class="ms">3 ms</span><strong>修改用户</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">PUT</span><code>/api/admin/users/u1796210726288</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>修改用户</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;whx_name&quot;: &quot;后台测试用户（已改）&quot;,
   &quot;whx_phone&quot;: &quot;13100000008&quot;,
   &quot;whx_city&quot;: &quot;上海&quot;,
@@ -882,34 +938,40 @@
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;修改成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;u1796206680125&quot;,
+    &quot;whx_id&quot;: &quot;u1796210726288&quot;,
     &quot;whx_name&quot;: &quot;后台测试用户（已改）&quot;,
     &quot;whx_phone&quot;: &quot;13100000008&quot;,
     &quot;whx_level&quot;: &quot;Lv1&quot;,
     &quot;whx_status&quot;: &quot;正常&quot;,
     &quot;whx_city&quot;: &quot;上海&quot;,
     &quot;whx_joinDays&quot;: 0,
-    &quot;whx_passwordHash&quot;: &quot;scrypt$c0dfa85bcbcfd9c41090a615f924e1f1$147bbe760a25d96d73fd5c0fc580600ce0e2eead8d0c0bb59150d4827c913518cdb814b7c19e121517d1bb0830d5c5e6e56015a154f8217f03394515767e1cf2&quot;
+    &quot;whx_passwordHash&quot;: &quot;scrypt$e75dd80205a607b74a246ef59582e8a2$8058aa1ad0e86c94411d4c0b80714478b7b9837c3933f537ad5c45a06ef9dcbf9b2261aea90947050fcbd3283b48f9868301c2188a47279c3c968f7a2a318203&quot;
   }
-}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/users/u1796206680125</code><span class="status">HTTP 200</span><span class="ms">3 ms</span><strong>删除用户</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/users/u1796210726288</code><span class="status">HTTP 200</span><span class="ms">5 ms</span><strong>删除用户</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;删除成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;u1796206680125&quot;
+    &quot;whx_id&quot;: &quot;u1796210726288&quot;
   }
-}</pre></div></article></section><section class="group"><h2>AI 能力</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/chat</code><span class="status">HTTP 200</span><span class="ms">1398 ms</span><strong>AI 导购对话</strong></div><div class="block"><label>请求体</label><pre>{
+}</pre></div></article></section><section class="group"><h2>AI 能力</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">POST</span><code>/api/chat</code><span class="status">HTTP 200</span><span class="ms">1613 ms</span><strong>AI 导购对话</strong></div><div class="block"><label>请求体</label><pre>{
   &quot;message&quot;: &quot;推荐一只通勤包&quot;
 }</pre></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;回复成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_reply&quot;: &quot;推荐轻奢链条小方包，通勤单肩斜挎两用，价格 ¥458。这款包设计简约大方，适合日常通勤使用。&quot;,
+    &quot;whx_reply&quot;: &quot;推荐轻奢链条小方包，通勤单肩斜挎两用，价格¥458。适合日常通勤，链条设计时尚百搭。&quot;,
     &quot;whx_model&quot;: &quot;Qwen/Qwen2.5-7B-Instruct&quot;
   }
-}</pre></div></article></section><section class="group"><h2>清理测试数据</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/users/u1796206679985</code><span class="status">HTTP 200</span><span class="ms">3 ms</span><strong>删除注册测试账号</strong></div><div class="block"><label>响应</label><pre>{
+}</pre></div></article></section><section class="group"><h2>清理测试数据</h2><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/users/u1796210726213</code><span class="status">HTTP 200</span><span class="ms">4 ms</span><strong>删除注册测试账号</strong></div><div class="block"><label>响应</label><pre>{
   &quot;code&quot;: 0,
   &quot;message&quot;: &quot;删除成功&quot;,
   &quot;data&quot;: {
-    &quot;whx_id&quot;: &quot;u1796206679985&quot;
+    &quot;whx_id&quot;: &quot;u1796210726213&quot;
+  }
+}</pre></div></article><article class="card ok"><div class="card-head"><span class="badge">PASS</span><span class="method">DELETE</span><code>/api/admin/users/u1796210726130</code><span class="status">HTTP 200</span><span class="ms">6 ms</span><strong>删除一键登录测试账号</strong></div><div class="block"><label>响应</label><pre>{
+  &quot;code&quot;: 0,
+  &quot;message&quot;: &quot;删除成功&quot;,
+  &quot;data&quot;: {
+    &quot;whx_id&quot;: &quot;u1796210726130&quot;
   }
 }</pre></div></article></section></body></html>

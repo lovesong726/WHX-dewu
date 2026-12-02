@@ -146,6 +146,13 @@ function whx_updatePost(whx_id, whx_payload) {
   if (whx_payload.whx_author !== undefined) whx_post.whx_author = String(whx_payload.whx_author).trim();
   if (whx_payload.whx_category !== undefined) whx_post.whx_category = String(whx_payload.whx_category).trim();
   if (whx_payload.whx_likes !== undefined) whx_post.whx_likes = Number(whx_payload.whx_likes) || 0;
+  if (whx_payload.whx_image !== undefined) {
+    whx_post.whx_image = String(whx_payload.whx_image).trim();
+    whx_post.whx_images[0] = whx_post.whx_image;
+    if (whx_post.whx_product) {
+      whx_post.whx_product.whx_thumb = whx_post.whx_image;
+    }
+  }
   if (whx_payload.whx_body !== undefined) whx_post.whx_body = String(whx_payload.whx_body).trim();
 
   whx_saveData();
@@ -232,6 +239,13 @@ function whx_updateProduct(whx_id, whx_payload) {
     whx_product.whx_product.whx_tag = whx_product.whx_tag;
   }
   if (whx_payload.whx_category !== undefined) whx_product.whx_category = String(whx_payload.whx_category).trim();
+  if (whx_payload.whx_image !== undefined) {
+    whx_product.whx_image = String(whx_payload.whx_image).trim();
+    whx_product.whx_images[0] = whx_product.whx_image;
+    if (whx_product.whx_product) {
+      whx_product.whx_product.whx_thumb = whx_product.whx_image;
+    }
+  }
   if (whx_payload.whx_body !== undefined) whx_product.whx_body = String(whx_payload.whx_body).trim();
 
   whx_saveData();

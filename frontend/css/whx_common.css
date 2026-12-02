@@ -146,6 +146,21 @@ img {
   transform: scale(0.88);
 }
 
+/* 页脚 */
+.whx_siteFooter {
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #a8a8a8;
+  letter-spacing: 0.2px;
+}
+
+.whx_siteFooter a {
+  color: #8c8c8c;
+  text-decoration: none;
+}
+
 /* 图片骨架屏 */
 .whx_img {
   background: linear-gradient(90deg, #f2f2f2 25%, #e7e7e7 37%, #f2f2f2 63%);

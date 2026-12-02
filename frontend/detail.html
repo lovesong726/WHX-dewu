@@ -5,15 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>得物 · 详情</title>
-  <link rel="stylesheet" href="./css/whx_common.css">
-  <link rel="stylesheet" href="./css/whx_detail.css">
+  <link rel="stylesheet" href="./css/wuhuixian.css">
 </head>
 <body data-whx-tab="">
   <div class="whx_app whx_detailPage">
     <section class="whx_carousel" id="whx_carousel">
       <div class="whx_carousel__track" id="whx_carouselTrack"></div>
       <div class="whx_carousel__dots" id="whx_dots"></div>
-      <div class="whx_carousel__top">
+      <header class="whx_carousel__top">
         <button class="whx_carousel__btn" id="whx_detailBack" aria-label="返回">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M15 5l-7 7 7 7"/>
@@ -26,10 +25,10 @@
             <path d="M18 14v4.5A1.5 1.5 0 0116.5 20h-11A1.5 1.5 0 014 18.5v-11A1.5 1.5 0 015.5 6H10"/>
           </svg>
         </button>
-      </div>
+      </header>
     </section>
 
-    <section class="whx_detailBody">
+    <main class="whx_detailBody">
       <a class="whx_productStrip" id="whx_productStrip" href="buy.html">
         <img class="whx_img" id="whx_stripImg" src="" alt="商品图">
         <span class="whx_productStrip__info">
@@ -54,7 +53,7 @@
 
       <h1 class="whx_detailTitle" id="whx_detailTitle"></h1>
       <p class="whx_detailText" id="whx_detailText"></p>
-    </section>
+    </main>
 
     <div class="whx_commentBar">
       <button class="whx_commentInput" id="whx_openComment">点我发评论</button>
@@ -71,6 +70,8 @@
         <span id="whx_commentCount">2</span>
       </button>
     </div>
+
+    <footer class="whx_siteFooter">得物网页还原 · 吴慧贤 24002120213 · 仅供课程学习</footer>
   </div>
 
   <script src="./js/whx_data.js"></script>

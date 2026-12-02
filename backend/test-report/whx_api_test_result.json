@@ -1,9 +1,9 @@
 {
   "whx_summary": {
-    "whx_total": 33,
-    "whx_passed": 33,
+    "whx_total": 38,
+    "whx_passed": 38,
     "whx_failed": 0,
-    "whx_time": "2026/12/2 18:18:01",
+    "whx_time": "2026/12/2 19:25:28",
     "whx_counts": {
       "whx_posts": 8,
       "whx_products": 8,
@@ -23,10 +23,10 @@
         "code": 0,
         "message": "服务运行正常",
         "data": {
-          "whx_time": "2026-12-02T10:17:59.668Z"
+          "whx_time": "2026-12-02T11:25:25.491Z"
         }
       },
-      "whx_ms": 107,
+      "whx_ms": 109,
       "whx_ok": true
     },
     {
@@ -205,7 +205,7 @@
           "whx_category": "推荐"
         }
       },
-      "whx_ms": 10,
+      "whx_ms": 14,
       "whx_ok": true
     },
     {
@@ -325,7 +325,7 @@
           "whx_category": "穿搭"
         }
       },
-      "whx_ms": 13,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
@@ -360,7 +360,7 @@
           }
         }
       },
-      "whx_ms": 16,
+      "whx_ms": 8,
       "whx_ok": true
     },
     {
@@ -376,7 +376,7 @@
         "message": "笔记不存在",
         "data": null
       },
-      "whx_ms": 24,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
@@ -613,7 +613,7 @@
           "whx_category": "推荐"
         }
       },
-      "whx_ms": 16,
+      "whx_ms": 6,
       "whx_ok": true
     },
     {
@@ -742,7 +742,7 @@
           "whx_category": "包袋"
         }
       },
-      "whx_ms": 12,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
@@ -784,7 +784,7 @@
           }
         }
       },
-      "whx_ms": 8,
+      "whx_ms": 7,
       "whx_ok": true
     },
     {
@@ -869,7 +869,7 @@
           "whx_keyword": "包"
         }
       },
-      "whx_ms": 13,
+      "whx_ms": 6,
       "whx_ok": true
     },
     {
@@ -980,7 +980,7 @@
           ]
         }
       },
-      "whx_ms": 12,
+      "whx_ms": 7,
       "whx_ok": true
     },
     {
@@ -996,7 +996,7 @@
         "message": "登录已过期，请重新登录",
         "data": null
       },
-      "whx_ms": 8,
+      "whx_ms": 9,
       "whx_ok": true
     },
     {
@@ -1014,7 +1014,7 @@
         "code": 0,
         "message": "登录成功",
         "data": {
-          "whx_token": "eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTE0Nzk4ODh9.1nCnXO7k7Fbsfr4THVtJNFyj-gKUa1VOcMDC_yBP0AA",
+          "whx_token": "eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjU5Njl9.glBtsv2sxCyDP6ENpLLW3FSGJlxh7HWpB7fAXdO28iQ",
           "whx_user": {
             "whx_id": "u1",
             "whx_name": "不爱吃香菜Queen",
@@ -1026,7 +1026,7 @@
           }
         }
       },
-      "whx_ms": 74,
+      "whx_ms": 394,
       "whx_ok": true
     },
     {
@@ -1045,7 +1045,65 @@
         "message": "手机号或密码错误",
         "data": null
       },
-      "whx_ms": 40,
+      "whx_ms": 75,
+      "whx_ok": true
+    },
+    {
+      "whx_group": "用户鉴权",
+      "whx_name": "手机号一键登录",
+      "whx_method": "POST",
+      "whx_path": "/api/login/phone",
+      "whx_token": "",
+      "whx_requestBody": {
+        "phone": "13800138000"
+      },
+      "whx_status": 200,
+      "whx_response": {
+        "code": 0,
+        "message": "登录成功",
+        "data": {
+          "whx_token": "eyJ3aHhfc3ViIjoidTEiLCJ3aHhfcGhvbmUiOiIxMzgwMDEzODAwMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjYwNTJ9.nFGjjTJ3iDavZ1R74oMPArxhC9UDiLAzLUxt6AABaoA",
+          "whx_user": {
+            "whx_id": "u1",
+            "whx_name": "不爱吃香菜Queen",
+            "whx_phone": "13800138000",
+            "whx_level": "Lv1",
+            "whx_city": "辽宁",
+            "whx_status": "正常",
+            "whx_joinDays": 1545
+          }
+        }
+      },
+      "whx_ms": 5,
+      "whx_ok": true
+    },
+    {
+      "whx_group": "用户鉴权",
+      "whx_name": "新手机号一键注册登录",
+      "whx_method": "POST",
+      "whx_path": "/api/login/phone",
+      "whx_token": "",
+      "whx_requestBody": {
+        "phone": "13100000010"
+      },
+      "whx_status": 200,
+      "whx_response": {
+        "code": 0,
+        "message": "登录成功",
+        "data": {
+          "whx_token": "eyJ3aHhfc3ViIjoidTE3OTYyMTA3MjYxMzAiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAxMCIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjYxMzV9.egujeCa2ll73d_AWSJqHxDJ2lOlgHKY3qVsM1PPC0cE",
+          "whx_user": {
+            "whx_id": "u1796210726130",
+            "whx_name": "得物用户0010",
+            "whx_phone": "13100000010",
+            "whx_level": "Lv1",
+            "whx_city": "未知",
+            "whx_status": "正常",
+            "whx_joinDays": 0
+          }
+        }
+      },
+      "whx_ms": 83,
       "whx_ok": true
     },
     {
@@ -1071,7 +1129,7 @@
           }
         }
       },
-      "whx_ms": 4,
+      "whx_ms": 7,
       "whx_ok": true
     },
     {
@@ -1091,9 +1149,9 @@
         "code": 0,
         "message": "注册成功",
         "data": {
-          "whx_token": "eyJ3aHhfc3ViIjoidTE3OTYyMDY2Nzk5ODUiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAwOSIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTE0Nzk5ODh9.C4IQEVeGuVOLHaOJJs2O_5exhNvqIEtzu7yhhPOxBLo",
+          "whx_token": "eyJ3aHhfc3ViIjoidTE3OTYyMTA3MjYyMTMiLCJ3aHhfcGhvbmUiOiIxMzEwMDAwMDAwOSIsIndoeF9yb2xlIjoidXNlciIsIndoeF9leHAiOjE3OTY4MTU1MjYyMTV9.MB4PlsiD467lntUEswWlsWc9cmzFHU2UOeH_uozFGQI",
           "whx_user": {
-            "whx_id": "u1796206679985",
+            "whx_id": "u1796210726213",
             "whx_name": "接口测试号",
             "whx_phone": "13100000009",
             "whx_level": "Lv1",
@@ -1103,7 +1161,7 @@
           }
         }
       },
-      "whx_ms": 56,
+      "whx_ms": 72,
       "whx_ok": true
     },
     {
@@ -1128,6 +1186,48 @@
       "whx_ok": true
     },
     {
+      "whx_group": "用户鉴权",
+      "whx_name": "昵称正则校验",
+      "whx_method": "POST",
+      "whx_path": "/api/register",
+      "whx_token": "",
+      "whx_requestBody": {
+        "name": "a!",
+        "phone": "13100000007",
+        "password": "test123456",
+        "confirmPassword": "test123456"
+      },
+      "whx_status": 400,
+      "whx_response": {
+        "code": 1,
+        "message": "昵称需为 2-16 位中文、字母、数字或下划线",
+        "data": null
+      },
+      "whx_ms": 3,
+      "whx_ok": true
+    },
+    {
+      "whx_group": "用户鉴权",
+      "whx_name": "手机号正则校验",
+      "whx_method": "POST",
+      "whx_path": "/api/register",
+      "whx_token": "",
+      "whx_requestBody": {
+        "name": "测试用户",
+        "phone": "123456",
+        "password": "test123456",
+        "confirmPassword": "test123456"
+      },
+      "whx_status": 400,
+      "whx_response": {
+        "code": 1,
+        "message": "请输入正确的 11 位手机号",
+        "data": null
+      },
+      "whx_ms": 2,
+      "whx_ok": true
+    },
+    {
       "whx_group": "后台管理",
       "whx_name": "未登录访问管理接口",
       "whx_method": "GET",
@@ -1140,7 +1240,7 @@
         "message": "未登录或登录已过期",
         "data": null
       },
-      "whx_ms": 3,
+      "whx_ms": 4,
       "whx_ok": true
     },
     {
@@ -1158,7 +1258,7 @@
         "code": 0,
         "message": "登录成功",
         "data": {
-          "whx_token": "eyJ3aHhfbmFtZSI6ImFkbWluIiwid2h4X3JvbGUiOiJhZG1pbiIsIndoeF9leHAiOjE3OTYyMTM4Nzk5OTh9.pSx4wGOAN_5_1q3wEd4wgpOSq-4pb42bTcUw5Aeextc",
+          "whx_token": "eyJ3aHhfbmFtZSI6ImFkbWluIiwid2h4X3JvbGUiOiJhZG1pbiIsIndoeF9leHAiOjE3OTYyMTc5MjYyMzN9.TWqhMMBIV1IyjBIxSG02L7Mwr_raiReyaIE9bcT-1fk",
           "whx_admin": "admin"
         }
       },
@@ -1264,7 +1364,7 @@
           "whx_totalPages": 1
         }
       },
-      "whx_ms": 9,
+      "whx_ms": 4,
       "whx_ok": true
     },
     {
@@ -1449,7 +1549,7 @@
           "whx_totalPages": 2
         }
       },
-      "whx_ms": 15,
+      "whx_ms": 4,
       "whx_ok": true
     },
     {
@@ -1466,9 +1566,18 @@
         "data": {
           "whx_list": [
             {
-              "whx_id": "u1796206679985",
+              "whx_id": "u1796210726213",
               "whx_name": "接口测试号",
               "whx_phone": "13100000009",
+              "whx_level": "Lv1",
+              "whx_status": "正常",
+              "whx_city": "未知",
+              "whx_joinDays": 0
+            },
+            {
+              "whx_id": "u1796210726130",
+              "whx_name": "得物用户0010",
+              "whx_phone": "13100000010",
               "whx_level": "Lv1",
               "whx_status": "正常",
               "whx_city": "未知",
@@ -1509,24 +1618,15 @@
               "whx_status": "正常",
               "whx_city": "浙江",
               "whx_joinDays": 420
-            },
-            {
-              "whx_id": "u5",
-              "whx_name": "财财小喵喵",
-              "whx_phone": "13566667777",
-              "whx_level": "Lv3",
-              "whx_status": "正常",
-              "whx_city": "江苏",
-              "whx_joinDays": 655
             }
           ],
-          "whx_total": 9,
+          "whx_total": 10,
           "whx_page": 1,
           "whx_pageSize": 6,
           "whx_totalPages": 2
         }
       },
-      "whx_ms": 12,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
@@ -1544,7 +1644,7 @@
           "whx_stats": {
             "whx_posts": 8,
             "whx_products": 8,
-            "whx_users": 9,
+            "whx_users": 10,
             "whx_likes": 1340
           },
           "whx_charts": {
@@ -1601,7 +1701,7 @@
           }
         }
       },
-      "whx_ms": 11,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
@@ -1622,7 +1722,7 @@
         "code": 0,
         "message": "新增成功",
         "data": {
-          "whx_id": "p1796206680053",
+          "whx_id": "p1796210726256",
           "whx_title": "接口测试笔记",
           "whx_author": "接口测试",
           "whx_avatar": "images/whx_asset_15.jpg",
@@ -1640,50 +1740,51 @@
           }
         }
       },
-      "whx_ms": 14,
+      "whx_ms": 6,
       "whx_ok": true
     },
     {
       "whx_group": "后台增删改",
       "whx_name": "修改笔记",
       "whx_method": "PUT",
-      "whx_path": "/api/admin/posts/p1796206680053",
+      "whx_path": "/api/admin/posts/p1796210726256",
       "whx_token": "Bearer ***",
       "whx_requestBody": {
         "whx_title": "接口测试笔记（已改）",
-        "whx_likes": 66
+        "whx_likes": 66,
+        "whx_image": "images/whx_asset_02.jpg"
       },
       "whx_status": 200,
       "whx_response": {
         "code": 0,
         "message": "修改成功",
         "data": {
-          "whx_id": "p1796206680053",
+          "whx_id": "p1796210726256",
           "whx_title": "接口测试笔记（已改）",
           "whx_author": "接口测试",
           "whx_avatar": "images/whx_asset_15.jpg",
           "whx_likes": 66,
-          "whx_image": "images/whx_asset_01.jpg",
+          "whx_image": "images/whx_asset_02.jpg",
           "whx_category": "穿搭",
           "whx_images": [
-            "images/whx_asset_01.jpg"
+            "images/whx_asset_02.jpg"
           ],
           "whx_body": "接口自动化测试创建",
           "whx_product": {
             "whx_name": "接口测试笔记",
-            "whx_thumb": "images/whx_asset_01.jpg",
+            "whx_thumb": "images/whx_asset_02.jpg",
             "whx_tag": "好物推荐"
           }
         }
       },
-      "whx_ms": 11,
+      "whx_ms": 7,
       "whx_ok": true
     },
     {
       "whx_group": "后台增删改",
       "whx_name": "删除笔记",
       "whx_method": "DELETE",
-      "whx_path": "/api/admin/posts/p1796206680053",
+      "whx_path": "/api/admin/posts/p1796210726256",
       "whx_token": "Bearer ***",
       "whx_requestBody": null,
       "whx_status": 200,
@@ -1691,10 +1792,10 @@
         "code": 0,
         "message": "删除成功",
         "data": {
-          "whx_id": "p1796206680053"
+          "whx_id": "p1796210726256"
         }
       },
-      "whx_ms": 10,
+      "whx_ms": 3,
       "whx_ok": true
     },
     {
@@ -1719,7 +1820,7 @@
         "code": 0,
         "message": "新增成功",
         "data": {
-          "whx_id": "pr1796206680089",
+          "whx_id": "pr1796210726271",
           "whx_name": "接口测试商品",
           "whx_image": "images/whx_asset_05.jpg",
           "whx_price": 199,
@@ -1744,32 +1845,35 @@
           }
         }
       },
-      "whx_ms": 11,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
       "whx_group": "后台增删改",
       "whx_name": "修改商品",
       "whx_method": "PUT",
-      "whx_path": "/api/admin/products/pr1796206680089",
+      "whx_path": "/api/admin/products/pr1796210726271",
       "whx_token": "Bearer ***",
       "whx_requestBody": {
         "whx_name": "接口测试商品（已改）",
         "whx_price": 188,
-        "whx_tag": "已改价"
+        "whx_tag": "已改价",
+        "whx_rating": "9.2",
+        "whx_reviews": "20",
+        "whx_image": "images/whx_asset_06.jpg"
       },
       "whx_status": 200,
       "whx_response": {
         "code": 0,
         "message": "修改成功",
         "data": {
-          "whx_id": "pr1796206680089",
+          "whx_id": "pr1796210726271",
           "whx_name": "接口测试商品（已改）",
-          "whx_image": "images/whx_asset_05.jpg",
+          "whx_image": "images/whx_asset_06.jpg",
           "whx_price": 188,
           "whx_origin": 299,
-          "whx_rating": "9.0",
-          "whx_reviews": "10",
+          "whx_rating": "9.2",
+          "whx_reviews": "20",
           "whx_paid": "0人付款",
           "whx_tag": "已改价",
           "whx_category": "包袋",
@@ -1778,24 +1882,24 @@
           "whx_avatar": "images/whx_asset_14.jpg",
           "whx_likes": 0,
           "whx_images": [
-            "images/whx_asset_05.jpg"
+            "images/whx_asset_06.jpg"
           ],
           "whx_body": "正品保障 · 先鉴别后发货。",
           "whx_product": {
             "whx_name": "接口测试商品（已改）",
-            "whx_thumb": "images/whx_asset_05.jpg",
+            "whx_thumb": "images/whx_asset_06.jpg",
             "whx_tag": "已改价"
           }
         }
       },
-      "whx_ms": 10,
+      "whx_ms": 6,
       "whx_ok": true
     },
     {
       "whx_group": "后台增删改",
       "whx_name": "删除商品",
       "whx_method": "DELETE",
-      "whx_path": "/api/admin/products/pr1796206680089",
+      "whx_path": "/api/admin/products/pr1796210726271",
       "whx_token": "Bearer ***",
       "whx_requestBody": null,
       "whx_status": 200,
@@ -1803,10 +1907,10 @@
         "code": 0,
         "message": "删除成功",
         "data": {
-          "whx_id": "pr1796206680089"
+          "whx_id": "pr1796210726271"
         }
       },
-      "whx_ms": 13,
+      "whx_ms": 6,
       "whx_ok": true
     },
     {
@@ -1827,24 +1931,24 @@
         "code": 0,
         "message": "新增成功",
         "data": {
-          "whx_id": "u1796206680125",
+          "whx_id": "u1796210726288",
           "whx_name": "后台测试用户",
           "whx_phone": "13100000008",
           "whx_level": "Lv1",
           "whx_status": "正常",
           "whx_city": "测试",
           "whx_joinDays": 0,
-          "whx_passwordHash": "scrypt$c0dfa85bcbcfd9c41090a615f924e1f1$147bbe760a25d96d73fd5c0fc580600ce0e2eead8d0c0bb59150d4827c913518cdb814b7c19e121517d1bb0830d5c5e6e56015a154f8217f03394515767e1cf2"
+          "whx_passwordHash": "scrypt$e75dd80205a607b74a246ef59582e8a2$8058aa1ad0e86c94411d4c0b80714478b7b9837c3933f537ad5c45a06ef9dcbf9b2261aea90947050fcbd3283b48f9868301c2188a47279c3c968f7a2a318203"
         }
       },
-      "whx_ms": 96,
+      "whx_ms": 79,
       "whx_ok": true
     },
     {
       "whx_group": "后台增删改",
       "whx_name": "修改用户",
       "whx_method": "PUT",
-      "whx_path": "/api/admin/users/u1796206680125",
+      "whx_path": "/api/admin/users/u1796210726288",
       "whx_token": "Bearer ***",
       "whx_requestBody": {
         "whx_name": "后台测试用户（已改）",
@@ -1857,24 +1961,24 @@
         "code": 0,
         "message": "修改成功",
         "data": {
-          "whx_id": "u1796206680125",
+          "whx_id": "u1796210726288",
           "whx_name": "后台测试用户（已改）",
           "whx_phone": "13100000008",
           "whx_level": "Lv1",
           "whx_status": "正常",
           "whx_city": "上海",
           "whx_joinDays": 0,
-          "whx_passwordHash": "scrypt$c0dfa85bcbcfd9c41090a615f924e1f1$147bbe760a25d96d73fd5c0fc580600ce0e2eead8d0c0bb59150d4827c913518cdb814b7c19e121517d1bb0830d5c5e6e56015a154f8217f03394515767e1cf2"
+          "whx_passwordHash": "scrypt$e75dd80205a607b74a246ef59582e8a2$8058aa1ad0e86c94411d4c0b80714478b7b9837c3933f537ad5c45a06ef9dcbf9b2261aea90947050fcbd3283b48f9868301c2188a47279c3c968f7a2a318203"
         }
       },
-      "whx_ms": 3,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
       "whx_group": "后台增删改",
       "whx_name": "删除用户",
       "whx_method": "DELETE",
-      "whx_path": "/api/admin/users/u1796206680125",
+      "whx_path": "/api/admin/users/u1796210726288",
       "whx_token": "Bearer ***",
       "whx_requestBody": null,
       "whx_status": 200,
@@ -1882,10 +1986,10 @@
         "code": 0,
         "message": "删除成功",
         "data": {
-          "whx_id": "u1796206680125"
+          "whx_id": "u1796210726288"
         }
       },
-      "whx_ms": 3,
+      "whx_ms": 5,
       "whx_ok": true
     },
     {
@@ -1902,18 +2006,18 @@
         "code": 0,
         "message": "回复成功",
         "data": {
-          "whx_reply": "推荐轻奢链条小方包，通勤单肩斜挎两用，价格 ¥458。这款包设计简约大方，适合日常通勤使用。",
+          "whx_reply": "推荐轻奢链条小方包，通勤单肩斜挎两用，价格¥458。适合日常通勤，链条设计时尚百搭。",
           "whx_model": "Qwen/Qwen2.5-7B-Instruct"
         }
       },
-      "whx_ms": 1398,
+      "whx_ms": 1613,
       "whx_ok": true
     },
     {
       "whx_group": "清理测试数据",
       "whx_name": "删除注册测试账号",
       "whx_method": "DELETE",
-      "whx_path": "/api/admin/users/u1796206679985",
+      "whx_path": "/api/admin/users/u1796210726213",
       "whx_token": "Bearer ***",
       "whx_requestBody": null,
       "whx_status": 200,
@@ -1921,10 +2025,28 @@
         "code": 0,
         "message": "删除成功",
         "data": {
-          "whx_id": "u1796206679985"
+          "whx_id": "u1796210726213"
         }
       },
-      "whx_ms": 3,
+      "whx_ms": 4,
+      "whx_ok": true
+    },
+    {
+      "whx_group": "清理测试数据",
+      "whx_name": "删除一键登录测试账号",
+      "whx_method": "DELETE",
+      "whx_path": "/api/admin/users/u1796210726130",
+      "whx_token": "Bearer ***",
+      "whx_requestBody": null,
+      "whx_status": 200,
+      "whx_response": {
+        "code": 0,
+        "message": "删除成功",
+        "data": {
+          "whx_id": "u1796210726130"
+        }
+      },
+      "whx_ms": 6,
       "whx_ok": true
     }
   ]

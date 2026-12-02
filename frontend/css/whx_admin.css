@@ -10,7 +10,7 @@
   display: none !important;
 }
 
-body {
+.whx_adminBody {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   color: #14201e;
   background: #f2f5f4;
@@ -78,7 +78,7 @@ button {
   letter-spacing: 1px;
 }
 
-.whx_loginSub {
+.whx_adminLoginSub {
   margin-top: 7px;
   font-size: 12px;
   color: rgba(224, 245, 241, 0.5);

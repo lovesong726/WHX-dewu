@@ -409,9 +409,18 @@
 - 演示账号：`13800138000 / whx123456`（存量用户初始化密码）
 - 修改时间：2026-12-02 18:20
 
+## POST /api/login/phone
+
+- 说明：登录页默认「验证并登录」使用的一键登录；手机号不存在时自动注册为 `得物用户 + 后四位`
+- 请求参数：`phone`
+- 请求示例：`{ "phone": "13800138000" }`
+- 响应示例：与密码登录一致，返回 `whx_token` 和 `whx_user`
+- 失败示例：手机号格式错误 HTTP 400 `{ "code": 1, "message": "请输入正确的 11 位手机号", "data": null }`
+- 修改时间：2026-12-02 19:40
+
 ## POST /api/register
 
-- 请求参数：`name`（昵称 2-16 字）、`phone`、`password`（6-20 位）、`confirmPassword`
+- 请求参数：`name`（昵称，正则 `^[\u4e00-\u9fa5A-Za-z0-9_]{2,16}$`）、`phone`（正则 `^1[3-9]\d{9}$`）、`password`（6-20 位）、`confirmPassword`
 - 请求示例：`{ "name": "测试小号", "phone": "13100000002", "password": "test123456", "confirmPassword": "test123456" }`
 - 响应示例：与登录一致，返回 `whx_token` 和 `whx_user`，注册后自动登录
 - 失败示例：手机号重复 HTTP 409 `{ "code": 1, "message": "该手机号已注册，请直接登录", "data": null }`
@@ -455,7 +464,8 @@
 | 5 | GET | /api/products/:id | 商品详情 | 否 |
 | 6 | GET | /api/search?keyword= | 综合搜索（笔记 + 商品） | 否 |
 | 7 | GET | /api/rankings | 热搜、活动榜、推荐词 | 否 |
-| 8 | POST | /api/login | 用户登录 | 否 |
+| 8 | POST | /api/login | 用户密码登录 | 否 |
+| 8-1 | POST | /api/login/phone | 手机号一键登录（不存在自动注册） | 否 |
 | 9 | POST | /api/register | 用户注册 | 否 |
 | 10 | GET | /api/auth/profile | 当前用户资料 | 用户 token |
 | 11 | POST | /api/chat | AI 导购对话 | 否 |
@@ -482,5 +492,5 @@
 - 测试结果：`backend/test-report/whx_api_test_result.json`
 - 可视化报告：`backend/test-report/whx_api_test_report.html`
 - 请求/响应截图：`backend/test-report/screenshots/01_public_apis.png` ～ `05_ai_chat.png`
-- 最近一次结果：33 个用例全部通过（含 401 拦截、重复注册 409、三实体增删改、AI 对话），测试后数据恢复为笔记 8 / 商品 8 / 用户 8
+- 最近一次结果：38 个用例全部通过（含 401 拦截、重复注册 409、昵称/手机号正则 400、一键登录、三实体增删改、AI 对话），测试后数据恢复为笔记 8 / 商品 8 / 用户 8
 - 修改时间：2026-12-02 18:30

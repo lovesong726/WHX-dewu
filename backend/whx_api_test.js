@@ -87,6 +87,9 @@ async function whx_run() {
   });
   const whx_userToken = whx_login && whx_login.data ? whx_login.data.whx_token : '';
   await whx_request({ group: '用户鉴权', name: '密码错误登录', method: 'POST', path: '/api/login', body: { phone: '13800138000', password: 'wrong123' }, expectStatus: 401, expectCode: 1 });
+  await whx_request({ group: '用户鉴权', name: '手机号一键登录', method: 'POST', path: '/api/login/phone', body: { phone: '13800138000' } });
+  const whx_quickReg = await whx_request({ group: '用户鉴权', name: '新手机号一键注册登录', method: 'POST', path: '/api/login/phone', body: { phone: '13100000010' } });
+  const whx_quickRegId = whx_quickReg && whx_quickReg.data ? whx_quickReg.data.whx_user.whx_id : '';
   await whx_request({ group: '用户鉴权', name: '携带 token 读取资料', path: '/api/auth/profile', token: whx_userToken });
   const whx_reg = await whx_request({
     group: '用户鉴权', name: '注册新用户', method: 'POST', path: '/api/register',
@@ -96,6 +99,16 @@ async function whx_run() {
     group: '用户鉴权', name: '重复手机号注册', method: 'POST', path: '/api/register',
     body: { name: '接口测试号', phone: '13100000009', password: 'test123456', confirmPassword: 'test123456' },
     expectStatus: 409, expectCode: 1
+  });
+  await whx_request({
+    group: '用户鉴权', name: '昵称正则校验', method: 'POST', path: '/api/register',
+    body: { name: 'a!', phone: '13100000007', password: 'test123456', confirmPassword: 'test123456' },
+    expectStatus: 400, expectCode: 1
+  });
+  await whx_request({
+    group: '用户鉴权', name: '手机号正则校验', method: 'POST', path: '/api/register',
+    body: { name: '测试用户', phone: '123456', password: 'test123456', confirmPassword: 'test123456' },
+    expectStatus: 400, expectCode: 1
   });
   const whx_regId = whx_reg && whx_reg.data ? whx_reg.data.whx_user.whx_id : '';
 
@@ -115,7 +128,7 @@ async function whx_run() {
     body: { whx_title: '接口测试笔记', whx_author: '接口测试', whx_category: '穿搭', whx_body: '接口自动化测试创建', whx_image: 'images/whx_asset_01.jpg' }
   });
   const whx_newPostId = whx_postCreate && whx_postCreate.data ? whx_postCreate.data.whx_id : '';
-  await whx_request({ group: '后台增删改', name: '修改笔记', method: 'PUT', path: '/api/admin/posts/' + whx_newPostId, token: whx_adminToken, body: { whx_title: '接口测试笔记（已改）', whx_likes: 66 } });
+  await whx_request({ group: '后台增删改', name: '修改笔记', method: 'PUT', path: '/api/admin/posts/' + whx_newPostId, token: whx_adminToken, body: { whx_title: '接口测试笔记（已改）', whx_likes: 66, whx_image: 'images/whx_asset_02.jpg' } });
   await whx_request({ group: '后台增删改', name: '删除笔记', method: 'DELETE', path: '/api/admin/posts/' + whx_newPostId, token: whx_adminToken });
 
   const whx_productCreate = await whx_request({
@@ -123,7 +136,7 @@ async function whx_run() {
     body: { whx_name: '接口测试商品', whx_price: 199, whx_origin: 299, whx_rating: '9.0', whx_reviews: '10', whx_paid: '0人付款', whx_tag: '测试', whx_category: '包袋', whx_image: 'images/whx_asset_05.jpg' }
   });
   const whx_newProductId = whx_productCreate && whx_productCreate.data ? whx_productCreate.data.whx_id : '';
-  await whx_request({ group: '后台增删改', name: '修改商品', method: 'PUT', path: '/api/admin/products/' + whx_newProductId, token: whx_adminToken, body: { whx_name: '接口测试商品（已改）', whx_price: 188, whx_tag: '已改价' } });
+  await whx_request({ group: '后台增删改', name: '修改商品', method: 'PUT', path: '/api/admin/products/' + whx_newProductId, token: whx_adminToken, body: { whx_name: '接口测试商品（已改）', whx_price: 188, whx_tag: '已改价', whx_rating: '9.2', whx_reviews: '20', whx_image: 'images/whx_asset_06.jpg' } });
   await whx_request({ group: '后台增删改', name: '删除商品', method: 'DELETE', path: '/api/admin/products/' + whx_newProductId, token: whx_adminToken });
 
   const whx_userCreate = await whx_request({
@@ -138,6 +151,9 @@ async function whx_run() {
 
   if (whx_regId) {
     await whx_request({ group: '清理测试数据', name: '删除注册测试账号', method: 'DELETE', path: '/api/admin/users/' + whx_regId, token: whx_adminToken });
+  }
+  if (whx_quickRegId) {
+    await whx_request({ group: '清理测试数据', name: '删除一键登录测试账号', method: 'DELETE', path: '/api/admin/users/' + whx_quickRegId, token: whx_adminToken });
   }
 
   const whx_dataAfter = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'whx_data.json'), 'utf8'));

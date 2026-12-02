@@ -1,4 +1,5 @@
 /* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
+const crypto = require('crypto');
 const { whx_send } = require('../utils/whx_response');
 const { whx_hashPassword, whx_verifyPassword } = require('../utils/whx_password');
 const { whx_signUserToken } = require('../utils/whx_userToken');
@@ -52,6 +53,35 @@ function whx_login(whx_req, whx_res) {
   });
 }
 
+function whx_phoneLogin(whx_req, whx_res) {
+  const whx_phone = String((whx_req.body && whx_req.body.phone) || '').trim();
+
+  if (!/^1[3-9]\d{9}$/.test(whx_phone)) {
+    whx_send(whx_res, 1, '请输入正确的 11 位手机号', null, 400);
+    return;
+  }
+
+  let whx_user = whx_model.whx_findUserByPhone(whx_phone);
+
+  if (whx_user && whx_user.whx_status === '禁言') {
+    whx_send(whx_res, 1, '该账号已被限制登录，请联系客服', null, 403);
+    return;
+  }
+
+  if (!whx_user) {
+    whx_user = whx_model.whx_registerUser({
+      whx_name: '得物用户' + whx_phone.slice(-4),
+      whx_phone: whx_phone,
+      whx_passwordHash: whx_hashPassword(crypto.randomBytes(16).toString('hex'))
+    });
+  }
+
+  whx_send(whx_res, 0, '登录成功', {
+    whx_token: whx_signUserToken(whx_user),
+    whx_user: whx_safeUser(whx_user)
+  });
+}
+
 function whx_register(whx_req, whx_res) {
   const whx_body = whx_req.body || {};
   const whx_name = String(whx_body.name || '').trim();
@@ -59,8 +89,8 @@ function whx_register(whx_req, whx_res) {
   const whx_password = String(whx_body.password || '');
   const whx_confirm = String(whx_body.confirmPassword || '');
 
-  if (whx_name.length < 2 || whx_name.length > 16) {
-    whx_send(whx_res, 1, '昵称长度需为 2-16 个字符', null, 400);
+  if (!/^[\u4e00-\u9fa5A-Za-z0-9_]{2,16}$/.test(whx_name)) {
+    whx_send(whx_res, 1, '昵称需为 2-16 位中文、字母、数字或下划线', null, 400);
     return;
   }
 
@@ -105,4 +135,4 @@ function whx_profile(whx_req, whx_res) {
   whx_send(whx_res, 0, '获取成功', { whx_user: whx_safeUser(whx_user) });
 }
 
-module.exports = { whx_login, whx_register, whx_profile };
+module.exports = { whx_login, whx_phoneLogin, whx_register, whx_profile };

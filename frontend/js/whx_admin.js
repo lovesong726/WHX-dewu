@@ -33,6 +33,7 @@ const whx_entityConfig = {
       { key: 'whx_author', label: '作者', type: 'text', required: true },
       { key: 'whx_category', label: '分类', type: 'select', options: ['穿搭', '球鞋', '美妆', '潮玩', '生活'] },
       { key: 'whx_likes', label: '点赞数', type: 'number' },
+      { key: 'whx_image', label: '封面图路径', type: 'text' },
       { key: 'whx_body', label: '正文', type: 'textarea' }
     ]
   },
@@ -54,7 +55,10 @@ const whx_entityConfig = {
       { key: 'whx_category', label: '分类', type: 'select', options: ['包袋', '球鞋', '服饰', '美妆', '潮玩', '腕表'] },
       { key: 'whx_tag', label: '标签', type: 'text' },
       { key: 'whx_origin', label: '划线价（元）', type: 'number' },
+      { key: 'whx_rating', label: '评分', type: 'text' },
+      { key: 'whx_reviews', label: '评价数', type: 'text' },
       { key: 'whx_paid', label: '付款文案', type: 'text' },
+      { key: 'whx_image', label: '商品图路径', type: 'text' },
       { key: 'whx_body', label: '商品描述', type: 'textarea' }
     ]
   },

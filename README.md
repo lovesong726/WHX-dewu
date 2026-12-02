@@ -1,3 +1,4 @@
+<!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash -->
 # 得物 App 网页高保真还原
 
 - 姓名：吴慧贤
@@ -7,7 +8,7 @@
 
 ## 项目概况
 
-本项目以得物 App 为原型，使用原生前端技术 + Node.js 服务端完成 8 个页面的高保真还原，包含推荐信息流、商品商城、探索、搜索、种草详情、登录、我的、个人中心。页面支持完整跳转、图片展示、Canvas/CSS 动画与多种 JavaScript 交互。
+本项目以得物 App 为原型，使用原生前端技术 + Node.js 服务端完成 12 个页面的高保真还原，包含推荐信息流、商品商城、探索、搜索、种草详情、登录、注册、我的、个人中心、AI 消息中心、后台管理与项目导航页。页面支持完整跳转、图片展示、Canvas/CSS 动画与多种 JavaScript 交互。
 
 主要功能：
 
@@ -32,15 +33,59 @@
 - 静态资源：Express 托管 `frontend/` 目录，服务端口固定 `8213`
 - 数据库：预留 MySQL 配置（`backend/.env`），当前主数据由 JSON 驱动
 - 大模型：硅基流动（SiliconFlow）OpenAI 兼容接口，密钥存于 `backend/.env`，由后端代理调用
-- 静态资源全部本地化：图片存放于 `frontend/images/`（19 张），底部 Tab 图标使用本地 iconfont Symbol（`frontend/font/`），其余图标为内联 SVG，字体使用系统字体，无任何 CDN 或外链资源
+- 静态资源全部本地化：图片存放于 `frontend/images/`（20 张），底部 Tab 图标使用本地 iconfont Symbol（`frontend/fonts/`），其余图标为内联 SVG，字体使用系统字体，无任何 CDN 或外链资源
+
+## 目录、页面与还原规范
+
+- 目录与文件全部使用英文命名，前后端分离，资源按 `css / js / images / fonts` 分类存放
+- 每个页面均设置 `<meta name="viewport">`，结构包含 `<header>` 页头、`<main>` 主体、`<footer>` 页脚三部分
+- 全部页面仅引用同一个外部样式入口 `frontend/css/wuhuixian.css`，由该文件按模块 `@import` 其余样式
+- 每个 HTML/CSS/JS 文件头部均注释姓名、学号、时间与大模型名称
+- 还原路径：**高精度还原得物 App**（自选 · 模仿），8 个页面参考 `docs/reference/` 中的原站截图，逐页对照布局、配色、字号与间距实现
+- 列表页：购买页使用 CSS Grid 双列布局，探索/搜索列表使用 Flex，首页使用 CSS 多列实现瀑布流，并通过媒体查询适配移动端与桌面端
+- 详情页通过 URL 参数加载：`detail.html?id=p1`，在列表展示内容之外额外呈现轮播图、商品条、作者、正文、点赞/收藏/评论
+- 自定义 iconfont 图标使用 3 处以上：得物、探索、我（`<use xlink:href="#icon-a-...">`）
+
+参考截图：
+
+| 页面 | 参考截图 |
+| --- | --- |
+| 首页 | <img src="docs/reference/home.jpg" width="160"> |
+| 购买页 | <img src="docs/reference/buy.jpg" width="160"> |
+| 探索页 | <img src="docs/reference/explore.jpg" width="160"> |
+| 搜索页 | <img src="docs/reference/search.jpg" width="160"> |
+| 商品详情页 | <img src="docs/reference/detail.jpg" width="160"> |
+| 登录页 | <img src="docs/reference/login.jpg" width="160"> |
+| 我的 | <img src="docs/reference/mine.jpg" width="160"> |
+| 个人中心 | <img src="docs/reference/profile.jpg" width="160"> |
+
+## JavaScript 效果与动画
+
+| 序号 | 类型 | 效果 | 用途 | 触发方式 | 关键实现 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | JS | 轮播图 | 详情页三张商品图自动/手动切换 | 自动播放 + 点击指示点 + 触摸滑动 | `setInterval` 切换索引，`track.style.transform` 位移 |
+| 2 | JS | Tab 选项卡 | 首页频道、购买分类、个人中心内容切换 | 点击标签 | `classList.toggle` 切换选中态并重绘列表 |
+| 3 | JS | 搜索过滤 | 搜索页关键词实时过滤与历史记录 | 输入框 `input` + 回车 | `addEventListener('input')` + `/api/search` 请求 |
+| 4 | JS | 滚动监听 | 首页顶栏阴影、回到顶部按钮显隐 | `scroll` 事件 | `window.addEventListener('scroll', ...)` 判断 `scrollY` |
+| 5 | JS | 本地存储 | 搜索历史、点赞、收藏、关注、登录 token | 点击或登录成功 | `localStorage.setItem / getItem` |
+| 6 | JS | 表单校验 | 登录、注册、后台表单 | `submit` 事件 | 手机号 `^1[3-9]\d{9}$`、昵称与密码长度正则 |
+| 7 | JS | 点赞与评论 | 首页、详情页互动 | 点击按钮 | 更新 localStorage 计数并播放心跳动画 |
+| 8 | JS | Canvas 绘图 | 仪表盘分类/点赞图表、首页与个人中心粒子背景 | 页面加载 + `requestAnimationFrame` | Canvas 2D API 读取 `/api/admin/dashboard` 数据 |
+| 9 | 动画 | transition | 卡片按压、Tab 下划线、Tabbar 图标上浮 | hover / active | `transition: transform .25s ease` |
+| 10 | 动画 | animation | 图片骨架屏、点赞心跳、Toast 入场、红点呼吸 | 页面加载 / 点击 | `@keyframes` + `animation: ... infinite` |
+| 11 | 动画 | canvas | 首页背景粒子、个人中心头部粒子 | 页面加载 | `requestAnimationFrame` 持续绘制 |
+
+> 说明：项目执行 AGENTS.md 的「禁止第三方库与 CDN」规则，图表使用原生 Canvas 实现，未引入 ECharts。
 
 目录结构：
 
 ```
-三级项目/
+project-root/
 ├─ AGENTS.md                 # 项目开发规则
 ├─ README.md                 # 项目说明
 ├─ whx_prompt.md             # AI 指令记录
+├─ docs/
+│  └─ reference/            # 得物原站参考截图（英文命名）
 ├─ frontend/                 # 前端静态资源
 │  ├─ index.html             # 项目导航首页（Canvas 动画）
 │  ├─ home.html              # 得物首页
@@ -54,9 +99,9 @@
 │  ├─ profile.html           # 个人中心
 │  ├─ chat.html              # 消息中心 · AI 导购
 │  ├─ admin.html             # 后台管理（登录 / 仪表盘 / CRUD）
-│  ├─ css/                   # 样式（whx_ 前缀）
+│  ├─ css/                   # 样式，wuhuixian.css 为全站统一入口
 │  ├─ js/                    # 脚本（whx_ 前缀）
-│  ├─ fonts/                 # 图标字体目录
+│  ├─ fonts/                 # iconfont 图标字体
 │  └─ images/                # 图片目录
 └─ backend/                  # 服务端
    ├─ app.js                 # Express 入口（8213 端口）
@@ -65,9 +110,10 @@
    ├─ models/                # 数据模型
    ├─ controllers/           # 控制器
    ├─ routes/                # 路由
-   ├─ utils/                 # 响应工具
+   ├─ utils/                 # 响应、鉴权、密码工具
+   ├─ test-report/           # Postman 集合与接口测试报告
    ├─ whx_interface.md       # 接口文档
-   └─ whx_database.md        # 数据库 SQL 记录
+   └─ whx_database.md        # 数据库与数据存储记录
 ```
 
 ## 接口一览

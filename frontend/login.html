@@ -5,8 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>得物 · 登录</title>
-  <link rel="stylesheet" href="./css/whx_common.css">
-  <link rel="stylesheet" href="./css/whx_login.css">
+  <link rel="stylesheet" href="./css/wuhuixian.css">
 </head>
 <body data-whx-tab="">
   <div class="whx_app whx_loginPage">
@@ -19,37 +18,37 @@
       <button class="whx_loginHelp" id="whx_loginHelp">遇到问题</button>
     </header>
 
-    <section class="whx_loginMain">
-      <h1 class="whx_loginTitle">手机号密码登录</h1>
-      <p class="whx_loginSub">使用已注册的手机号与密码登录</p>
+    <main class="whx_loginMain">
+      <h1 class="whx_loginTitle" id="whx_loginTitle">手机号登录</h1>
+      <p class="whx_loginSub" id="whx_loginSub">未注册手机号将自动注册</p>
 
       <form class="whx_loginForm" id="whx_loginForm" novalidate>
         <div class="whx_phoneRow" id="whx_phoneRow">
-          <span class="whx_country">+86</span>
+          <span class="whx_country">+86 <i class="whx_countryArrow">⌄</i></span>
           <input class="whx_phoneInput" id="whx_phoneInput" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入手机号" autocomplete="tel">
         </div>
-        <div class="whx_phoneRow" id="whx_passwordRow">
+        <div class="whx_phoneRow whx_passwordRow" id="whx_passwordRow" hidden>
           <span class="whx_country">密码</span>
           <input class="whx_phoneInput" id="whx_passwordInput" type="password" maxlength="20" placeholder="请输入 6-20 位密码" autocomplete="current-password">
           <button class="whx_eyeBtn" id="whx_eyeBtn" type="button">显示</button>
         </div>
         <p class="whx_formError" id="whx_formError"></p>
 
-        <button class="whx_loginBtn" id="whx_loginBtn" type="submit" disabled>登 录</button>
+        <button class="whx_loginBtn" id="whx_loginBtn" type="submit" disabled>验证并登录</button>
       </form>
 
       <div class="whx_loginLinks">
-        <a class="whx_loginLink" href="register.html">注册新账号</a>
-        <button class="whx_loginLink" id="whx_forgotPassword">忘记密码？</button>
+        <button class="whx_loginLink" id="whx_modeToggle">密码登录</button>
+        <button class="whx_loginLink" id="whx_phoneHelp">手机号不可用？</button>
       </div>
 
-      <p class="whx_loginDemo">演示账号：13800138000 / whx123456</p>
+      <p class="whx_loginDemo" id="whx_loginDemo" hidden>演示账号：13800138000 / whx123456</p>
 
       <label class="whx_agreeRow">
         <input class="whx_checkbox" id="whx_agreeCheckbox" type="checkbox">
         <span class="whx_agreeText">已阅读并同意<em>《用户协议》《隐私政策》《买家须知》《运营商服务及隐私协议》</em>，同意运营商对本人提供的手机号进行验证。</span>
       </label>
-    </section>
+    </main>
 
     <section class="whx_otherLogin">
       <p class="whx_otherLogin__title">其他登录方式</p>
@@ -68,6 +67,8 @@
         </button>
       </div>
     </section>
+
+    <footer class="whx_siteFooter">得物网页还原 · 吴慧贤 24002120213 · 仅供课程学习</footer>
   </div>
 
   <script src="./js/whx_data.js"></script>
