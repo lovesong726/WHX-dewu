@@ -98,6 +98,12 @@ function whx_adminToast(whx_message) {
   }, 2200);
 }
 
+/* 通过 8213 服务访问时用相对路径；file:// 或 IDE 其他端口预览时指向 8213 后端 */
+function whx_adminApiBase() {
+  const whx_onServer = window.location.protocol !== 'file:' && window.location.port === '8213';
+  return whx_onServer ? '/api' : 'http://localhost:8213/api';
+}
+
 async function whx_adminApi(whx_path, whx_options) {
   const whx_optionsSafe = whx_options || {};
   const whx_headers = Object.assign({}, whx_optionsSafe.headers || {});
@@ -108,7 +114,7 @@ async function whx_adminApi(whx_path, whx_options) {
     whx_headers.Authorization = 'Bearer ' + whx_adminState.token;
   }
 
-  const whx_response = await fetch('/api' + whx_path, Object.assign({}, whx_optionsSafe, { headers: whx_headers }));
+  const whx_response = await fetch(whx_adminApiBase() + whx_path, Object.assign({}, whx_optionsSafe, { headers: whx_headers }));
   let whx_json = null;
   try {
     whx_json = await whx_response.json();
@@ -153,7 +159,7 @@ async function whx_adminLogin() {
   whx_btn.textContent = '登录中…';
 
   try {
-    const whx_response = await fetch('/api/admin/login', {
+    const whx_response = await fetch(whx_adminApiBase() + '/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -175,7 +181,9 @@ async function whx_adminLogin() {
     whx_adminShowApp();
   } catch (whx_error) {
     console.error('管理员登录失败：', whx_error);
-    whx_errorBox.textContent = '网络异常，请确认后端已启动';
+    whx_errorBox.textContent = whx_error instanceof TypeError
+      ? '后端服务未连接，请先在 backend 目录执行 npm start 后重试'
+      : (whx_error.message || '登录失败，请重试');
   } finally {
     whx_btn.disabled = false;
     whx_btn.textContent = '登 录';
@@ -677,6 +685,11 @@ document.addEventListener('DOMContentLoaded', async function () {
   whx_adminBindEvents();
 
   if (!whx_adminState.token) {
+    try {
+      await fetch(whx_adminApiBase() + '/health');
+    } catch (whx_error) {
+      document.getElementById('whx_adminError').textContent = '后端服务未连接，请先在 backend 目录执行 npm start';
+    }
     return;
   }
 
