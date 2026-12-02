@@ -88,26 +88,32 @@
 
 ## 本地运行步骤
 
-1. 切换 npm 国内镜像（可选）：
+1. 复制环境变量模板并填写真实配置：
+
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+
+2. 切换 npm 国内镜像（可选）：
 
    ```bash
    npm config set registry https://registry.npmmirror.com
    ```
 
-2. 安装后端依赖：
+3. 安装后端依赖：
 
    ```bash
    cd backend
    npm install
    ```
 
-3. 启动服务：
+4. 启动服务：
 
    ```bash
    npm start
    ```
 
-4. 浏览器访问：
+5. 浏览器访问：
 
    - 项目导航首页：<http://localhost:8213/>
    - 得物首页：<http://localhost:8213/home.html>
