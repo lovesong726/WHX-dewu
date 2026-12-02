@@ -204,6 +204,7 @@ body {
 .whx_pageCard:nth-child(8) { animation-delay: 0.47s; }
 .whx_pageCard:nth-child(9) { animation-delay: 0.52s; }
 .whx_pageCard:nth-child(10) { animation-delay: 0.57s; }
+.whx_pageCard:nth-child(11) { animation-delay: 0.62s; }
 
 .whx_pageCard::before {
   content: '';

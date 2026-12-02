@@ -124,3 +124,11 @@
 （随附 iconfont 资源：frontend/font/iconfont.js、iconfont.css、iconfont.woff2 等）
 ```
 
+---
+
+## 2026-12-02 18:20 | DeepSeek-V4.1-Flash
+
+```text
+登录与注册：具备登录、注册页面及对应接口，表单含基本控件与校验，登录状态可保持；密码加密存储、图形验证码等高阶功能至少实现 1 项。
+```
+

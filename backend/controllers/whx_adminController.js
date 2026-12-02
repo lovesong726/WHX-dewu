@@ -144,6 +144,17 @@ function whx_adminDeleteProduct(whx_req, whx_res) {
 function whx_adminUsers(whx_req, whx_res) {
   const whx_pageInfo = whx_parsePage(whx_req.query);
   const whx_result = whx_model.whx_adminListUsers(whx_req.query.keyword, whx_pageInfo.whx_page, whx_pageInfo.whx_pageSize);
+  whx_result.whx_list = whx_result.whx_list.map(function (whx_user) {
+    return {
+      whx_id: whx_user.whx_id,
+      whx_name: whx_user.whx_name,
+      whx_phone: whx_user.whx_phone,
+      whx_level: whx_user.whx_level,
+      whx_status: whx_user.whx_status,
+      whx_city: whx_user.whx_city,
+      whx_joinDays: whx_user.whx_joinDays
+    };
+  });
   whx_listResponse(whx_res, whx_result);
 }
 

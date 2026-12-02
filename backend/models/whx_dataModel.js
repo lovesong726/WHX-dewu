@@ -1,6 +1,7 @@
 /* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
 const fs = require('fs');
 const path = require('path');
+const { whx_hashPassword } = require('../utils/whx_password');
 
 const whx_dataPath = path.join(__dirname, '../data/whx_data.json');
 const whx_data = JSON.parse(fs.readFileSync(whx_dataPath, 'utf8'));
@@ -270,7 +271,8 @@ function whx_createUser(whx_payload) {
     whx_level: String(whx_payload.whx_level || 'Lv1'),
     whx_status: String(whx_payload.whx_status || '正常'),
     whx_city: String(whx_payload.whx_city || '未知'),
-    whx_joinDays: Number(whx_payload.whx_joinDays) || 0
+    whx_joinDays: Number(whx_payload.whx_joinDays) || 0,
+    whx_passwordHash: whx_hashPassword('whx123456')
   };
   whx_data.users.unshift(whx_user);
   whx_saveData();
@@ -363,6 +365,50 @@ function whx_getDashboard() {
   };
 }
 
+function whx_findUserByPhone(whx_phone) {
+  return whx_data.users.find(function (whx_user) {
+    return whx_user.whx_phone === String(whx_phone);
+  }) || null;
+}
+
+function whx_findUserById(whx_id) {
+  return whx_data.users.find(function (whx_user) {
+    return whx_user.whx_id === whx_id;
+  }) || null;
+}
+
+function whx_registerUser(whx_payload) {
+  const whx_user = {
+    whx_id: 'u' + Date.now(),
+    whx_name: String(whx_payload.whx_name || '').trim(),
+    whx_phone: String(whx_payload.whx_phone || '').trim(),
+    whx_level: 'Lv1',
+    whx_status: '正常',
+    whx_city: '未知',
+    whx_joinDays: 0,
+    whx_registerTime: new Date().toISOString(),
+    whx_passwordHash: whx_payload.whx_passwordHash
+  };
+  whx_data.users.unshift(whx_user);
+  whx_saveData();
+  return whx_user;
+}
+
+function whx_migrateUserPasswords() {
+  let whx_changed = false;
+  whx_data.users.forEach(function (whx_user) {
+    if (!whx_user.whx_passwordHash) {
+      whx_user.whx_passwordHash = whx_hashPassword('whx123456');
+      whx_changed = true;
+    }
+  });
+  if (whx_changed) {
+    whx_saveData();
+  }
+}
+
+whx_migrateUserPasswords();
+
 module.exports = {
   whx_getPosts,
   whx_getPostById,
@@ -382,5 +428,8 @@ module.exports = {
   whx_createUser,
   whx_updateUser,
   whx_deleteUser,
-  whx_getDashboard
+  whx_getDashboard,
+  whx_findUserByPhone,
+  whx_findUserById,
+  whx_registerUser
 };

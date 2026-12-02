@@ -9,10 +9,11 @@ const {
   whx_search
 } = require('../controllers/whx_contentController');
 const { whx_getRankings } = require('../controllers/whx_rankController');
-const { whx_login } = require('../controllers/whx_authController');
+const { whx_login, whx_register, whx_profile } = require('../controllers/whx_authController');
 const { whx_chat } = require('../controllers/whx_chatController');
 const whx_admin = require('../controllers/whx_adminController');
 const { whx_adminAuth } = require('../utils/whx_adminAuth');
+const { whx_userAuth } = require('../utils/whx_userToken');
 
 const whx_router = express.Router();
 
@@ -28,8 +29,10 @@ whx_router.get('/products/:id', whx_getProductDetail);
 whx_router.get('/search', whx_search);
 whx_router.get('/rankings', whx_getRankings);
 
-// 登录
+// 用户登录与注册
 whx_router.post('/login', whx_login);
+whx_router.post('/register', whx_register);
+whx_router.get('/auth/profile', whx_userAuth, whx_profile);
 
 // 硅基流动大模型对话（AI 导购）
 whx_router.post('/chat', whx_chat);

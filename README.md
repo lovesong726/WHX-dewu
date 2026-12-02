@@ -20,6 +20,7 @@
 - 个人中心 Canvas 粒子头部、动态/视频/收藏 Tab 切换
 - 消息中心接入硅基流动大模型（Qwen2.5-7B），提供 AI 导购对话
 - 后台管理：笔记 / 商品 / 用户三实体 CRUD、搜索分页、登录鉴权、实时数据图表
+- 登录与注册：手机号 + 密码登录/注册、表单校验、登录态保持，密码使用 scrypt 加盐哈希存储
 
 ## 技术架构
 
@@ -47,6 +48,7 @@
 │  ├─ search.html            # 搜索页
 │  ├─ detail.html            # 种草详情页
 │  ├─ login.html             # 登录页
+│  ├─ register.html          # 注册页
 │  ├─ mine.html              # 我的
 │  ├─ profile.html           # 个人中心
 │  ├─ chat.html              # 消息中心 · AI 导购
@@ -78,13 +80,16 @@
 | GET | `/api/products/:id` | 商品详情 |
 | GET | `/api/search?keyword=包` | 搜索（商品 + 笔记） |
 | GET | `/api/rankings` | 热榜与推荐词 |
-| POST | `/api/login` | 手机号登录 |
+| POST | `/api/login` | 手机号密码登录 |
+| POST | `/api/register` | 注册并自动登录 |
+| GET | `/api/auth/profile` | 校验用户登录态 |
 | POST | `/api/chat` | 硅基流动 AI 导购对话 |
 | POST | `/api/admin/login` | 管理员登录（返回 token） |
 | GET | `/api/admin/dashboard` | 仪表盘统计与图表数据 |
 | GET/POST/PUT/DELETE | `/api/admin/posts`、`/api/admin/products`、`/api/admin/users` | 三实体 CRUD，支持 `keyword`、`page`、`pageSize` |
 
 > 后台管理默认演示账号：`admin` / `whx123456`，未登录访问管理接口返回 401。
+> 前台用户演示账号：`13800138000` / `whx123456`，也可在 `register.html` 自行注册。
 
 ## 本地运行步骤
 

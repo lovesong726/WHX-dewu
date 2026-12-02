@@ -20,23 +20,30 @@
     </header>
 
     <section class="whx_loginMain">
-      <h1 class="whx_loginTitle">手机号登录</h1>
-      <p class="whx_loginSub">未注册手机号将自动注册</p>
+      <h1 class="whx_loginTitle">手机号密码登录</h1>
+      <p class="whx_loginSub">使用已注册的手机号与密码登录</p>
 
       <form class="whx_loginForm" id="whx_loginForm" novalidate>
         <div class="whx_phoneRow" id="whx_phoneRow">
           <span class="whx_country">+86</span>
           <input class="whx_phoneInput" id="whx_phoneInput" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入手机号" autocomplete="tel">
         </div>
+        <div class="whx_phoneRow" id="whx_passwordRow">
+          <span class="whx_country">密码</span>
+          <input class="whx_phoneInput" id="whx_passwordInput" type="password" maxlength="20" placeholder="请输入 6-20 位密码" autocomplete="current-password">
+          <button class="whx_eyeBtn" id="whx_eyeBtn" type="button">显示</button>
+        </div>
         <p class="whx_formError" id="whx_formError"></p>
 
-        <button class="whx_loginBtn" id="whx_loginBtn" type="submit" disabled>验证并登录</button>
+        <button class="whx_loginBtn" id="whx_loginBtn" type="submit" disabled>登 录</button>
       </form>
 
       <div class="whx_loginLinks">
-        <button class="whx_loginLink" id="whx_passwordLogin">密码登录</button>
-        <button class="whx_loginLink" id="whx_phoneHelp">手机号不可用？</button>
+        <a class="whx_loginLink" href="register.html">注册新账号</a>
+        <button class="whx_loginLink" id="whx_forgotPassword">忘记密码？</button>
       </div>
+
+      <p class="whx_loginDemo">演示账号：13800138000 / whx123456</p>
 
       <label class="whx_agreeRow">
         <input class="whx_checkbox" id="whx_agreeCheckbox" type="checkbox">

@@ -372,3 +372,55 @@
 - 商品必填：`whx_name`、`whx_price`（>0）；用户必填：`whx_name`、`whx_phone`（11 位手机号）
 - 删除成功响应：`{ "code": 0, "msg": "删除成功", "data": { "whx_id": "p1" } }`
 - 修改时间：2026-12-02 17:10
+
+---
+
+# 用户登录 / 注册接口
+
+> 密码使用 Node.js `crypto.scryptSync` 加随机盐哈希后存储（格式 `scrypt$salt$hash`），数据库中不保存明文密码。
+> 登录成功后返回 HMAC-SHA256 签名的用户 token，有效期 7 天，前端存入 localStorage 以保持登录状态。
+
+## POST /api/login
+
+- 请求参数：`phone`（手机号）、`password`（密码）
+- 请求示例：`{ "phone": "13800138000", "password": "whx123456" }`
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "whx_token": "eyJ3aHhfc3ViIjo...",
+    "whx_user": {
+      "whx_id": "u1",
+      "whx_name": "不爱吃香菜Queen",
+      "whx_phone": "13800138000",
+      "whx_level": "Lv1",
+      "whx_city": "辽宁",
+      "whx_status": "正常",
+      "whx_joinDays": 1545
+    }
+  }
+}
+```
+
+- 失败示例：密码错误 HTTP 401 `{ "code": 1, "msg": "手机号或密码错误", "data": null }`
+- 演示账号：`13800138000 / whx123456`（存量用户初始化密码）
+- 修改时间：2026-12-02 18:20
+
+## POST /api/register
+
+- 请求参数：`name`（昵称 2-16 字）、`phone`、`password`（6-20 位）、`confirmPassword`
+- 请求示例：`{ "name": "测试小号", "phone": "13100000002", "password": "test123456", "confirmPassword": "test123456" }`
+- 响应示例：与登录一致，返回 `whx_token` 和 `whx_user`，注册后自动登录
+- 失败示例：手机号重复 HTTP 409 `{ "code": 1, "msg": "该手机号已注册，请直接登录", "data": null }`
+- 修改时间：2026-12-02 18:20
+
+## GET /api/auth/profile
+
+- 请求头：`Authorization: Bearer {userToken}`
+- 说明：校验登录态，用于前端保持登录状态
+- 响应示例：`{ "code": 0, "msg": "获取成功", "data": { "whx_user": { "whx_id": "u1", "whx_name": "不爱吃香菜Queen", "whx_phone": "13800138000" } } }`
+- 未携带 token 时：HTTP 401 `{ "code": 401, "msg": "登录已过期，请重新登录", "data": null }`
+- 修改时间：2026-12-02 18:20

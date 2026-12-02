@@ -22,3 +22,11 @@ function whx_apiPost(whx_path, whx_body) {
     body: JSON.stringify(whx_body || {})
   });
 }
+
+function whx_apiAuthGet(whx_path) {
+  const whx_token = whx_storageGet('whx_userToken', '');
+  return whx_apiRequest(whx_path, {
+    method: 'GET',
+    headers: { Authorization: 'Bearer ' + whx_token }
+  });
+}

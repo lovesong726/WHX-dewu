@@ -86,7 +86,8 @@ function whx_openPageNav() {
     { whx_href: 'mine.html', whx_text: '我的' },
     { whx_href: 'profile.html', whx_text: '个人中心' },
     { whx_href: 'chat.html', whx_text: '消息中心 · AI 导购' },
-    { whx_href: 'admin.html', whx_text: '后台管理' }
+    { whx_href: 'admin.html', whx_text: '后台管理' },
+    { whx_href: 'register.html', whx_text: '注册页' }
   ];
 
   const whx_mask = document.createElement('div');

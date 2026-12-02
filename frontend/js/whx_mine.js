@@ -11,6 +11,20 @@ document.addEventListener('DOMContentLoaded', function () {
   const whx_user = whx_storageGet('whx_user', null);
   if (whx_user && whx_user.whx_phone) {
     console.log('当前登录手机号：', whx_user.whx_phone);
+    if (whx_user.whx_name) {
+      document.getElementById('whx_mineName').textContent = whx_user.whx_name;
+    }
+    if (whx_user.whx_level) {
+      const whx_level = document.querySelector('.whx_mineLevel');
+      if (whx_level) {
+        whx_level.textContent = whx_user.whx_level;
+      }
+    }
+  } else {
+    document.getElementById('whx_mineName').textContent = '点击登录 / 注册';
+    document.querySelector('.whx_mineProfile__main').addEventListener('click', function () {
+      window.location.href = 'login.html';
+    });
   }
 
   document.querySelector('.whx_minePage').addEventListener('click', function (whx_event) {

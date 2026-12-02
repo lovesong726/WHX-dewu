@@ -385,7 +385,8 @@
       "whx_level": "Lv1",
       "whx_status": "正常",
       "whx_city": "辽宁",
-      "whx_joinDays": 1545
+      "whx_joinDays": 1545,
+      "whx_passwordHash": "scrypt$6e27853ece7eb7d92ae4c2ddc9f8c74f$04a2fc1bdc2e75209793c77e26641d9d743cc5996c78af7f9c0d98f7a19f5310d55d4fd92e487da21d87f05b0a547a8f008974a3ab70b2b4552329fae4e25a74"
     },
     {
       "whx_id": "u2",
@@ -394,7 +395,8 @@
       "whx_level": "Lv3",
       "whx_status": "正常",
       "whx_city": "上海",
-      "whx_joinDays": 892
+      "whx_joinDays": 892,
+      "whx_passwordHash": "scrypt$87d9f6b8e1960b77d10ea450e6e9412c$8ee2e9afb4fbe9deb6513865140ecc6f21ae9f91d4139ae41143ce07529064a4c9ab9a8a7d770b6038d035c88c860209003cd0d056fa6c9c80b9dd97047bb1a8"
     },
     {
       "whx_id": "u3",
@@ -403,7 +405,8 @@
       "whx_level": "Lv4",
       "whx_status": "正常",
       "whx_city": "广东",
-      "whx_joinDays": 1204
+      "whx_joinDays": 1204,
+      "whx_passwordHash": "scrypt$cde63a2310c4db450d4a929e7ae527f7$c0975c2b848fa435b36b89d09160deddc3deb6d9d739eeec8a1fb20590de2b5d11cbdc22fa92611ed33dbd00ae64cd9f0abcbd8239983983182467d1a1785704"
     },
     {
       "whx_id": "u4",
@@ -412,7 +415,8 @@
       "whx_level": "Lv2",
       "whx_status": "正常",
       "whx_city": "浙江",
-      "whx_joinDays": 420
+      "whx_joinDays": 420,
+      "whx_passwordHash": "scrypt$fbcf70c70f2df329a100a3f73dc6e846$05210dc6823870a9178b8545c0fb0e301efb66b6edbe8ec1a4c8974a5dd2485c5fbe7fb049f0cac519fd38bec3644a0cd72610a01e59c9f069074510d3999b3d"
     },
     {
       "whx_id": "u5",
@@ -421,7 +425,8 @@
       "whx_level": "Lv3",
       "whx_status": "正常",
       "whx_city": "江苏",
-      "whx_joinDays": 655
+      "whx_joinDays": 655,
+      "whx_passwordHash": "scrypt$d2eed359f0f3dbad02715f4c375d2ab1$a5f99e21d9eff936aa0532961546ba59cd47673ad79c08a690bac167c317406320437769285f2caf9d23afa56a86f7d3a370cfc74a7aad6ce30f8c8c8f012acb"
     },
     {
       "whx_id": "u6",
@@ -430,7 +435,8 @@
       "whx_level": "Lv2",
       "whx_status": "禁言",
       "whx_city": "北京",
-      "whx_joinDays": 233
+      "whx_joinDays": 233,
+      "whx_passwordHash": "scrypt$504afb38e1a429537624af4ff8783703$e48cb49727a129cd4b211fe6b9c5f5dce6bc752069433081d0853756c061ea4ec6a560f0215d7351eabe47111cb9f4acfdeeb30f75cda4454fd1bd49d92dd627"
     },
     {
       "whx_id": "u7",
@@ -439,7 +445,8 @@
       "whx_level": "Lv1",
       "whx_status": "正常",
       "whx_city": "四川",
-      "whx_joinDays": 88
+      "whx_joinDays": 88,
+      "whx_passwordHash": "scrypt$1d7b8d3aa9a38b1dde693eb1873b8953$2e0fd3cbf4e0940973882f051ef7a04b503928019aba126a277be00c9ed8a10650d8556c232e4cd44986da7cf5aef879edad33dc65ac9fd6db25519923ba046f"
     },
     {
       "whx_id": "u8",
@@ -448,7 +455,8 @@
       "whx_level": "Lv5",
       "whx_status": "正常",
       "whx_city": "福建",
-      "whx_joinDays": 2100
+      "whx_joinDays": 2100,
+      "whx_passwordHash": "scrypt$904ee998186322c8005a930bb7b8187d$e7bf4a34a55568ef150fc51db04180b1a8ec251ee310440645afcf1d1097b94a88c258510f49c0237d23d30aded22a2d0228ee6d908cc4c772d09a43e04e9d22"
     }
   ],
   "hotList": [
