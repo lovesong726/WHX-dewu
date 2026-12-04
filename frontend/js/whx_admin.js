@@ -98,8 +98,14 @@ function whx_adminToast(whx_message) {
   }, 2200);
 }
 
+/* GitHub Pages 静态托管时，接口由本机后端隧道提供；隧道地址变化时同步修改此处 */
+const WHX_PAGES_API = 'https://137e7019425e9f.app.lhr.life/api';
+
 /* 通过 8213 服务访问时用相对路径；file:// 或 IDE 其他端口预览时指向 8213 后端 */
 function whx_adminApiBase() {
+  if (window.location.hostname.endsWith('github.io')) {
+    return WHX_PAGES_API;
+  }
   const whx_onServer = window.location.protocol !== 'file:' && window.location.port === '8213';
   return whx_onServer ? '/api' : 'http://localhost:8213/api';
 }
