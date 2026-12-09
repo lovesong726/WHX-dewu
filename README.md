@@ -8,7 +8,7 @@
 
 ## 项目概况
 
-本项目以得物 App 为原型，使用原生前端技术 + Node.js 服务端完成 12 个页面的高保真还原，包含推荐信息流、商品商城、探索、搜索、种草详情、登录、注册、我的、个人中心、AI 消息中心、后台管理与项目导航页。页面支持完整跳转、图片展示、Canvas/CSS 动画与多种 JavaScript 交互。
+本项目以得物 App 为原型，使用原生前端技术 + Node.js 服务端完成 11 个页面的高保真还原，包含推荐信息流、商品商城、探索、搜索、种草详情、登录、我的、个人中心、AI 消息中心、后台管理与项目导航页。页面支持完整跳转、图片展示、Canvas/CSS 动画与多种 JavaScript 交互。
 
 主要功能：
 
@@ -73,7 +73,7 @@
 | 3 | JS | 搜索过滤 | 搜索页关键词实时过滤与历史记录 | 输入框 `input` + 回车 | `addEventListener('input')` + `/api/search` 请求 |
 | 4 | JS | 滚动监听 | 首页顶栏阴影、回到顶部按钮显隐 | `scroll` 事件 | `window.addEventListener('scroll', ...)` 判断 `scrollY` |
 | 5 | JS | 本地存储 | 搜索历史、点赞、收藏、关注、登录 token | 点击或登录成功 | `localStorage.setItem / getItem` |
-| 6 | JS | 表单校验 | 登录、注册、后台表单 | `submit` 事件 | 手机号 `^1[3-9]\d{9}$`、昵称与密码长度正则 |
+| 6 | JS | 表单校验 | 登录、后台表单 | `submit` 事件 | 手机号 `^1[3-9]\d{9}$`、昵称与密码长度正则 |
 | 7 | JS | 点赞与评论 | 首页、详情页互动 | 点击按钮 | 更新 localStorage 计数并播放心跳动画 |
 | 8 | JS | Canvas 绘图 | 仪表盘分类/点赞图表、首页与个人中心粒子背景 | 页面加载 + `requestAnimationFrame` | Canvas 2D API 读取 `/api/admin/dashboard` 数据 |
 | 9 | 动画 | transition | 卡片按压、Tab 下划线、Tabbar 图标上浮 | hover / active | `transition: transform .25s ease` |
@@ -99,7 +99,6 @@ project-root/
 │  ├─ search.html            # 搜索页
 │  ├─ detail.html            # 种草详情页
 │  ├─ login.html             # 登录页
-│  ├─ register.html          # 注册页
 │  ├─ mine.html              # 我的
 │  ├─ profile.html           # 个人中心
 │  ├─ chat.html              # 消息中心 · AI 导购
