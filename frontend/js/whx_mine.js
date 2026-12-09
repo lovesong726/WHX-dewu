@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
   whx_initImages();
 
   const whx_user = whx_storageGet('whx_user', null);
-  if (whx_user && whx_user.whx_phone) {
+  if (whx_isLoggedIn() && whx_user && whx_user.whx_phone) {
     console.log('当前登录手机号：', whx_user.whx_phone);
     if (whx_user.whx_name) {
       document.getElementById('whx_mineName').textContent = whx_user.whx_name;
@@ -21,8 +21,17 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   } else {
-    document.getElementById('whx_mineName').textContent = '点击登录 / 注册';
+    whx_clearLoginState();
+    document.getElementById('whx_mineName').textContent = '未登录，点击登录';
     document.querySelector('.whx_mineProfile__main').addEventListener('click', function () {
+      window.location.href = 'login.html';
+    });
+    document.querySelector('.whx_mineAvatarLink').addEventListener('click', function (whx_event) {
+      whx_event.preventDefault();
+      window.location.href = 'login.html';
+    });
+    document.querySelector('.whx_mineHomeBtn').addEventListener('click', function (whx_event) {
+      whx_event.preventDefault();
       window.location.href = 'login.html';
     });
   }

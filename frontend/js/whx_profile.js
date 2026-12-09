@@ -196,6 +196,10 @@ function whx_bindProfileEvents() {
   });
 
   document.getElementById('whx_editProfileBtn').addEventListener('click', function () {
+    if (!whx_isLoggedIn()) {
+      window.location.href = 'login.html';
+      return;
+    }
     whx_toast('编辑资料功能即将上线');
   });
 }
@@ -203,6 +207,15 @@ function whx_bindProfileEvents() {
 document.addEventListener('DOMContentLoaded', async function () {
   document.getElementById('whx_profileAvatar').src = whx_images.avatar2;
   whx_initImages();
+
+  if (!whx_isLoggedIn()) {
+    whx_clearLoginState();
+    const whx_nameEl = document.getElementById('whx_profileName');
+    whx_nameEl.textContent = '未登录，点击登录';
+    whx_nameEl.addEventListener('click', function () {
+      window.location.href = 'login.html';
+    });
+  }
 
   try {
     whx_profileWork = await whx_apiGet('/posts/p6');

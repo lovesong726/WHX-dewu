@@ -153,6 +153,7 @@ function whx_bindLoginEvents() {
   });
 
   document.getElementById('whx_loginClose').addEventListener('click', function () {
+    whx_clearLoginState();
     window.location.href = 'home.html';
   });
 
@@ -173,6 +174,9 @@ function whx_bindLoginEvents() {
 
 document.addEventListener('DOMContentLoaded', function () {
   const whx_phoneInput = document.getElementById('whx_phoneInput');
+
+  /* 进入登录页即视为未登录：清除旧登录态，只有成功登录后才重新写入 */
+  whx_clearLoginState();
 
   /* 演示号码预填，可修改；仅允许使用 whx_allowedPhone 登录 */
   whx_phoneInput.value = whx_allowedPhone;

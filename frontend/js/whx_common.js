@@ -36,6 +36,25 @@ function whx_storageSet(whx_key, whx_value) {
   }
 }
 
+function whx_storageRemove(whx_key) {
+  try {
+    localStorage.removeItem(whx_key);
+  } catch (whx_error) {
+    console.error('清除本地存储失败：', whx_error);
+  }
+}
+
+/* 判断是否已登录：必须同时存在用户 token 与用户信息 */
+function whx_isLoggedIn() {
+  return !!whx_storageGet('whx_userToken', '') && !!whx_storageGet('whx_user', null);
+}
+
+/* 清除登录态 */
+function whx_clearLoginState() {
+  whx_storageRemove('whx_userToken');
+  whx_storageRemove('whx_user');
+}
+
 /* 图片加载骨架屏 */
 function whx_initImages() {
   document.querySelectorAll('.whx_img').forEach(function (whx_img) {
