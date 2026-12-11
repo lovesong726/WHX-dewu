@@ -1,7 +1,12 @@
 /* 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-02 | 大模型：DeepSeek-V4.1-Flash */
 
 async function whx_apiRequest(whx_path, whx_options) {
-  const whx_response = await fetch(whx_apiBase() + whx_path, whx_options);
+  const whx_safeOptions = whx_options || {};
+  const whx_headers = Object.assign(
+    { 'X-Pinggy-No-Screen': '1' },
+    whx_safeOptions.headers || {}
+  );
+  const whx_response = await fetch(whx_apiBase() + whx_path, Object.assign({}, whx_safeOptions, { headers: whx_headers }));
   const whx_result = await whx_response.json();
   console.log('[API] ' + whx_path, whx_result);
 

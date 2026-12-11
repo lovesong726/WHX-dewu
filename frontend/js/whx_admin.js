@@ -112,7 +112,7 @@ function whx_adminApiBase() {
 
 async function whx_adminApi(whx_path, whx_options) {
   const whx_optionsSafe = whx_options || {};
-  const whx_headers = Object.assign({}, whx_optionsSafe.headers || {});
+  const whx_headers = Object.assign({ 'X-Pinggy-No-Screen': '1' }, whx_optionsSafe.headers || {});
   if (whx_optionsSafe.body) {
     whx_headers['Content-Type'] = 'application/json';
   }
@@ -167,7 +167,7 @@ async function whx_adminLogin() {
   try {
     const whx_response = await fetch(whx_adminApiBase() + '/admin/login', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Pinggy-No-Screen': '1' },
       body: JSON.stringify({
         username: document.getElementById('whx_adminUser').value.trim(),
         password: document.getElementById('whx_adminPass').value
@@ -692,7 +692,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   if (!whx_adminState.token) {
     try {
-      await fetch(whx_adminApiBase() + '/health');
+      await fetch(whx_adminApiBase() + '/health', { headers: { 'X-Pinggy-No-Screen': '1' } });
     } catch (whx_error) {
       document.getElementById('whx_adminError').textContent = '后端服务未连接，请先在 backend 目录执行 npm start';
     }
