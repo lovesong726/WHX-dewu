@@ -13,6 +13,7 @@ const whx_pool = mysql.createPool({
   password: process.env.DB_PASSWORD || '',
   database: whx_dbName,
   charset: 'utf8mb4',
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
   dateStrings: true
@@ -163,7 +164,8 @@ async function whx_initDatabase() {
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT) || 3306,
     user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || ''
+    password: process.env.DB_PASSWORD || '',
+    allowPublicKeyRetrieval: true
   });
   try {
     await whx_adminConn.query(
