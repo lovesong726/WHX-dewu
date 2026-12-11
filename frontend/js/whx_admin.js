@@ -99,7 +99,7 @@ function whx_adminToast(whx_message) {
 }
 
 /* GitHub Pages 静态托管时，接口由本机后端隧道提供；隧道地址变化时同步修改此处 */
-const WHX_PAGES_API = 'https://wopgs-2409-8915-2234-16ec-e126-43b8-4b96-ab7c.free.pinggy.net/api';
+const WHX_PAGES_API = 'https://4ebc17c6625d00.app.lhr.life/api';
 
 /* 通过 8213 服务访问时用相对路径；file:// 或 IDE 其他端口预览时指向 8213 后端 */
 function whx_adminApiBase() {
