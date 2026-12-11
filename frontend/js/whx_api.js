@@ -13,7 +13,7 @@ async function whx_apiRequest(whx_path, whx_options) {
 
 /* 通过 8213 服务访问时用相对路径；file:// 或其他端口预览时指向 8213 后端 */
 /* GitHub Pages 静态托管时，接口由本机后端隧道提供；隧道地址变化时同步修改此处 */
-const WHX_PAGES_API = 'https://c28dbaae0f45cf37-39-144-55-77.serveousercontent.com/api';
+const WHX_PAGES_API = 'https://wopgs-2409-8915-2234-16ec-e126-43b8-4b96-ab7c.free.pinggy.net/api';
 
 function whx_apiBase() {
   if (window.location.hostname.endsWith('github.io')) {
