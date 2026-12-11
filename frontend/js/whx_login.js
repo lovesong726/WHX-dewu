@@ -2,9 +2,6 @@
 
 let whx_loginMode = 'phone';
 
-/* 课程演示：仅该手机号允许登录 */
-const whx_allowedPhone = '18949049609';
-
 function whx_isPasswordMode() {
   return whx_loginMode === 'password';
 }
@@ -117,12 +114,6 @@ function whx_bindLoginEvents() {
       return;
     }
 
-    if (whx_state.whx_phone !== whx_allowedPhone) {
-      whx_showFormError('该手机号无法登录，请使用 18949049609');
-      whx_phoneInput.focus();
-      return;
-    }
-
     if (whx_isPasswordMode() && !whx_state.whx_validPassword) {
       whx_showFormError('密码长度需为 6-20 位');
       whx_passwordInput.focus();
@@ -178,8 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 进入登录页即视为未登录：清除旧登录态，只有成功登录后才重新写入 */
   whx_clearLoginState();
 
-  /* 演示号码预填，可修改；仅允许使用 whx_allowedPhone 登录 */
-  whx_phoneInput.value = whx_allowedPhone;
+  /* 已同意协议，手机号由用户自行填写 */
   document.getElementById('whx_agreeCheckbox').checked = true;
 
   whx_bindLoginEvents();

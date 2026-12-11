@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：吴慧贤 | 学号：24002120213 | 时间：2026-12-11 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>得物</title>
+  <link rel="stylesheet" href="./css/wuhuixian.css">
+  <style>
+    .whx_splash {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding-bottom: 150px;
+      background: #15151c;
+    }
+    .whx_splash__logo {
+      font-size: 62px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      color: #ffffff;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      opacity: 0;
+      animation: whx_splashIn 900ms ease forwards;
+    }
+    @keyframes whx_splashIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="whx_app whx_splash">
+    <span class="whx_splash__logo">得物</span>
+  </div>
+  <script>
+    /* 启动页展示 3 秒后进入登录页，登录成功后由登录页跳转首页 */
+    var whx_splashTimer = setTimeout(function () {
+      window.location.replace('login.html');
+    }, 3000);
+  </script>
+</body>
+</html>
